@@ -1,0 +1,711 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shipping & Delivery | FOCUS ON GOD APPAREL</title>
+
+    <meta name="description" content="Learn about FOCUS ON GOD APPAREL shipping, delivery, order processing and tracking information.">
+
+    <meta name="theme-color" content="#080808">
+
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .shipping-hero {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 110px 7%;
+            background:
+                linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.85)),
+                url("assets/images/shipping-hero.jpg") center/cover no-repeat;
+        }
+
+        .shipping-hero-content {
+            max-width: 850px;
+        }
+
+        .shipping-hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2.8rem, 7vw, 5.8rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            line-height: 1.05;
+            letter-spacing: -2px;
+            margin: 20px 0;
+        }
+
+        .shipping-hero h1 span {
+            color: #d71920;
+        }
+
+        .shipping-hero p {
+            max-width: 650px;
+            margin: auto;
+            color: #ccc;
+            line-height: 1.9;
+        }
+
+        .shipping-intro {
+            padding: 90px 7%;
+            background: #080808;
+        }
+
+        .shipping-intro-inner {
+            max-width: 900px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .shipping-intro h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            text-transform: uppercase;
+            font-weight: 800;
+            margin: 18px 0;
+        }
+
+        .shipping-intro p {
+            color: #999;
+            line-height: 2;
+        }
+
+        .shipping-highlight {
+            padding: 65px 7%;
+            background: #111;
+        }
+
+        .shipping-highlight-grid {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .shipping-highlight-card {
+            padding: 35px 25px;
+            border: 1px solid #2a2a2a;
+            background: #0a0a0a;
+            text-align: center;
+        }
+
+        .shipping-highlight-card .icon {
+            font-size: 2rem;
+            color: #d71920;
+            margin-bottom: 18px;
+        }
+
+        .shipping-highlight-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: .95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .shipping-highlight-card p {
+            color: #999;
+            font-size: .9rem;
+            line-height: 1.8;
+        }
+
+        .shipping-details {
+            padding: 100px 7%;
+            background: #080808;
+        }
+
+        .shipping-details-inner {
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        .shipping-section {
+            padding: 35px 0;
+            border-bottom: 1px solid #292929;
+        }
+
+        .shipping-section h2 {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.25rem;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .shipping-section h2 span {
+            color: #d71920;
+            font-size: 1rem;
+        }
+
+        .shipping-section p {
+            color: #999;
+            line-height: 1.95;
+            margin-bottom: 15px;
+        }
+
+        .shipping-section ul {
+            padding-left: 22px;
+            color: #999;
+            line-height: 2;
+        }
+
+        .shipping-section li {
+            padding-left: 5px;
+            margin-bottom: 8px;
+        }
+
+        .shipping-notice {
+            margin-top: 45px;
+            padding: 28px;
+            border-left: 3px solid #d71920;
+            background: #151515;
+        }
+
+        .shipping-notice h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .shipping-notice p {
+            color: #aaa;
+            line-height: 1.9;
+        }
+
+        .shipping-cta {
+            padding: 100px 7%;
+            text-align: center;
+            background:
+                linear-gradient(rgba(0,0,0,.78), rgba(0,0,0,.9)),
+                url("assets/images/shipping-cta.jpg") center/cover no-repeat;
+        }
+
+        .shipping-cta h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            margin: 15px 0;
+        }
+
+        .shipping-cta h2 span {
+            color: #d71920;
+        }
+
+        .shipping-cta p {
+            max-width: 650px;
+            margin: 0 auto 30px;
+            color: #ccc;
+            line-height: 1.9;
+        }
+
+        .shipping-cta a {
+            display: inline-block;
+            padding: 16px 30px;
+            background: #d71920;
+            border: 1px solid #d71920;
+            color: #fff;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: .8rem;
+            letter-spacing: 1.5px;
+            transition: .3s ease;
+        }
+
+        .shipping-cta a:hover {
+            background: transparent;
+            color: #d71920;
+        }
+
+        @media (max-width: 800px) {
+            .shipping-highlight-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .shipping-highlight-card {
+                max-width: 550px;
+                width: 100%;
+                margin: auto;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .shipping-hero {
+                min-height: 50vh;
+                padding: 90px 6%;
+            }
+
+            .shipping-hero h1 {
+                letter-spacing: -1px;
+            }
+
+            .shipping-details {
+                padding: 70px 6%;
+            }
+
+            .shipping-section h2 {
+                font-size: 1.05rem;
+            }
+
+            .shipping-notice {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PAGE LOADER -->
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-logo">FOG<span>.</span></div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="header-container">
+
+            <a href="home.html" class="brand-logo">
+                <span>FOCUS</span> ON GOD
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="main-navigation" id="mainNavigation">
+                <a href="home.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="collections.html">Collections</a>
+                <a href="lookbook.html">Lookbook</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="journal.html">Journal</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="account.html">ACCOUNT</a>
+                <a href="cart.html">BAG</a>
+            </div>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="shipping-hero">
+
+            <div class="shipping-hero-content">
+
+                <span class="section-eyebrow">FROM OUR BRAND TO YOUR DOOR</span>
+
+                <h1>SHIPPING &<br><span>DELIVERY.</span></h1>
+
+                <p>
+                    Wherever your journey takes you, we want your FOCUS ON GOD
+                    experience to be clear, convenient and reliable.
+                    Here is what you need to know about receiving your order.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- INTRODUCTION -->
+        <section class="shipping-intro">
+
+            <div class="shipping-intro-inner">
+
+                <span class="section-eyebrow">DELIVERY INFORMATION</span>
+
+                <h2>GOOD THINGS ARE WORTH THE WAIT.</h2>
+
+                <p>
+                    FOCUS ON GOD APPAREL is based in Gaborone, Botswana.
+                    We aim to make our collections accessible to customers
+                    beyond our immediate location as our delivery network
+                    develops. Delivery options, charges and estimated
+                    timeframes will be confirmed for your destination
+                    before an order is placed.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- SHIPPING HIGHLIGHTS -->
+        <section class="shipping-highlight">
+
+            <div class="shipping-highlight-grid">
+
+                <div class="shipping-highlight-card">
+
+                    <div class="icon">⌖</div>
+
+                    <h3>Based in Botswana</h3>
+
+                    <p>
+                        Our brand operates from Gaborone, Botswana.
+                        Local delivery arrangements are subject to
+                        destination and availability.
+                    </p>
+
+                </div>
+
+                <div class="shipping-highlight-card">
+
+                    <div class="icon">◇</div>
+
+                    <h3>Delivery Options</h3>
+
+                    <p>
+                        Available delivery methods and applicable charges
+                        should be displayed or confirmed before payment.
+                    </p>
+
+                </div>
+
+                <div class="shipping-highlight-card">
+
+                    <div class="icon">↗</div>
+
+                    <h3>Order Updates</h3>
+
+                    <p>
+                        Order and tracking updates will be provided through
+                        the available communication channels once the
+                        shipping system is connected.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SHIPPING DETAILS -->
+        <section class="shipping-details">
+
+            <div class="shipping-details-inner">
+
+                <div class="shipping-section">
+
+                    <h2><span>01</span> Order Processing</h2>
+
+                    <p>
+                        After placing an order, the payment and order details
+                        must be verified before the order can be prepared
+                        for dispatch.
+                    </p>
+
+                    <p>
+                        Processing times may vary depending on product
+                        availability, order volume and operational
+                        circumstances.
+                    </p>
+
+                    <ul>
+                        <li>Ensure that your contact details are correct.</li>
+                        <li>Check your selected sizes and quantities before checkout.</li>
+                        <li>Keep your order reference for future enquiries.</li>
+                        <li>Contact our team promptly if you notice an error.</li>
+                    </ul>
+
+                </div>
+
+                <div class="shipping-section">
+
+                    <h2><span>02</span> Local Delivery</h2>
+
+                    <p>
+                        Customers ordering within Botswana will be provided
+                        with the delivery or collection options available
+                        for their destination.
+                    </p>
+
+                    <p>
+                        Delivery availability, charges and estimated
+                        timeframes must be confirmed before an order
+                        is finalised.
+                    </p>
+
+                </div>
+
+                <div class="shipping-section">
+
+                    <h2><span>03</span> International Shipping</h2>
+
+                    <p>
+                        We aspire to make FOCUS ON GOD accessible to a
+                        global audience. International delivery availability
+                        will depend on the shipping services and destinations
+                        supported at the time of purchase.
+                    </p>
+
+                    <p>
+                        International customers should review any applicable
+                        customs duties, import taxes, clearance charges and
+                        local delivery requirements before ordering.
+                    </p>
+
+                    <p>
+                        These charges may be determined by the destination
+                        country's authorities or delivery provider and may
+                        be separate from the product and shipping price.
+                    </p>
+
+                </div>
+
+                <div class="shipping-section">
+
+                    <h2><span>04</span> Delivery Charges & Timeframes</h2>
+
+                    <p>
+                        Shipping charges and estimated delivery periods
+                        can vary according to destination, delivery method,
+                        courier availability and other circumstances.
+                    </p>
+
+                    <p>
+                        The applicable delivery charge and any available
+                        estimate should be communicated before payment.
+                        An estimate is not a guaranteed arrival date.
+                    </p>
+
+                </div>
+
+                <div class="shipping-section">
+
+                    <h2><span>05</span> Tracking Your Order</h2>
+
+                    <p>
+                        Tracking will be available where supported by the
+                        selected delivery provider and once the tracking
+                        integration is operational.
+                    </p>
+
+                    <p>
+                        If tracking information is provided, use the
+                        reference supplied in your dispatch notification
+                        to follow your shipment.
+                    </p>
+
+                </div>
+
+                <div class="shipping-section">
+
+                    <h2><span>06</span> Delivery Address</h2>
+
+                    <p>
+                        Customers are responsible for supplying a complete
+                        and accurate delivery address and a reachable
+                        contact number where required.
+                    </p>
+
+                    <ul>
+                        <li>Include the correct street or plot details where applicable.</li>
+                        <li>Provide the correct city, town and country.</li>
+                        <li>Include any useful delivery instructions.</li>
+                        <li>Make sure someone can receive the delivery if required.</li>
+                    </ul>
+
+                </div>
+
+                <div class="shipping-section">
+
+                    <h2><span>07</span> Delayed, Missing or Incorrect Deliveries</h2>
+
+                    <p>
+                        If your order is delayed, appears to be missing,
+                        or arrives with an issue, contact our team with
+                        your order reference and relevant details.
+                    </p>
+
+                    <p>
+                        We will review the information and advise you on
+                        the appropriate next steps. Resolution may depend
+                        on the circumstances and the delivery provider's
+                        investigation process.
+                    </p>
+
+                </div>
+
+                <div class="shipping-section">
+
+                    <h2><span>08</span> Changes After Ordering</h2>
+
+                    <p>
+                        If you need to change your delivery address or
+                        contact information, reach out as soon as possible.
+                        Changes may not be possible after an order has
+                        entered processing or has been dispatched.
+                    </p>
+
+                </div>
+
+                <div class="shipping-notice">
+
+                    <h3>Important Information</h3>
+
+                    <p>
+                        This page describes our intended shipping
+                        information framework. Exact courier partners,
+                        destination coverage, delivery charges, processing
+                        periods and tracking services must be confirmed
+                        and configured before online orders are accepted.
+                        Any specific terms shown during checkout and in
+                        the final published shipping policy should take
+                        precedence over general estimates.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CONTACT CTA -->
+        <section class="shipping-cta">
+
+            <span class="section-eyebrow">WE'RE HERE TO HELP</span>
+
+            <h2>NEED HELP WITH<br><span>YOUR DELIVERY?</span></h2>
+
+            <p>
+                Have a question about shipping, an order or delivery
+                arrangements? Reach out to our team and include your
+                order reference where applicable.
+            </p>
+
+            <a href="contact.html">CONTACT OUR TEAM →</a>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+
+                <a href="home.html" class="brand-logo">
+                    <span>FOCUS</span> ON GOD
+                </a>
+
+                <p>
+                    Apparel with a purpose. Created to inspire a generation
+                    to wear their faith boldly and walk in their God-given purpose.
+                </p>
+
+                <span class="footer-motto">I AM A CHILD OF GOD.</span>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>EXPLORE</h3>
+
+                <a href="home.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="collections.html">Collections</a>
+                <a href="lookbook.html">Lookbook</a>
+                <a href="journal.html">Journal</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>THE BRAND</h3>
+
+                <a href="our-story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+                <a href="account.html">My Account</a>
+                <a href="wishlist.html">Wishlist</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>SUPPORT</h3>
+
+                <a href="faq.html">FAQs</a>
+                <a href="shipping.html">Shipping</a>
+                <a href="returns.html">Returns</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms & Conditions</a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                © <span id="currentYear"></span> FOCUS ON GOD APPAREL.
+                ALL RIGHTS RESERVED.
+            </p>
+
+            <p>MADE WITH PURPOSE. WORN WITH FAITH.</p>
+
+        </div>
+
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script src="js/translations.js"></script>
+
+    <script>
+        // MOBILE NAVIGATION
+        const menuToggle = document.getElementById("menuToggle");
+        const mainNavigation = document.getElementById("mainNavigation");
+
+        if (menuToggle && mainNavigation) {
+            menuToggle.addEventListener("click", () => {
+                const isOpen = mainNavigation.classList.toggle("active");
+
+                menuToggle.classList.toggle("active", isOpen);
+                menuToggle.setAttribute("aria-expanded", String(isOpen));
+            });
+        }
+
+        // CURRENT YEAR
+        document.getElementById("currentYear").textContent =
+            new Date().getFullYear();
+
+        // PAGE LOADER
+        window.addEventListener("load", function() {
+            const loader = document.getElementById("pageLoader");
+
+            if (loader) {
+                loader.classList.add("loaded");
+            }
+        });
+
+    </script>
+
+</body>
+</html>
