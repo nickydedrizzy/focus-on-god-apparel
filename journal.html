@@ -1,0 +1,683 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>The Journal | FOCUS ON GOD APPAREL</title>
+  <meta name="description" content="Explore The Journal by FOCUS ON GOD APPAREL. Discover conversations about faith, identity, purpose, culture and intentional living.">
+  <meta name="theme-color" content="#080808">
+
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- PAGE LOADER -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-logo">FOG<span>.</span></div>
+  </div>
+
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+
+      <a href="home.html" class="brand-logo" aria-label="FOCUS ON GOD APPAREL home">
+        FOCUS<span> ON GOD</span>
+        <small>APPAREL</small>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle"
+              aria-label="Open navigation menu"
+              aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-navigation" id="mainNavigation">
+        <a href="home.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="collections.html">Collections</a>
+        <a href="lookbook.html">Lookbook</a>
+        <a href="our-story.html">Our Story</a>
+        <a href="journal.html" class="active">Journal</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="account.html" class="header-icon" aria-label="My account">♙</a>
+        <a href="wishlist.html" class="header-icon" aria-label="Wishlist">♡</a>
+
+        <a href="cart.html" class="header-icon cart-link" aria-label="Shopping cart">
+          ♧
+          <span class="cart-count" id="cartCount">0</span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- JOURNAL HERO -->
+    <section class="journal-hero">
+
+      <div class="journal-hero-image">
+        <img
+          src="assets/images/journal-hero.jpg"
+          alt="FOCUS ON GOD APPAREL journal editorial"
+        >
+      </div>
+
+      <div class="journal-hero-overlay"></div>
+
+      <div class="journal-hero-content">
+        <p class="eyebrow">THE FOCUS ON GOD JOURNAL</p>
+
+        <h1>
+          THOUGHTS<br>
+          WITH <span>PURPOSE.</span>
+        </h1>
+
+        <p>
+          Conversations about faith, identity, culture
+          and the things that matter beyond the surface.
+        </p>
+
+        <a href="#latest-stories" class="btn btn-primary">
+          EXPLORE THE JOURNAL
+        </a>
+      </div>
+
+    </section>
+
+
+    <!-- JOURNAL INTRO -->
+    <section class="section-padding journal-intro">
+
+      <div>
+        <p class="eyebrow">WORDS. IDEAS. PERSPECTIVES.</p>
+        <h2>
+          MORE THAN<br>
+          <span>JUST A READ.</span>
+        </h2>
+      </div>
+
+      <p>
+        A space for meaningful conversations, fresh perspectives
+        and stories that challenge us to live intentionally.
+        Welcome to our world beyond fashion.
+      </p>
+
+    </section>
+
+
+    <!-- FEATURED ARTICLE -->
+    <section class="section-padding journal-featured" id="latest-stories">
+
+      <div class="section-title-row">
+        <div>
+          <p class="eyebrow">EDITOR'S SELECTION</p>
+          <h2>THE FEATURED <span>STORY.</span></h2>
+        </div>
+
+        <p class="section-side-note">A MESSAGE WORTH SHARING.</p>
+      </div>
+
+      <article class="featured-article">
+
+        <a href="article.html?post=faith-and-identity"
+           class="featured-article-image">
+          <img
+            src="assets/images/journal-featured.jpg"
+            alt="Editorial photograph for the featured journal article"
+            loading="lazy"
+          >
+          <span class="article-image-label">FEATURED STORY</span>
+        </a>
+
+        <div class="featured-article-content">
+          <p class="article-category">FAITH & IDENTITY</p>
+
+          <h2>
+            WHO ARE YOU<br>
+            WHEN THE WORLD<br>
+            ISN'T WATCHING?
+          </h2>
+
+          <p>
+            Identity is more than the image we present to the world.
+            It is the foundation of who we are when the noise fades
+            and the expectations disappear.
+          </p>
+
+          <div class="article-meta">
+            <span>FOG EDITORIAL</span>
+            <span>FEATURED</span>
+          </div>
+
+          <a href="article.html?post=faith-and-identity" class="text-link">
+            READ THE STORY <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+      </article>
+
+    </section>
+
+
+    <!-- ARTICLE CATEGORIES -->
+    <section class="journal-categories section-padding">
+
+      <div class="section-title-row">
+        <div>
+          <p class="eyebrow">EXPLORE BY INTEREST</p>
+          <h2>THE <span>CONVERSATIONS.</span></h2>
+        </div>
+      </div>
+
+      <div class="journal-category-list">
+
+        <a href="#faith" class="journal-category">
+          <span>01</span>
+          <h3>FAITH & SPIRITUALITY</h3>
+          <span class="category-arrow">↗</span>
+        </a>
+
+        <a href="#identity" class="journal-category">
+          <span>02</span>
+          <h3>IDENTITY & PURPOSE</h3>
+          <span class="category-arrow">↗</span>
+        </a>
+
+        <a href="#culture" class="journal-category">
+          <span>03</span>
+          <h3>FASHION & CULTURE</h3>
+          <span class="category-arrow">↗</span>
+        </a>
+
+        <a href="#community" class="journal-category">
+          <span>04</span>
+          <h3>COMMUNITY & STORIES</h3>
+          <span class="category-arrow">↗</span>
+        </a>
+
+      </div>
+
+    </section>
+
+
+    <!-- LATEST ARTICLES -->
+    <section class="section-padding journal-articles">
+
+      <div class="section-title-row">
+        <div>
+          <p class="eyebrow">FRESH PERSPECTIVES</p>
+          <h2>LATEST <span>STORIES.</span></h2>
+        </div>
+
+        <p class="section-side-note">READ. REFLECT. GROW.</p>
+      </div>
+
+
+      <div class="journal-grid">
+
+        <!-- ARTICLE 1 -->
+        <article class="journal-card" id="faith">
+
+          <a href="article.html?post=faith-in-everyday-life"
+             class="journal-card-image">
+            <img
+              src="assets/images/journal-01.jpg"
+              alt="Faith-inspired editorial photography"
+              loading="lazy"
+            >
+          </a>
+
+          <div class="journal-card-content">
+            <p class="article-category">FAITH & SPIRITUALITY</p>
+
+            <h3>
+              FAITH BEYOND THE FOUR WALLS.
+            </h3>
+
+            <p>
+              What does it mean to carry your faith into everyday life?
+              A reflection on living what you believe.
+            </p>
+
+            <a href="article.html?post=faith-in-everyday-life"
+               class="text-link">
+              READ MORE ↗
+            </a>
+          </div>
+
+        </article>
+
+
+        <!-- ARTICLE 2 -->
+        <article class="journal-card" id="identity">
+
+          <a href="article.html?post=knowing-your-identity"
+             class="journal-card-image">
+            <img
+              src="assets/images/journal-02.jpg"
+              alt="Portrait editorial representing identity"
+              loading="lazy"
+            >
+          </a>
+
+          <div class="journal-card-content">
+            <p class="article-category">IDENTITY & PURPOSE</p>
+
+            <h3>
+              YOU WERE NEVER DESIGNED TO BLEND IN.
+            </h3>
+
+            <p>
+              Understanding your identity and learning to stand
+              confidently in what makes you different.
+            </p>
+
+            <a href="article.html?post=knowing-your-identity"
+               class="text-link">
+              READ MORE ↗
+            </a>
+          </div>
+
+        </article>
+
+
+        <!-- ARTICLE 3 -->
+        <article class="journal-card" id="culture">
+
+          <a href="article.html?post=faith-and-fashion"
+             class="journal-card-image">
+            <img
+              src="assets/images/journal-03.jpg"
+              alt="Faith-inspired streetwear editorial"
+              loading="lazy"
+            >
+          </a>
+
+          <div class="journal-card-content">
+            <p class="article-category">FASHION & CULTURE</p>
+
+            <h3>
+              WHEN FASHION BECOMES A STATEMENT.
+            </h3>
+
+            <p>
+              Exploring the relationship between personal style,
+              culture and the messages we choose to represent.
+            </p>
+
+            <a href="article.html?post=faith-and-fashion"
+               class="text-link">
+              READ MORE ↗
+            </a>
+          </div>
+
+        </article>
+
+
+        <!-- ARTICLE 4 -->
+        <article class="journal-card" id="community">
+
+          <a href="article.html?post=building-community"
+             class="journal-card-image">
+            <img
+              src="assets/images/journal-04.jpg"
+              alt="Community and connection editorial"
+              loading="lazy"
+            >
+          </a>
+
+          <div class="journal-card-content">
+            <p class="article-category">COMMUNITY & STORIES</p>
+
+            <h3>
+              WE ARE MORE THAN WHAT WE WEAR.
+            </h3>
+
+            <p>
+              The importance of connection, encouragement and
+              building something meaningful together.
+            </p>
+
+            <a href="article.html?post=building-community"
+               class="text-link">
+              READ MORE ↗
+            </a>
+          </div>
+
+        </article>
+
+
+        <!-- ARTICLE 5 -->
+        <article class="journal-card">
+
+          <a href="article.html?post=purpose-over-pressure"
+             class="journal-card-image">
+            <img
+              src="assets/images/journal-05.jpg"
+              alt="Editorial photography about purpose"
+              loading="lazy"
+            >
+          </a>
+
+          <div class="journal-card-content">
+            <p class="article-category">LIFESTYLE</p>
+
+            <h3>
+              PURPOSE OVER PRESSURE.
+            </h3>
+
+            <p>
+              Learning to move at your own pace without allowing
+              comparison to define your journey.
+            </p>
+
+            <a href="article.html?post=purpose-over-pressure"
+               class="text-link">
+              READ MORE ↗
+            </a>
+          </div>
+
+        </article>
+
+
+        <!-- ARTICLE 6 -->
+        <article class="journal-card">
+
+          <a href="article.html?post=behind-the-brand"
+             class="journal-card-image">
+            <img
+              src="assets/images/journal-06.jpg"
+              alt="Behind the scenes of FOCUS ON GOD APPAREL"
+              loading="lazy"
+            >
+          </a>
+
+          <div class="journal-card-content">
+            <p class="article-category">BEHIND THE BRAND</p>
+
+            <h3>
+              BUILDING SOMETHING WITH PURPOSE.
+            </h3>
+
+            <p>
+              A closer look at the vision, decisions and work
+              behind FOCUS ON GOD APPAREL.
+            </p>
+
+            <a href="article.html?post=behind-the-brand"
+               class="text-link">
+              READ MORE ↗
+            </a>
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- BRAND QUOTE -->
+    <section class="journal-quote">
+
+      <div class="journal-quote-overlay"></div>
+
+      <div class="journal-quote-content">
+        <p class="eyebrow">A REMINDER TO CARRY WITH YOU</p>
+
+        <h2>
+          LET YOUR LIFE<br>
+          SPEAK <span>LOUDER.</span>
+        </h2>
+
+        <p>
+          Let your actions reflect your beliefs.
+          Let your purpose outlive the moment.
+        </p>
+      </div>
+
+    </section>
+
+
+    <!-- NEWSLETTER -->
+    <section class="section-padding journal-newsletter">
+
+      <div class="newsletter-content">
+        <p class="eyebrow">THE FOG LETTER</p>
+
+        <h2>
+          IDEAS WORTH<br>
+          <span>YOUR TIME.</span>
+        </h2>
+
+        <p>
+          Get updates about new journal entries, brand news,
+          collections and exclusive announcements.
+        </p>
+
+        <form id="journalNewsletterForm" class="newsletter-form">
+
+          <label for="journalEmail" class="visually-hidden">
+            Your email address
+          </label>
+
+          <input
+            type="email"
+            id="journalEmail"
+            name="email"
+            placeholder="ENTER YOUR EMAIL ADDRESS"
+            autocomplete="email"
+            required
+          >
+
+          <button type="submit" class="btn btn-primary">
+            SUBSCRIBE
+          </button>
+
+        </form>
+
+        <p class="newsletter-disclaimer">
+          By subscribing, you agree to receive brand updates.
+          You can unsubscribe at any time.
+        </p>
+
+        <p id="newsletterMessage" class="form-message" aria-live="polite"></p>
+      </div>
+
+    </section>
+
+
+    <!-- CLOSING CTA -->
+    <section class="journal-closing">
+
+      <p class="eyebrow">STAY CONNECTED TO THE MESSAGE</p>
+
+      <h2>
+        KEEP YOUR<br>
+        <span>FOCUS.</span>
+      </h2>
+
+      <a href="shop.html" class="btn btn-outline">
+        EXPLORE THE STORE
+      </a>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+    <div class="footer-main">
+
+      <div class="footer-brand">
+        <a href="home.html" class="brand-logo">
+          FOCUS<span> ON GOD</span>
+          <small>APPAREL</small>
+        </a>
+
+        <p>
+          Apparel with a purpose. Created to inspire a generation
+          to wear their faith boldly and walk in their purpose.
+        </p>
+
+        <p class="footer-motto">I AM A CHILD OF GOD.</p>
+      </div>
+
+      <div class="footer-column">
+        <h3>EXPLORE</h3>
+        <a href="home.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="collections.html">Collections</a>
+        <a href="lookbook.html">Lookbook</a>
+        <a href="our-story.html">Our Story</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>INFORMATION</h3>
+        <a href="contact.html">Contact Us</a>
+        <a href="shipping.html">Shipping & Delivery</a>
+        <a href="returns.html">Returns & Exchanges</a>
+        <a href="faq.html">FAQs</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>CONNECT</h3>
+        <a
+          href="https://www.instagram.com/focusongod.apparel/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Instagram ↗
+        </a>
+        <a href="journal.html">The Journal</a>
+        <a href="contact.html">Get In Touch</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>
+        © <span id="currentYear"></span> FOCUS ON GOD APPAREL.
+        ALL RIGHTS RESERVED.
+      </p>
+
+      <p>MADE WITH PURPOSE.</p>
+    </div>
+
+  </footer>
+
+
+  <!-- SCRIPTS -->
+  <script src="js/app.js"></script>
+  <script src="js/translations.js"></script>
+  <script src="js/cart.js"></script>
+
+  <script>
+    // MOBILE NAVIGATION
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNavigation = document.getElementById("mainNavigation");
+
+    if (menuToggle && mainNavigation) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen = mainNavigation.classList.toggle("active");
+
+        menuToggle.classList.toggle("active", isOpen);
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      mainNavigation.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+          mainNavigation.classList.remove("active");
+          menuToggle.classList.remove("active");
+          menuToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+    }
+
+
+    // COPYRIGHT YEAR
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+
+
+    // PAGE LOADER
+    window.addEventListener("load", () => {
+      const loader = document.getElementById("pageLoader");
+
+      if (loader) {
+        loader.classList.add("loader-hidden");
+
+        setTimeout(() => {
+          loader.style.display = "none";
+        }, 600);
+      }
+    });
+
+
+    // SCROLL REVEAL
+    const revealElements = document.querySelectorAll(
+      ".journal-card, .featured-article-content, .journal-intro, .journal-category"
+    );
+
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12
+      });
+
+      revealElements.forEach(element => {
+        element.classList.add("reveal-on-scroll");
+        revealObserver.observe(element);
+      });
+    } else {
+      revealElements.forEach(element => {
+        element.classList.add("is-visible");
+      });
+    }
+
+
+    // NEWSLETTER FORM
+    // This is a front-end placeholder until a newsletter service is connected.
+    const newsletterForm = document.getElementById("journalNewsletterForm");
+    const newsletterMessage = document.getElementById("newsletterMessage");
+
+    if (newsletterForm) {
+      newsletterForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        newsletterMessage.textContent =
+          "Newsletter registration is not connected yet. Please check back soon.";
+      });
+    }
+
+  </script>
+
+</body>
+</html>
