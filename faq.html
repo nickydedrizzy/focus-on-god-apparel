@@ -1,0 +1,1037 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Frequently Asked Questions | FOCUS ON GOD APPAREL</title>
+
+    <meta name="description" content="Find answers to frequently asked questions about FOCUS ON GOD APPAREL products, orders, payments, delivery, returns and customer accounts.">
+
+    <meta name="theme-color" content="#080808">
+
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .faq-hero {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 110px 7%;
+            position: relative;
+            background:
+                linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.85)),
+                url("assets/images/faq-hero.jpg") center/cover no-repeat;
+        }
+
+        .faq-hero-content {
+            max-width: 850px;
+        }
+
+        .faq-hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            line-height: 1;
+            letter-spacing: -3px;
+            margin: 20px 0;
+        }
+
+        .faq-hero h1 span {
+            color: #d71920;
+        }
+
+        .faq-hero p {
+            max-width: 620px;
+            margin: auto;
+            color: #ccc;
+            line-height: 1.9;
+        }
+
+        .faq-search-section {
+            padding: 55px 7%;
+            background: #101010;
+        }
+
+        .faq-search-container {
+            max-width: 750px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .faq-search-container h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .faq-search-box {
+            display: flex;
+            align-items: center;
+            border: 1px solid #383838;
+            background: #080808;
+            padding: 5px 18px;
+        }
+
+        .faq-search-box span {
+            color: #d71920;
+            font-size: 1.3rem;
+            margin-right: 12px;
+        }
+
+        .faq-search-box input {
+            flex: 1;
+            min-width: 0;
+            padding: 15px 0;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: #fff;
+            font-family: 'DM Sans', sans-serif;
+            font-size: .95rem;
+        }
+
+        .faq-search-box input::placeholder {
+            color: #777;
+        }
+
+        .faq-main {
+            padding: 100px 7%;
+            background: #080808;
+        }
+
+        .faq-container {
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        .faq-intro {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 65px;
+        }
+
+        .faq-intro h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            text-transform: uppercase;
+            font-weight: 800;
+            margin: 15px 0;
+        }
+
+        .faq-intro p {
+            color: #999;
+            line-height: 1.9;
+        }
+
+        .faq-category {
+            margin-bottom: 55px;
+        }
+
+        .faq-category-heading {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #292929;
+        }
+
+        .faq-category-heading span {
+            color: #d71920;
+            font-size: 1.4rem;
+        }
+
+        .faq-category-heading h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #292929;
+        }
+
+        .faq-question {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 23px 5px;
+            border: none;
+            background: transparent;
+            color: #fff;
+            text-align: left;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        .faq-question:hover {
+            color: #d71920;
+        }
+
+        .faq-plus {
+            width: 28px;
+            height: 28px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #444;
+            color: #d71920;
+            font-size: 1.2rem;
+            transition: transform .3s ease, background .3s ease;
+        }
+
+        .faq-item.active .faq-plus {
+            transform: rotate(45deg);
+            background: #d71920;
+            color: #fff;
+            border-color: #d71920;
+        }
+
+        .faq-answer {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows .3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            grid-template-rows: 1fr;
+        }
+
+        .faq-answer-inner {
+            overflow: hidden;
+        }
+
+        .faq-answer p {
+            padding: 0 45px 23px 5px;
+            color: #999;
+            line-height: 1.9;
+            font-size: .95rem;
+        }
+
+        .faq-answer a {
+            color: #d71920;
+            text-decoration: none;
+        }
+
+        .faq-answer a:hover {
+            text-decoration: underline;
+        }
+
+        .faq-no-results {
+            display: none;
+            text-align: center;
+            color: #aaa;
+            padding: 45px 20px;
+            border: 1px solid #292929;
+        }
+
+        .faq-no-results.visible {
+            display: block;
+        }
+
+        .faq-contact {
+            padding: 100px 7%;
+            text-align: center;
+            background:
+                linear-gradient(rgba(0,0,0,.78), rgba(0,0,0,.88)),
+                url("assets/images/faq-contact.jpg") center/cover no-repeat;
+        }
+
+        .faq-contact h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            margin: 15px 0;
+        }
+
+        .faq-contact h2 span {
+            color: #d71920;
+        }
+
+        .faq-contact p {
+            max-width: 620px;
+            margin: 0 auto 30px;
+            color: #ccc;
+            line-height: 1.9;
+        }
+
+        .faq-contact-link {
+            display: inline-block;
+            padding: 16px 30px;
+            background: #d71920;
+            color: #fff;
+            border: 1px solid #d71920;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: .8rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            transition: .3s ease;
+        }
+
+        .faq-contact-link:hover {
+            background: transparent;
+            color: #d71920;
+        }
+
+        @media (max-width: 600px) {
+            .faq-hero {
+                min-height: 50vh;
+                padding: 90px 6%;
+            }
+
+            .faq-hero h1 {
+                letter-spacing: -1.5px;
+            }
+
+            .faq-main {
+                padding: 75px 6%;
+            }
+
+            .faq-question {
+                font-size: .92rem;
+            }
+
+            .faq-answer p {
+                padding-right: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PAGE LOADER -->
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-logo">FOG<span>.</span></div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="header-container">
+
+            <a href="home.html" class="brand-logo">
+                <span>FOCUS</span> ON GOD
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="main-navigation" id="mainNavigation">
+                <a href="home.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="collections.html">Collections</a>
+                <a href="lookbook.html">Lookbook</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="journal.html">Journal</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="account.html">ACCOUNT</a>
+                <a href="cart.html">BAG</a>
+            </div>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="faq-hero">
+
+            <div class="faq-hero-content">
+
+                <span class="section-eyebrow">HELP CENTRE</span>
+
+                <h1>GOT <span>QUESTIONS?</span></h1>
+
+                <p>
+                    Everything you need to know about FOCUS ON GOD APPAREL.
+                    Find answers, understand how things work and get the
+                    support you need.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- SEARCH -->
+        <section class="faq-search-section">
+
+            <div class="faq-search-container">
+
+                <h2>WHAT ARE YOU LOOKING FOR?</h2>
+
+                <div class="faq-search-box">
+
+                    <span>⌕</span>
+
+                    <input
+                        type="search"
+                        id="faqSearch"
+                        placeholder="Search questions and answers..."
+                        aria-label="Search frequently asked questions">
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FAQ CONTENT -->
+        <section class="faq-main">
+
+            <div class="faq-container">
+
+                <div class="faq-intro">
+
+                    <span class="section-eyebrow">THE DETAILS MATTER</span>
+
+                    <h2>FREQUENTLY ASKED QUESTIONS</h2>
+
+                    <p>
+                        We believe shopping should be straightforward.
+                        Browse the categories below to find information
+                        about our products, orders and services.
+                    </p>
+
+                </div>
+
+                <!-- PRODUCTS -->
+                <div class="faq-category">
+
+                    <div class="faq-category-heading">
+                        <span>01</span>
+                        <h3>Products & Sizing</h3>
+                    </div>
+
+                    <div class="faq-item">
+
+                        <button class="faq-question" aria-expanded="false">
+                            What is FOCUS ON GOD APPAREL about?
+                            <span class="faq-plus">+</span>
+                        </button>
+
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>
+                                    FOCUS ON GOD is a faith-inspired apparel brand
+                                    built around the message of identity, purpose
+                                    and faith. Our clothing is designed to encourage
+                                    people to express what they believe and wear
+                                    their faith boldly.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="faq-item">
+
+                        <button class="faq-question" aria-expanded="false">
+                            What materials do you use?
+                            <span class="faq-plus">+</span>
+                        </button>
+
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>
+                                    Our product specifications vary by item.
+                                    Product pages will provide the available
+                                    fabric, weight and care information for each
+                                    garment. Check the individual product listing
+                                    before placing an order.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="faq-item">
+
+                        <button class="faq-question" aria-expanded="false">
+                            How do I choose the correct size?
+                            <span class="faq-plus">+</span>
+                        </button>
+
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>
+                                    Please consult the size guide on the relevant
+                                    product page before ordering. Compare the
+                                    garment measurements with a similar item you
+                                    already own. If you are unsure, contact our
+                                    team before purchasing.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="faq-item">
+
+                        <button class="faq-question" aria-expanded="false">
+                            Will sold-out products be restocked?
+                            <span class="faq-plus">+</span>
+                        </button>
+
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>
+                                    Restocks depend on the product and collection.
+                                    Some releases may be limited. Follow our
+                                    official social media pages for announcements
+                                    about new drops and restocks.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- ORDERS -->
+                <div class="faq-category">
+
+                    <div class="faq-category-heading">
+                        <span>02</span>
+                        <h3>Orders & Payments</h3>
+                    </div>
+
+                    <div class="faq-item">
+
+                        <button class="faq-question" aria-expanded="false">
+                            How do I place an order?
+                            <span class="faq-plus">+</span>
+                        </button>
+
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>
+                                    Browse our shop, select your preferred product,
+                                    choose the available size and quantity, and
+                                    follow the checkout instructions. Your order
+                                    is only confirmed once the payment and order
+                                    confirmation process has been completed.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="faq-item">
+
+                        <button class="faq-question" aria-expanded="false">
+                            Which payment methods do you accept?
+                            <span class="faq-plus">+</span>
+                        </button>
+
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>
+                                    Available payment methods will be displayed
+                                    during checkout. Payment options may vary
+                                    depending on your location. Always follow
+                                    the official payment instructions provided
+                                    at checkout.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="faq-item">
+
+                        <button class="faq-question" aria-expanded="false">
+                            Can I change or cancel an order?
+                            <span class="faq-plus">+</span>
+                        </button>
+
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>
+                                    Contact our team as soon as possible if you
+                                    need to change or cancel an order. Requests
+                                    depend on the order's processing and dispatch
+                                    status. A change or cancellation cannot be
+                                    guaranteed once an order has been processed.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="faq-item">
+
+                        <button class="faq-question" aria-expanded="false">
+                            How will I know if my order was confirmed?
+                            <span class="faq-plus">+</span>
+                        </button>
+
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>
+                                    Once the online ordering system is connected,
+                                    confirmed orders will be displayed in your
+                                    account and the configured confirmation
+                                    notification will be sent to your registered
+                                    contact details. Keep your order reference
+                                    for future enquiries.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- SHIPPING -->
+                <div class="faq-category">
+
+                    <div class="faq-category-heading">
+                        <span>03</span>
+                        <h3>Shipping & Delivery</h3>
+                    </div>
+
+                    <div class="faq-item">
+
+                        <button class="faq-question" aria-expanded="false">
+                            Where do you deliver?
+                            <span class="faq-plus">+</span>
+                        </button>
+
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>
+                                    Our brand is based in Gaborone, Botswana.
+                                    Delivery availability and international
+                                    shipping options will be confirmed during
+                                    checkout or through our customer-support
+                                    channels.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="faq-item">
+
+                        <button class="faq-question" aria-expanded="false">
+                            How much does delivery cost?
+                            <span class="faq-plus">+</span>
+                        </button>
+
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>
+                                    Delivery charges depend on the destination
+                                    and available delivery service. Any applicable
+                                    delivery fee should be shown before you
+                                    complete checkout. Do not assume delivery
+                                    is included in the product price.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="faq-item">
+
+                        <button class="faq-question" aria-expanded="false">
+                            How long will delivery take?
+                            <span class="faq-plus">+</span>
+                        </button>
+
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>
+                                    Delivery times depend on your location,
+                                    order processing and the delivery provider.
+                                    Estimated delivery information will be
+                                    communicated once the relevant shipping
+                                    arrangements are confirmed.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="faq-item">
+
+                        <button class="faq-question" aria-expanded="false">
+                            Can I track my order?
+                            <span class="faq-plus">+</span>
+                        </button>
+
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>
+                                    Order tracking will be available for
+                                    supported delivery services once our
+                                    shipping and tracking system has been
+                                    integrated. Where tracking is provided,
+                                    use the tracking details supplied with
+                                    your dispatch notification.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- RETURNS -->
+                <div class="faq-category">
+
+                    <div class="faq-category-heading">
+                        <span>04</span>
+                        <h3>Returns & Exchanges</h3>
+                    </div>
+
+                    <div class="faq-item">
+
+                        <button class="faq-question" aria-expanded="false">
+                            Can I return a product?
+                            <span class="faq-plus">+</span>
+                        </button>
+
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>
+                                    Returns will be handled according to the
+                                    brand's published returns policy and
+                                    applicable consumer-protection requirements.
+                                    Please contact our team before sending
+                                    anything back so that your request can
+                                    be reviewed.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="faq-item">
+
+                        <button class="faq-question" aria-expanded="false">
+                            Can I exchange an item for another size?
+                            <span class="faq-plus">+</span>
+                        </button>
+
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>
+                                    Size exchanges will depend on product
+                                    availability and the applicable exchange
+                                    policy. Contact our team with your order
+                                    reference and the size you would prefer.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="faq-item">
+
+                        <button class="faq-question" aria-expanded="false">
+                            What if my order arrives damaged or incorrect?
+                            <span class="faq-plus">+</span>
+                        </button>
+
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>
+                                    Contact us as soon as possible and include
+                                    your order reference, a description of the
+                                    issue and clear photographs where relevant.
+                                    We will review the matter and advise you
+                                    on the next steps.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- ACCOUNT -->
+                <div class="faq-category">
+
+                    <div class="faq-category-heading">
+                        <span>05</span>
+                        <h3>Accounts & Membership</h3>
+                    </div>
+
+                    <div class="faq-item">
+
+                        <button class="faq-question" aria-expanded="false">
+                            Do I need an account to shop?
+                            <span class="faq-plus">+</span>
+                        </button>
+
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>
+                                    Account requirements will be determined
+                                    by the final checkout configuration.
+                                    Creating an account is intended to make
+                                    it easier to manage your details, view
+                                    orders and access future member features.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="faq-item">
+
+                        <button class="faq-question" aria-expanded="false">
+                            I forgot my password. What should I do?
+                            <span class="faq-plus">+</span>
+                        </button>
+
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>
+                                    Once customer authentication is connected,
+                                    you will be able to use the password-reset
+                                    option on the login page. Follow the secure
+                                    instructions sent to your registered email
+                                    address.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="faq-item">
+
+                        <button class="faq-question" aria-expanded="false">
+                            Will there be a loyalty or rewards programme?
+                            <span class="faq-plus">+</span>
+                        </button>
+
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <p>
+                                    We intend to introduce membership and
+                                    customer-reward experiences as the brand
+                                    grows. Any available benefits, eligibility
+                                    requirements and programme terms will be
+                                    published when the programme officially
+                                    launches.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="faq-no-results" id="faqNoResults">
+                    <h3>No matching questions found.</h3>
+                    <p>Try a different search term or contact our team.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CONTACT CTA -->
+        <section class="faq-contact">
+
+            <span class="section-eyebrow">STILL NEED HELP?</span>
+
+            <h2>LET'S FIND<br><span>YOUR ANSWER.</span></h2>
+
+            <p>
+                If you cannot find what you are looking for, reach out to
+                our team. We would be glad to hear from you.
+            </p>
+
+            <a href="contact.html" class="faq-contact-link">
+                CONTACT OUR TEAM →
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+
+                <a href="home.html" class="brand-logo">
+                    <span>FOCUS</span> ON GOD
+                </a>
+
+                <p>
+                    Apparel with a purpose. Created to inspire a generation
+                    to wear their faith boldly and walk in their God-given purpose.
+                </p>
+
+                <span class="footer-motto">I AM A CHILD OF GOD.</span>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>EXPLORE</h3>
+
+                <a href="home.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="collections.html">Collections</a>
+                <a href="lookbook.html">Lookbook</a>
+                <a href="journal.html">Journal</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>THE BRAND</h3>
+
+                <a href="our-story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+                <a href="account.html">My Account</a>
+                <a href="wishlist.html">Wishlist</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>SUPPORT</h3>
+
+                <a href="faq.html">FAQs</a>
+                <a href="shipping.html">Shipping</a>
+                <a href="returns.html">Returns</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms & Conditions</a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                © <span id="currentYear"></span> FOCUS ON GOD APPAREL.
+                ALL RIGHTS RESERVED.
+            </p>
+
+            <p>MADE WITH PURPOSE. WORN WITH FAITH.</p>
+
+        </div>
+
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script src="js/translations.js"></script>
+
+    <script>
+        // MOBILE NAVIGATION
+        const menuToggle = document.getElementById("menuToggle");
+        const mainNavigation = document.getElementById("mainNavigation");
+
+        if (menuToggle && mainNavigation) {
+            menuToggle.addEventListener("click", () => {
+                const isOpen = mainNavigation.classList.toggle("active");
+
+                menuToggle.classList.toggle("active", isOpen);
+                menuToggle.setAttribute("aria-expanded", String(isOpen));
+            });
+        }
+
+        // CURRENT YEAR
+        document.getElementById("currentYear").textContent =
+            new Date().getFullYear();
+
+        // FAQ ACCORDION
+        const faqItems = document.querySelectorAll(".faq-item");
+
+        faqItems.forEach(item => {
+            const question = item.querySelector(".faq-question");
+
+            question.addEventListener("click", () => {
+                const isActive = item.classList.contains("active");
+
+                item.classList.toggle("active", !isActive);
+                question.setAttribute("aria-expanded", String(!isActive));
+            });
+        });
+
+        // FAQ SEARCH
+        const faqSearch = document.getElementById("faqSearch");
+        const faqCategories = document.querySelectorAll(".faq-category");
+        const noResults = document.getElementById("faqNoResults");
+
+        faqSearch.addEventListener("input", function() {
+            const searchTerm = this.value.trim().toLowerCase();
+            let totalMatches = 0;
+
+            faqCategories.forEach(category => {
+                const items = category.querySelectorAll(".faq-item");
+                let categoryMatches = 0;
+
+                items.forEach(item => {
+                    const searchableText = item.textContent.toLowerCase();
+                    const matches = searchableText.includes(searchTerm);
+
+                    item.style.display = matches ? "" : "none";
+
+                    if (matches) {
+                        categoryMatches++;
+                        totalMatches++;
+                    }
+                });
+
+                category.style.display = categoryMatches > 0 ? "" : "none";
+            });
+
+            noResults.classList.toggle(
+                "visible",
+                totalMatches === 0
+            );
+        });
+
+        // PAGE LOADER
+        window.addEventListener("load", function() {
+            const loader = document.getElementById("pageLoader");
+
+            if (loader) {
+                loader.classList.add("loaded");
+            }
+        });
+
+    </script>
+
+</body>
+</html>
