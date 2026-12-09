@@ -1,0 +1,811 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us | FOCUS ON GOD APPAREL</title>
+
+    <meta name="description" content="Get in touch with FOCUS ON GOD APPAREL. Contact our team for product enquiries, orders, collaborations and customer support.">
+
+    <meta name="theme-color" content="#080808">
+
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .contact-hero {
+            min-height: 65vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background:
+                linear-gradient(rgba(0,0,0,.62), rgba(0,0,0,.82)),
+                url("assets/images/contact-hero.jpg") center/cover no-repeat;
+            padding: 120px 7%;
+        }
+
+        .contact-hero-content {
+            max-width: 850px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(3rem, 8vw, 6.5rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -3px;
+            line-height: 1;
+            margin: 20px 0;
+        }
+
+        .contact-hero h1 span {
+            color: #d71920;
+        }
+
+        .contact-hero p {
+            max-width: 600px;
+            margin: 0 auto;
+            color: #d0d0d0;
+            font-size: 1.05rem;
+            line-height: 1.9;
+        }
+
+        .contact-main {
+            padding: 110px 7%;
+            background: #080808;
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: .85fr 1.15fr;
+            gap: 75px;
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .contact-information h2,
+        .contact-form-section h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            text-transform: uppercase;
+            font-weight: 800;
+            line-height: 1.15;
+            margin: 15px 0 20px;
+        }
+
+        .contact-information > p {
+            color: #aaa;
+            line-height: 1.9;
+            margin-bottom: 40px;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 22px 0;
+            border-bottom: 1px solid rgba(255,255,255,.1);
+        }
+
+        .contact-detail-icon {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(215,25,32,.5);
+            color: #d71920;
+            font-size: 1.2rem;
+        }
+
+        .contact-detail h3 {
+            font-size: .85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+        }
+
+        .contact-detail p,
+        .contact-detail a {
+            color: #aaa;
+            font-size: .95rem;
+            line-height: 1.7;
+            text-decoration: none;
+        }
+
+        .contact-detail a:hover {
+            color: #d71920;
+        }
+
+        .contact-socials {
+            display: flex;
+            gap: 12px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+
+        .contact-socials a {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid #333;
+            color: #fff;
+            text-decoration: none;
+            font-size: .8rem;
+            transition: .3s ease;
+        }
+
+        .contact-socials a:hover {
+            background: #d71920;
+            border-color: #d71920;
+            transform: translateY(-4px);
+        }
+
+        .contact-form-section {
+            padding: 45px;
+            background: #111;
+            border: 1px solid #252525;
+        }
+
+        .contact-form-section > p {
+            color: #999;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .contact-form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .form-group label {
+            color: #ddd;
+            font-size: .78rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 16px;
+            background: #080808;
+            border: 1px solid #303030;
+            color: #fff;
+            font-family: 'DM Sans', sans-serif;
+            font-size: .95rem;
+            outline: none;
+            transition: border-color .3s ease;
+            border-radius: 0;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #d71920;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #666;
+        }
+
+        .form-group select {
+            cursor: pointer;
+        }
+
+        .form-group select option {
+            background: #111;
+            color: #fff;
+        }
+
+        .form-group textarea {
+            min-height: 160px;
+            resize: vertical;
+        }
+
+        .contact-submit {
+            padding: 17px 30px;
+            background: #d71920;
+            color: #fff;
+            border: 1px solid #d71920;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .3s ease;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .contact-submit:hover {
+            background: transparent;
+            color: #d71920;
+        }
+
+        .contact-submit:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .form-status {
+            display: none;
+            padding: 15px;
+            line-height: 1.7;
+            font-size: .9rem;
+            border: 1px solid #444;
+            color: #ddd;
+        }
+
+        .form-status.visible {
+            display: block;
+        }
+
+        .contact-note {
+            color: #777;
+            font-size: .78rem;
+            line-height: 1.7;
+        }
+
+        .contact-banner {
+            padding: 100px 7%;
+            text-align: center;
+            background:
+                linear-gradient(rgba(0,0,0,.75), rgba(0,0,0,.85)),
+                url("assets/images/contact-banner.jpg") center/cover no-repeat;
+        }
+
+        .contact-banner h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2rem, 5vw, 4rem);
+            text-transform: uppercase;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .contact-banner h2 span {
+            color: #d71920;
+        }
+
+        .contact-banner p {
+            max-width: 650px;
+            margin: auto;
+            color: #ccc;
+            line-height: 1.9;
+        }
+
+        @media (max-width: 900px) {
+            .contact-layout {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+
+            .contact-information {
+                max-width: 650px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .contact-main {
+                padding: 75px 6%;
+            }
+
+            .contact-form-section {
+                padding: 28px 20px;
+            }
+
+            .contact-form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-hero {
+                min-height: 55vh;
+                padding: 100px 6%;
+            }
+
+            .contact-hero h1 {
+                letter-spacing: -1.5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PAGE LOADER -->
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-logo">FOG<span>.</span></div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="header-container">
+
+            <a href="home.html" class="brand-logo">
+                <span>FOCUS</span> ON GOD
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="main-navigation" id="mainNavigation">
+                <a href="home.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="collections.html">Collections</a>
+                <a href="lookbook.html">Lookbook</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="journal.html">Journal</a>
+                <a href="contact.html" class="active">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="account.html" aria-label="My account">ACCOUNT</a>
+                <a href="cart.html" aria-label="Shopping cart">BAG</a>
+            </div>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="contact-hero">
+            <div class="contact-hero-content">
+                <span class="section-eyebrow">WE WOULD LOVE TO HEAR FROM YOU</span>
+
+                <h1>LET'S <span>TALK.</span></h1>
+
+                <p>
+                    Questions about an order, our collections, collaborations
+                    or simply want to connect? Our team is here to help.
+                    Every meaningful connection starts somewhere.
+                </p>
+            </div>
+        </section>
+
+        <!-- CONTACT CONTENT -->
+        <section class="contact-main">
+
+            <div class="contact-layout">
+
+                <!-- CONTACT INFORMATION -->
+                <div class="contact-information reveal">
+
+                    <span class="section-eyebrow">GET IN TOUCH</span>
+
+                    <h2>WE'RE HERE<br>FOR YOU.</h2>
+
+                    <p>
+                        Whether you are placing your first order, looking for
+                        more information about a product, or interested in
+                        working with our brand, we welcome your message.
+                    </p>
+
+                    <div class="contact-detail">
+
+                        <div class="contact-detail-icon">⌖</div>
+
+                        <div>
+                            <h3>Our Location</h3>
+                            <p>Gaborone, Botswana</p>
+                        </div>
+
+                    </div>
+
+                    <div class="contact-detail">
+
+                        <div class="contact-detail-icon">◎</div>
+
+                        <div>
+                            <h3>Instagram</h3>
+                            <a href="https://www.instagram.com/focusongod.apparel/"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                @focusongod.apparel
+                            </a>
+                        </div>
+
+                    </div>
+
+                    <div class="contact-detail">
+
+                        <div class="contact-detail-icon">✉</div>
+
+                        <div>
+                            <h3>Customer Enquiries</h3>
+                            <p>
+                                Use the contact form to send your enquiry.
+                                Our official support email will be added
+                                once configured.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="contact-detail">
+
+                        <div class="contact-detail-icon">◷</div>
+
+                        <div>
+                            <h3>Support</h3>
+                            <p>
+                                Send us your enquiry at any time.
+                                Response times will depend on our support
+                                availability.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="contact-socials">
+
+                        <a href="https://www.instagram.com/focusongod.apparel/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="Instagram">IG</a>
+
+                    </div>
+
+                </div>
+
+                <!-- CONTACT FORM -->
+                <div class="contact-form-section reveal">
+
+                    <span class="section-eyebrow">SEND US A MESSAGE</span>
+
+                    <h2>HOW CAN WE<br>HELP YOU?</h2>
+
+                    <p>
+                        Complete the form below with as much detail as
+                        possible so we can understand your enquiry.
+                    </p>
+
+                    <form class="contact-form" id="contactForm">
+
+                        <div class="contact-form-row">
+
+                            <div class="form-group">
+                                <label for="firstName">First Name *</label>
+
+                                <input
+                                    type="text"
+                                    id="firstName"
+                                    name="firstName"
+                                    placeholder="Your first name"
+                                    autocomplete="given-name"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="lastName">Last Name *</label>
+
+                                <input
+                                    type="text"
+                                    id="lastName"
+                                    name="lastName"
+                                    placeholder="Your last name"
+                                    autocomplete="family-name"
+                                    required>
+                            </div>
+
+                        </div>
+
+                        <div class="contact-form-row">
+
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    placeholder="you@example.com"
+                                    autocomplete="email"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+
+                                <input
+                                    type="tel"
+                                    id="phone"
+                                    name="phone"
+                                    placeholder="Optional"
+                                    autocomplete="tel">
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="subject">What is your enquiry about? *</label>
+
+                            <select id="subject" name="subject" required>
+
+                                <option value="" disabled selected>
+                                    Select an enquiry category
+                                </option>
+
+                                <option value="Order Enquiry">
+                                    Order Enquiry
+                                </option>
+
+                                <option value="Product Information">
+                                    Product Information
+                                </option>
+
+                                <option value="Shipping and Delivery">
+                                    Shipping and Delivery
+                                </option>
+
+                                <option value="Returns and Exchanges">
+                                    Returns and Exchanges
+                                </option>
+
+                                <option value="Size and Fit">
+                                    Size and Fit
+                                </option>
+
+                                <option value="Collaborations">
+                                    Collaborations
+                                </option>
+
+                                <option value="Wholesale">
+                                    Wholesale
+                                </option>
+
+                                <option value="Other">
+                                    Something Else
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="orderNumber">
+                                Order Number (Optional)
+                            </label>
+
+                            <input
+                                type="text"
+                                id="orderNumber"
+                                name="orderNumber"
+                                placeholder="Enter your order number if applicable">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="message">Your Message *</label>
+
+                            <textarea
+                                id="message"
+                                name="message"
+                                placeholder="Tell us how we can help..."
+                                minlength="10"
+                                maxlength="3000"
+                                required></textarea>
+
+                        </div>
+
+                        <button type="submit" class="contact-submit" id="contactSubmit">
+                            SEND MESSAGE →
+                        </button>
+
+                        <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+
+                        <p class="contact-note">
+                            Your information is intended for handling your
+                            enquiry. This form is not connected to a message
+                            delivery service yet, so your message will not
+                            be sent or stored at this stage.
+                        </p>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- BRAND MESSAGE -->
+        <section class="contact-banner">
+
+            <span class="section-eyebrow">MORE THAN JUST APPAREL</span>
+
+            <h2>WEAR YOUR FAITH.<br><span>WALK YOUR PURPOSE.</span></h2>
+
+            <p>
+                FOCUS ON GOD is built on a message that goes beyond clothing.
+                We believe what you wear can reflect what you stand for.
+                Thank you for being part of the movement.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+
+                <a href="home.html" class="brand-logo">
+                    <span>FOCUS</span> ON GOD
+                </a>
+
+                <p>
+                    Apparel with a purpose. Created to inspire a generation
+                    to wear their faith boldly and walk in their God-given purpose.
+                </p>
+
+                <span class="footer-motto">I AM A CHILD OF GOD.</span>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>EXPLORE</h3>
+
+                <a href="home.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="collections.html">Collections</a>
+                <a href="lookbook.html">Lookbook</a>
+                <a href="journal.html">Journal</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>THE BRAND</h3>
+
+                <a href="our-story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+                <a href="account.html">My Account</a>
+                <a href="wishlist.html">Wishlist</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>SUPPORT</h3>
+
+                <a href="faq.html">FAQs</a>
+                <a href="shipping.html">Shipping</a>
+                <a href="returns.html">Returns</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms & Conditions</a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                © <span id="currentYear"></span> FOCUS ON GOD APPAREL.
+                ALL RIGHTS RESERVED.
+            </p>
+
+            <p>MADE WITH PURPOSE. WORN WITH FAITH.</p>
+
+        </div>
+
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script src="js/translations.js"></script>
+
+    <script>
+        // MOBILE NAVIGATION
+        const menuToggle = document.getElementById("menuToggle");
+        const mainNavigation = document.getElementById("mainNavigation");
+
+        if (menuToggle && mainNavigation) {
+            menuToggle.addEventListener("click", () => {
+                const isOpen = mainNavigation.classList.toggle("active");
+
+                menuToggle.classList.toggle("active", isOpen);
+                menuToggle.setAttribute("aria-expanded", String(isOpen));
+            });
+        }
+
+        // CURRENT YEAR
+        document.getElementById("currentYear").textContent =
+            new Date().getFullYear();
+
+        // CONTACT FORM FRONT-END VALIDATION
+        const contactForm = document.getElementById("contactForm");
+        const formStatus = document.getElementById("formStatus");
+
+        contactForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            if (!contactForm.checkValidity()) {
+                contactForm.reportValidity();
+                return;
+            }
+
+            formStatus.textContent =
+                "Your details have been validated, but message delivery has not been configured yet. Your message has NOT been sent. Please contact us through our official Instagram page for now.";
+
+            formStatus.classList.add("visible");
+        });
+
+        // PAGE LOADER
+        window.addEventListener("load", function() {
+            const loader = document.getElementById("pageLoader");
+
+            if (loader) {
+                loader.classList.add("loaded");
+            }
+        });
+
+        // SCROLL REVEAL
+        const revealElements = document.querySelectorAll(".reveal");
+
+        if ("IntersectionObserver" in window) {
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.12
+            });
+
+            revealElements.forEach(element => {
+                revealObserver.observe(element);
+            });
+        } else {
+            revealElements.forEach(element => {
+                element.classList.add("visible");
+            });
+        }
+    </script>
+
+</body>
+</html>
