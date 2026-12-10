@@ -1,0 +1,849 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="Celebrate meaningful moments with FOCUS ON GOD APPAREL. Discover thoughtful faith-inspired gifting ideas for birthdays, graduations and special occasions.">
+    <title>Gift Registry | FOCUS ON GOD APPAREL</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .registry-page {
+            min-height: 100vh;
+            background: #080808;
+            color: #fff;
+        }
+
+        .registry-hero {
+            min-height: 440px;
+            padding: 80px 8%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background:
+                linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.88)),
+                url("assets/registry-hero.jpg") center/cover no-repeat,
+                #171717;
+            border-bottom: 1px solid #292929;
+        }
+
+        .registry-hero span,
+        .registry-label {
+            color: #d71920;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .registry-hero h1 {
+            max-width: 850px;
+            margin: 20px 0;
+            font-size: clamp(38px, 7vw, 76px);
+            line-height: 1.05;
+            text-transform: uppercase;
+        }
+
+        .registry-hero p {
+            max-width: 620px;
+            color: #bbb;
+            font-size: 12px;
+            line-height: 2;
+        }
+
+        .registry-hero a {
+            display: inline-block;
+            margin-top: 28px;
+            padding: 16px 27px;
+            background: #d71920;
+            color: #fff;
+            text-decoration: none;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: .3s;
+        }
+
+        .registry-hero a:hover {
+            background: transparent;
+            outline: 1px solid #d71920;
+        }
+
+        .registry-container {
+            width: min(1080px, 90%);
+            margin: 80px auto 100px;
+        }
+
+        .registry-intro {
+            max-width: 760px;
+            margin: 0 auto 75px;
+            text-align: center;
+        }
+
+        .registry-intro h2 {
+            font-size: 26px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .registry-intro p {
+            color: #999;
+            font-size: 12px;
+            line-height: 2;
+        }
+
+        .registry-section {
+            margin-bottom: 80px;
+        }
+
+        .registry-heading {
+            margin-bottom: 30px;
+        }
+
+        .registry-heading span {
+            color: #d71920;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .registry-heading h2 {
+            font-size: 25px;
+            text-transform: uppercase;
+            margin-top: 12px;
+        }
+
+        .registry-heading p {
+            max-width: 680px;
+            color: #999;
+            font-size: 12px;
+            line-height: 1.9;
+            margin-top: 12px;
+        }
+
+        .registry-occasions {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .occasion-card {
+            min-height: 230px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            background:
+                linear-gradient(rgba(0,0,0,.15), rgba(0,0,0,.9)),
+                var(--occasion-image) center/cover no-repeat,
+                #171717;
+            border: 1px solid #292929;
+            transition: .3s;
+        }
+
+        .occasion-card:hover {
+            border-color: #d71920;
+            transform: translateY(-4px);
+        }
+
+        .occasion-card span {
+            color: #e52b32;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .occasion-card h3 {
+            font-size: 18px;
+            text-transform: uppercase;
+            margin: 12px 0 8px;
+        }
+
+        .occasion-card p {
+            color: #bbb;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .registry-gift-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .registry-gift {
+            padding: 30px;
+            background: #101010;
+            border: 1px solid #292929;
+        }
+
+        .registry-gift span {
+            color: #d71920;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .registry-gift h3 {
+            font-size: 16px;
+            text-transform: uppercase;
+            margin: 15px 0 10px;
+        }
+
+        .registry-gift p {
+            color: #999;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        .registry-gift a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #fff;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-bottom: 1px solid #d71920;
+            padding-bottom: 7px;
+        }
+
+        .registry-process {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .process-card {
+            padding: 28px;
+            background: #101010;
+            border: 1px solid #292929;
+        }
+
+        .process-card strong {
+            display: block;
+            color: #d71920;
+            font-size: 30px;
+            margin-bottom: 18px;
+        }
+
+        .process-card h3 {
+            font-size: 13px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .process-card p {
+            color: #999;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        .registry-form-section {
+            padding: 40px;
+            background: #101010;
+            border: 1px solid #292929;
+        }
+
+        .registry-form-section h2 {
+            font-size: 23px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .registry-form-section > p {
+            color: #999;
+            font-size: 12px;
+            line-height: 1.9;
+            margin-bottom: 28px;
+        }
+
+        .registry-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .registry-field {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .registry-field.full {
+            grid-column: 1 / -1;
+        }
+
+        .registry-field label {
+            color: #ccc;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .registry-field input,
+        .registry-field select,
+        .registry-field textarea {
+            width: 100%;
+            padding: 14px;
+            background: #080808;
+            color: #fff;
+            border: 1px solid #333;
+            border-radius: 0;
+            font-family: inherit;
+            font-size: 12px;
+        }
+
+        .registry-field textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .registry-field input:focus,
+        .registry-field select:focus,
+        .registry-field textarea:focus {
+            outline: 1px solid #d71920;
+            border-color: #d71920;
+        }
+
+        .registry-submit {
+            grid-column: 1 / -1;
+            padding: 16px;
+            background: #d71920;
+            border: 1px solid #d71920;
+            color: #fff;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .registry-submit:hover {
+            background: transparent;
+        }
+
+        .registry-notice {
+            margin-top: 22px;
+            padding: 18px;
+            background: #180d0d;
+            border: 1px solid #5b2929;
+            color: #d6baba;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        .registry-message {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #5b2929;
+            color: #fff;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .registry-message.visible {
+            display: block;
+        }
+
+        .registry-banner {
+            padding: 55px 30px;
+            text-align: center;
+            background:
+                linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.88)),
+                url("assets/registry-banner.jpg") center/cover no-repeat,
+                #171717;
+            border: 1px solid #292929;
+        }
+
+        .registry-banner h2 {
+            font-size: clamp(23px, 4vw, 36px);
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .registry-banner p {
+            max-width: 650px;
+            margin: 0 auto;
+            color: #bbb;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        .registry-banner a {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 15px 25px;
+            background: #d71920;
+            color: #fff;
+            text-decoration: none;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 750px) {
+            .registry-occasions,
+            .registry-process {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .registry-hero {
+                min-height: 340px;
+                padding: 55px 6%;
+            }
+
+            .registry-occasions,
+            .registry-gift-grid,
+            .registry-process,
+            .registry-form {
+                grid-template-columns: 1fr;
+            }
+
+            .registry-field.full,
+            .registry-submit {
+                grid-column: auto;
+            }
+
+            .registry-form-section {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="registry-page">
+
+        <header class="site-header">
+            <div class="logo">
+                <a href="home.html">FOCUS <span>ON GOD</span></a>
+            </div>
+
+            <nav class="main-nav">
+                <a href="home.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="collections.html">Collections</a>
+                <a href="lookbook.html">Lookbook</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="wishlist.html">Wishlist</a>
+                <a href="cart.html">Cart</a>
+                <a href="profile.html">My Account</a>
+            </div>
+        </header>
+
+        <section class="registry-hero">
+            <span>Give With Meaning</span>
+
+            <h1>Make Their Moment Meaningful.</h1>
+
+            <p>
+                Some gifts are more than things.
+                Celebrate the people who matter with apparel
+                that carries a message of faith, identity
+                and purpose.
+            </p>
+
+            <a href="#gift-ideas">Explore Gift Ideas</a>
+        </section>
+
+        <main class="registry-container">
+
+            <section class="registry-intro">
+                <h2>A Gift That Says Something.</h2>
+
+                <p>
+                    Whether someone is celebrating a new chapter,
+                    reaching a milestone or simply deserving
+                    something thoughtful, FOCUS ON GOD APPAREL
+                    offers a way to make the moment personal.
+                </p>
+            </section>
+
+            <section class="registry-section">
+
+                <div class="registry-heading">
+                    <span>01 / The Occasion</span>
+                    <h2>Celebrate Every Chapter.</h2>
+
+                    <p>
+                        Find inspiration for different occasions
+                        and meaningful moments throughout life.
+                    </p>
+                </div>
+
+                <div class="registry-occasions">
+
+                    <article class="occasion-card"
+                        style="--occasion-image: url('assets/registry-birthday.jpg');">
+                        <span>Celebrate Life</span>
+                        <h3>Birthdays</h3>
+                        <p>
+                            Make another year memorable with
+                            a gift that reflects who they are.
+                        </p>
+                    </article>
+
+                    <article class="occasion-card"
+                        style="--occasion-image: url('assets/registry-graduation.jpg');">
+                        <span>New Beginnings</span>
+                        <h3>Graduations</h3>
+                        <p>
+                            Celebrate dedication, growth
+                            and the beginning of a new journey.
+                        </p>
+                    </article>
+
+                    <article class="occasion-card"
+                        style="--occasion-image: url('assets/registry-faith.jpg');">
+                        <span>Faith & Identity</span>
+                        <h3>Faith Milestones</h3>
+                        <p>
+                            Mark meaningful moments in someone's
+                            walk of faith.
+                        </p>
+                    </article>
+
+                    <article class="occasion-card"
+                        style="--occasion-image: url('assets/registry-anniversary.jpg');">
+                        <span>Meaningful Connections</span>
+                        <h3>Anniversaries</h3>
+                        <p>
+                            Celebrate the people and memories
+                            that continue to matter.
+                        </p>
+                    </article>
+
+                    <article class="occasion-card"
+                        style="--occasion-image: url('assets/registry-achievement.jpg');">
+                        <span>Recognise Growth</span>
+                        <h3>Achievements</h3>
+                        <p>
+                            Honour hard work, personal growth
+                            and important accomplishments.
+                        </p>
+                    </article>
+
+                    <article class="occasion-card"
+                        style="--occasion-image: url('assets/registry-justbecause.jpg');">
+                        <span>No Occasion Needed</span>
+                        <h3>Just Because</h3>
+                        <p>
+                            Sometimes the best gifts are
+                            the ones nobody expects.
+                        </p>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <section class="registry-section" id="gift-ideas">
+
+                <div class="registry-heading">
+                    <span>02 / Gift Inspiration</span>
+                    <h2>Find Something Worth Giving.</h2>
+
+                    <p>
+                        Explore our gifting options and discover
+                        ways to make your selection more personal.
+                    </p>
+                </div>
+
+                <div class="registry-gift-grid">
+
+                    <article class="registry-gift">
+                        <span>01 / Apparel</span>
+                        <h3>Faith-Inspired Clothing</h3>
+                        <p>
+                            Explore our T-shirts, hoodies and
+                            other apparel pieces. Choose something
+                            that reflects the recipient's style.
+                        </p>
+                        <a href="shop.html">Explore The Shop</a>
+                    </article>
+
+                    <article class="registry-gift">
+                        <span>02 / Collections</span>
+                        <h3>Curated Collections</h3>
+                        <p>
+                            Discover pieces grouped by collection
+                            and find a design that communicates
+                            something meaningful.
+                        </p>
+                        <a href="collections.html">View Collections</a>
+                    </article>
+
+                    <article class="registry-gift">
+                        <span>03 / Gift Cards</span>
+                        <h3>Let Them Choose.</h3>
+                        <p>
+                            Explore our gift card information
+                            for a gifting option that gives
+                            the recipient more choice.
+                        </p>
+                        <a href="gift-cards.html">Explore Gift Cards</a>
+                    </article>
+
+                    <article class="registry-gift">
+                        <span>04 / Personal Touch</span>
+                        <h3>A Thoughtful Message.</h3>
+                        <p>
+                            Add a personal message to your
+                            gifting idea and make the experience
+                            feel more intentional.
+                        </p>
+                        <a href="#registry-request">Make An Enquiry</a>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <section class="registry-section">
+
+                <div class="registry-heading">
+                    <span>03 / How It Works</span>
+                    <h2>Make Gifting Simple.</h2>
+
+                    <p>
+                        Our suggested gifting process is designed
+                        to help you plan your selection.
+                    </p>
+                </div>
+
+                <div class="registry-process">
+
+                    <article class="process-card">
+                        <strong>01</strong>
+                        <h3>Choose Your Gift.</h3>
+                        <p>
+                            Explore the available products
+                            and identify something the recipient
+                            would appreciate.
+                        </p>
+                    </article>
+
+                    <article class="process-card">
+                        <strong>02</strong>
+                        <h3>Share Your Details.</h3>
+                        <p>
+                            Tell us about the occasion, your
+                            preferred item and any special
+                            requirements.
+                        </p>
+                    </article>
+
+                    <article class="process-card">
+                        <strong>03</strong>
+                        <h3>Confirm Availability.</h3>
+                        <p>
+                            Contact our team to discuss product
+                            availability, pricing, delivery
+                            and the next steps.
+                        </p>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <section class="registry-section" id="registry-request">
+
+                <div class="registry-form-section">
+
+                    <span class="registry-label">04 / Gift Enquiry</span>
+
+                    <h2>Let's Plan Something Meaningful.</h2>
+
+                    <p>
+                        Tell us what you have in mind.
+                        Our team can use your enquiry to understand
+                        the gifting idea you would like to explore.
+                    </p>
+
+                    <form class="registry-form" id="registryForm">
+
+                        <div class="registry-field">
+                            <label for="senderName">Your Name</label>
+                            <input
+                                type="text"
+                                id="senderName"
+                                name="senderName"
+                                placeholder="Enter your name"
+                                required
+                            >
+                        </div>
+
+                        <div class="registry-field">
+                            <label for="senderEmail">Email Address</label>
+                            <input
+                                type="email"
+                                id="senderEmail"
+                                name="senderEmail"
+                                placeholder="Enter your email"
+                                required
+                            >
+                        </div>
+
+                        <div class="registry-field">
+                            <label for="occasion">Occasion</label>
+                            <select id="occasion" name="occasion" required>
+                                <option value="">Select an occasion</option>
+                                <option value="Birthday">Birthday</option>
+                                <option value="Graduation">Graduation</option>
+                                <option value="Faith milestone">Faith milestone</option>
+                                <option value="Anniversary">Anniversary</option>
+                                <option value="Achievement">Achievement</option>
+                                <option value="Just because">Just because</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="registry-field">
+                            <label for="giftType">Gift Preference</label>
+                            <select id="giftType" name="giftType" required>
+                                <option value="">Choose a preference</option>
+                                <option value="T-shirt">T-shirt</option>
+                                <option value="Hoodie">Hoodie</option>
+                                <option value="Bottoms">Bottoms</option>
+                                <option value="Gift card">Gift card</option>
+                                <option value="Not sure yet">Not sure yet</option>
+                            </select>
+                        </div>
+
+                        <div class="registry-field">
+                            <label for="recipientName">Recipient Name (Optional)</label>
+                            <input
+                                type="text"
+                                id="recipientName"
+                                name="recipientName"
+                                placeholder="Who are you celebrating?"
+                            >
+                        </div>
+
+                        <div class="registry-field">
+                            <label for="eventDate">Occasion Date (Optional)</label>
+                            <input
+                                type="date"
+                                id="eventDate"
+                                name="eventDate"
+                            >
+                        </div>
+
+                        <div class="registry-field full">
+                            <label for="giftMessage">Tell Us More</label>
+                            <textarea
+                                id="giftMessage"
+                                name="giftMessage"
+                                placeholder="Describe your gifting idea, preferred product or any questions..."
+                            ></textarea>
+                        </div>
+
+                        <button type="submit" class="registry-submit">
+                            Prepare Enquiry
+                        </button>
+
+                    </form>
+
+                    <div
+                        class="registry-message"
+                        id="registryMessage"
+                        role="status"
+                        aria-live="polite"
+                    ></div>
+
+                    <div class="registry-notice">
+                        <strong>Important:</strong>
+                        This enquiry form is currently a front-end
+                        preview. It does not send or store submissions.
+                        Gift registry creation, gift reservations,
+                        payments, personalised packaging and delivery
+                        arrangements are not yet activated. Contact
+                        the brand directly to confirm availability
+                        and arrangements.
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="registry-banner">
+                <h2>Give Them Something That Means Something.</h2>
+
+                <p>
+                    Explore the collection and find a piece
+                    that carries more than a design.
+                    Let the message speak.
+                </p>
+
+                <a href="shop.html">Shop FOCUS ON GOD</a>
+            </section>
+
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-brand">
+                <h2>FOCUS ON GOD</h2>
+                <p>Wear your faith boldly. Walk your purpose.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="shop.html">Shop</a>
+                <a href="collections.html">Collections</a>
+                <a href="gift-cards.html">Gift Cards</a>
+                <a href="gift-registry.html">Gift Registry</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="journal.html">Journal</a>
+                <a href="community.html">Community</a>
+                <a href="contact.html">Contact</a>
+                <a href="faq.html">FAQs</a>
+                <a href="shipping.html">Shipping</a>
+                <a href="returns.html">Returns</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms & Conditions</a>
+            </div>
+
+            <p class="copyright">
+                © 2026 FOCUS ON GOD APPAREL. ALL RIGHTS RESERVED.
+            </p>
+        </footer>
+
+    </div>
+
+    <script src="js/translations.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        const registryForm = document.getElementById("registryForm");
+        const registryMessage = document.getElementById("registryMessage");
+
+        registryForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            if (!registryForm.reportValidity()) {
+                return;
+            }
+
+            registryMessage.textContent =
+                "Your enquiry has been prepared in this website preview, but it has not been sent. Please use the Contact page to reach the brand.";
+
+            registryMessage.classList.add("visible");
+        });
+    </script>
+
+</body>
+</html>
