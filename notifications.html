@@ -1,0 +1,875 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage your FOCUS ON GOD APPAREL notifications, order updates and account alerts.">
+  <meta name="theme-color" content="#080808">
+  <title>Notifications | FOCUS ON GOD APPAREL</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <style>
+    .notifications-page {
+      background: #080808;
+      color: #f5f5f5;
+      min-height: 100vh;
+    }
+
+    .notifications-page .eyebrow {
+      color: #e52b35;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .notifications-hero {
+      padding: 85px 8% 65px;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.94), rgba(0,0,0,.65)),
+        url("assets/notifications-hero.jpg") center/cover no-repeat,
+        #171717;
+      border-bottom: 1px solid #252525;
+    }
+
+    .notifications-hero-content {
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    .notifications-hero h1 {
+      font-size: clamp(40px, 7vw, 76px);
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: -2px;
+      margin: 17px 0;
+    }
+
+    .notifications-hero h1 span {
+      color: #e52b35;
+    }
+
+    .notifications-hero p {
+      max-width: 600px;
+      color: #bbb;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .notification-notice {
+      max-width: 1150px;
+      margin: 30px auto 0;
+      padding: 20px 24px;
+      border: 1px solid rgba(229,43,53,.5);
+      background: rgba(229,43,53,.07);
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+    }
+
+    .notification-notice .notice-icon {
+      color: #e52b35;
+      font-size: 21px;
+      font-weight: 900;
+    }
+
+    .notification-notice p {
+      margin: 0;
+      color: #bbb;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .notification-notice strong {
+      color: #fff;
+    }
+
+    .notifications-layout {
+      max-width: 1250px;
+      margin: 65px auto 100px;
+      padding: 0 7%;
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 35px;
+      align-items: start;
+    }
+
+    .notification-sidebar {
+      background: #121212;
+      border: 1px solid #292929;
+      padding: 25px 20px;
+      position: sticky;
+      top: 25px;
+    }
+
+    .sidebar-heading {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #777;
+      margin-bottom: 20px;
+    }
+
+    .notification-filter {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #aaa;
+      text-align: left;
+      padding: 13px 12px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: .25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .notification-filter:hover,
+    .notification-filter.active {
+      color: #fff;
+      background: #242424;
+    }
+
+    .notification-filter.active {
+      border-left: 2px solid #e52b35;
+    }
+
+    .filter-count {
+      color: #777;
+      font-size: 10px;
+    }
+
+    .notification-main {
+      min-width: 0;
+    }
+
+    .notification-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .notification-toolbar h2 {
+      font-size: 25px;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .toolbar-btn {
+      padding: 11px 15px;
+      border: 1px solid #383838;
+      background: transparent;
+      color: #ccc;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: .25s ease;
+    }
+
+    .toolbar-btn:hover {
+      background: #e52b35;
+      border-color: #e52b35;
+      color: #fff;
+    }
+
+    .notification-list {
+      border: 1px solid #292929;
+      background: #111;
+    }
+
+    .notification-card {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      padding: 24px;
+      border-bottom: 1px solid #292929;
+      transition: .25s ease;
+    }
+
+    .notification-card:last-child {
+      border-bottom: none;
+    }
+
+    .notification-card:hover {
+      background: #171717;
+    }
+
+    .notification-icon {
+      flex: 0 0 44px;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #241416;
+      color: #e52b35;
+      font-size: 19px;
+      border: 1px solid #452326;
+    }
+
+    .notification-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .notification-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .notification-meta h3 {
+      font-size: 13px;
+      margin: 0;
+      text-transform: uppercase;
+    }
+
+    .notification-time {
+      color: #777;
+      font-size: 10px;
+    }
+
+    .notification-content p {
+      color: #999;
+      font-size: 12px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .notification-category {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #e52b35;
+    }
+
+    .notification-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #e52b35;
+      margin-top: 6px;
+      flex: 0 0 7px;
+    }
+
+    .notification-card.read .notification-dot {
+      background: transparent;
+      border: 1px solid #555;
+    }
+
+    .notification-card.read .notification-meta h3 {
+      color: #aaa;
+    }
+
+    .notification-card.hidden {
+      display: none;
+    }
+
+    .notification-empty {
+      display: none;
+      padding: 65px 25px;
+      text-align: center;
+      background: #111;
+      border: 1px solid #292929;
+    }
+
+    .notification-empty.show {
+      display: block;
+    }
+
+    .empty-symbol {
+      color: #e52b35;
+      font-size: 45px;
+      margin-bottom: 20px;
+    }
+
+    .notification-empty h3 {
+      text-transform: uppercase;
+      font-size: 19px;
+      margin-bottom: 12px;
+    }
+
+    .notification-empty p {
+      color: #888;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .notification-settings {
+      margin-top: 55px;
+      padding: 35px;
+      background: #121212;
+      border: 1px solid #292929;
+    }
+
+    .notification-settings h2 {
+      font-size: 24px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .notification-settings > p {
+      color: #888;
+      font-size: 12px;
+      line-height: 1.8;
+      margin-bottom: 25px;
+    }
+
+    .preference-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 18px 0;
+      border-top: 1px solid #292929;
+    }
+
+    .preference-copy h3 {
+      font-size: 12px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .preference-copy p {
+      color: #888;
+      font-size: 11px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .preference-row input {
+      accent-color: #e52b35;
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .settings-message {
+      min-height: 20px;
+      color: #e6a1a5;
+      font-size: 11px;
+      margin-top: 15px;
+    }
+
+    .notifications-bottom {
+      max-width: 1250px;
+      margin: 0 auto 90px;
+      padding: 0 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .notifications-bottom p {
+      color: #777;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .notifications-bottom a {
+      color: #e52b35;
+      text-decoration: none;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 850px) {
+      .notifications-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .notification-sidebar {
+        position: static;
+      }
+
+      .notification-filters {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .notification-filter {
+        font-size: 10px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .notifications-hero {
+        padding: 75px 7% 55px;
+      }
+
+      .notification-notice {
+        margin: 25px 7% 0;
+      }
+
+      .notifications-layout {
+        margin: 45px auto 70px;
+        padding: 0 5%;
+      }
+
+      .notification-toolbar h2 {
+        font-size: 21px;
+      }
+
+      .notification-card {
+        padding: 18px 14px;
+        gap: 12px;
+      }
+
+      .notification-icon {
+        flex-basis: 36px;
+        width: 36px;
+        height: 36px;
+        font-size: 15px;
+      }
+
+      .notification-filters {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .notification-settings {
+        padding: 25px 18px;
+      }
+
+      .preference-row {
+        align-items: flex-start;
+      }
+
+      .notifications-bottom {
+        padding: 0 7%;
+      }
+    }
+  </style>
+</head>
+
+<body class="notifications-page">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="home.html" class="logo" aria-label="Focus on God Apparel home">
+        FOCUS ON GOD<span>.</span>
+      </a>
+
+      <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-navigation">
+        <a href="home.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="collections.html">Collections</a>
+        <a href="lookbook.html">Lookbook</a>
+        <a href="our-story.html">Our Story</a>
+        <a href="journal.html">Journal</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="wishlist.html" aria-label="Wishlist">♡</a>
+        <a href="cart.html" aria-label="Shopping bag">Bag</a>
+        <a href="account.html" aria-label="My account">Account</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="notifications-hero">
+      <div class="notifications-hero-content">
+        <span class="eyebrow">MY ACCOUNT / NOTIFICATIONS</span>
+        <h1>Stay in the <span>know.</span></h1>
+        <p>
+          Your updates, your orders, your account activity. A central place
+          for everything happening across your FOCUS ON GOD experience.
+        </p>
+      </div>
+    </section>
+
+    <!-- STATUS NOTICE -->
+    <div class="notification-notice">
+      <div class="notice-icon">!</div>
+      <p>
+        <strong>Notification centre preview:</strong> This page currently
+        demonstrates the planned interface using sample notifications.
+        Real order alerts, account messages, email delivery, push notifications
+        and saved preferences require backend integration.
+      </p>
+    </div>
+
+    <!-- NOTIFICATIONS AREA -->
+    <section class="notifications-layout">
+
+      <!-- SIDEBAR -->
+      <aside class="notification-sidebar">
+        <div class="sidebar-heading">Notification filters</div>
+
+        <div class="notification-filters">
+          <button class="notification-filter active" data-filter="all">
+            All notifications
+            <span class="filter-count">04</span>
+          </button>
+
+          <button class="notification-filter" data-filter="orders">
+            Orders
+          </button>
+
+          <button class="notification-filter" data-filter="payments">
+            Payments
+          </button>
+
+          <button class="notification-filter" data-filter="delivery">
+            Delivery
+          </button>
+
+          <button class="notification-filter" data-filter="promotions">
+            Promotions
+          </button>
+
+          <button class="notification-filter" data-filter="account">
+            Account
+          </button>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <div class="notification-main">
+
+        <div class="notification-toolbar">
+          <h2>Recent activity</h2>
+
+          <div class="toolbar-actions">
+            <button class="toolbar-btn" id="mark-all-read" type="button">
+              Mark all read
+            </button>
+
+            <button class="toolbar-btn" id="show-unread" type="button">
+              Show unread
+            </button>
+          </div>
+        </div>
+
+        <div class="notification-list" id="notification-list">
+
+          <article class="notification-card" data-category="orders">
+            <div class="notification-icon" aria-hidden="true">▣</div>
+
+            <div class="notification-content">
+              <div class="notification-meta">
+                <h3>Order updates</h3>
+                <span class="notification-time">Sample notification</span>
+              </div>
+
+              <p>
+                When an order is successfully placed, you will be able
+                to view confirmation details and follow its progress here.
+              </p>
+
+              <span class="notification-category">Orders</span>
+            </div>
+
+            <span class="notification-dot" aria-label="Unread indicator"></span>
+          </article>
+
+          <article class="notification-card" data-category="payments">
+            <div class="notification-icon" aria-hidden="true">◇</div>
+
+            <div class="notification-content">
+              <div class="notification-meta">
+                <h3>Payment updates</h3>
+                <span class="notification-time">Sample notification</span>
+              </div>
+
+              <p>
+                Payment confirmations and relevant payment status changes
+                may appear here after a secure payment integration is connected.
+              </p>
+
+              <span class="notification-category">Payments</span>
+            </div>
+
+            <span class="notification-dot" aria-label="Unread indicator"></span>
+          </article>
+
+          <article class="notification-card" data-category="delivery">
+            <div class="notification-icon" aria-hidden="true">⌖</div>
+
+            <div class="notification-content">
+              <div class="notification-meta">
+                <h3>Delivery progress</h3>
+                <span class="notification-time">Sample notification</span>
+              </div>
+
+              <p>
+                Shipping confirmations, dispatch updates and available
+                tracking information may be displayed here.
+              </p>
+
+              <span class="notification-category">Delivery</span>
+            </div>
+
+            <span class="notification-dot" aria-label="Unread indicator"></span>
+          </article>
+
+          <article class="notification-card" data-category="promotions">
+            <div class="notification-icon" aria-hidden="true">✦</div>
+
+            <div class="notification-content">
+              <div class="notification-meta">
+                <h3>Brand announcements</h3>
+                <span class="notification-time">Sample notification</span>
+              </div>
+
+              <p>
+                Be among the first to hear about new collections, campaigns,
+                special announcements and selected member experiences.
+              </p>
+
+              <span class="notification-category">Promotions</span>
+            </div>
+
+            <span class="notification-dot" aria-label="Unread indicator"></span>
+          </article>
+
+          <article class="notification-card" data-category="account">
+            <div class="notification-icon" aria-hidden="true">◎</div>
+
+            <div class="notification-content">
+              <div class="notification-meta">
+                <h3>Account security</h3>
+                <span class="notification-time">Sample notification</span>
+              </div>
+
+              <p>
+                Important account events, such as security-related changes,
+                may be communicated through this notification centre.
+              </p>
+
+              <span class="notification-category">Account</span>
+            </div>
+
+            <span class="notification-dot" aria-label="Unread indicator"></span>
+          </article>
+
+        </div>
+
+        <div class="notification-empty" id="notification-empty">
+          <div class="empty-symbol">✦</div>
+          <h3>No notifications here</h3>
+          <p>
+            There are currently no notifications matching this filter.
+            New updates will appear here when the notification service
+            is connected.
+          </p>
+        </div>
+
+        <!-- NOTIFICATION PREFERENCES -->
+        <section class="notification-settings">
+          <span class="eyebrow">YOUR PREFERENCES</span>
+          <h2>Choose what reaches you.</h2>
+          <p>
+            These controls demonstrate the planned notification preferences.
+            They do not currently save settings or change email delivery.
+          </p>
+
+          <div class="preference-row">
+            <div class="preference-copy">
+              <h3>Order and payment updates</h3>
+              <p>Important updates relating to purchases and payments.</p>
+            </div>
+            <input type="checkbox" checked disabled aria-label="Order and payment updates preview">
+          </div>
+
+          <div class="preference-row">
+            <div class="preference-copy">
+              <h3>Shipping and delivery</h3>
+              <p>Dispatch, tracking and delivery-related messages.</p>
+            </div>
+            <input type="checkbox" checked disabled aria-label="Shipping notifications preview">
+          </div>
+
+          <div class="preference-row">
+            <div class="preference-copy">
+              <h3>New collections and promotions</h3>
+              <p>Product launches, campaigns and promotional updates.</p>
+            </div>
+            <input type="checkbox" checked disabled aria-label="Promotional notifications preview">
+          </div>
+
+          <div class="preference-row">
+            <div class="preference-copy">
+              <h3>Rewards and community</h3>
+              <p>Membership, loyalty and community announcements.</p>
+            </div>
+            <input type="checkbox" checked disabled aria-label="Rewards notifications preview">
+          </div>
+
+          <div class="settings-message">
+            Notification preferences will become editable after account integration.
+          </div>
+        </section>
+
+      </div>
+    </section>
+
+    <div class="notifications-bottom">
+      <p>
+        Need assistance with an order or account issue?
+        Our customer support page can help direct your enquiry.
+      </p>
+
+      <a href="contact.html">Contact Support →</a>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-container">
+
+      <div class="footer-brand">
+        <a href="home.html" class="logo">FOCUS ON GOD<span>.</span></a>
+        <p>Wear your faith boldly. Walk your purpose.</p>
+        <p class="footer-motto">I AM A CHILD OF GOD.</p>
+      </div>
+
+      <div class="footer-column">
+        <h4>Explore</h4>
+        <a href="shop.html">Shop</a>
+        <a href="collections.html">Collections</a>
+        <a href="lookbook.html">Lookbook</a>
+        <a href="journal.html">Journal</a>
+        <a href="our-story.html">Our Story</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Customer Care</h4>
+        <a href="contact.html">Contact</a>
+        <a href="faq.html">FAQs</a>
+        <a href="shipping.html">Shipping</a>
+        <a href="returns.html">Returns</a>
+        <a href="tracking.html">Track Order</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>My Account</h4>
+        <a href="account.html">Sign In</a>
+        <a href="orders.html">My Orders</a>
+        <a href="addresses.html">My Addresses</a>
+        <a href="wishlist.html">Wishlist</a>
+        <a href="notifications.html">Notifications</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Legal</h4>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms & Conditions</a>
+        <a href="accessibility.html">Accessibility</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="current-year"></span> FOCUS ON GOD APPAREL. All rights reserved.</p>
+      <p>Built on faith. Designed with purpose.</p>
+    </div>
+  </footer>
+
+  <script src="js/translations.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    // Current year
+    document.getElementById("current-year").textContent =
+      new Date().getFullYear();
+
+    // Notification filtering
+    const filterButtons = document.querySelectorAll(".notification-filter");
+    const notificationCards = document.querySelectorAll(".notification-card");
+    const emptyState = document.getElementById("notification-empty");
+    const notificationList = document.getElementById("notification-list");
+
+    let activeFilter = "all";
+    let unreadOnly = false;
+
+    function updateNotifications() {
+      let visibleCount = 0;
+
+      notificationCards.forEach(card => {
+        const category = card.dataset.category;
+        const categoryMatches =
+          activeFilter === "all" || category === activeFilter;
+
+        const unreadMatches =
+          !unreadOnly || !card.classList.contains("read");
+
+        const visible = categoryMatches && unreadMatches;
+
+        card.classList.toggle("hidden", !visible);
+
+        if (visible) visibleCount++;
+      });
+
+      emptyState.classList.toggle("show", visibleCount === 0);
+      notificationList.style.display =
+        visibleCount === 0 ? "none" : "block";
+    }
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        filterButtons.forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+
+        activeFilter = button.dataset.filter;
+        updateNotifications();
+      });
+    });
+
+    // Demonstration-only read state.
+    document.getElementById("mark-all-read").addEventListener("click", () => {
+      notificationCards.forEach(card => {
+        card.classList.add("read");
+      });
+
+      updateNotifications();
+    });
+
+    // Demonstration-only unread filter.
+    const unreadButton = document.getElementById("show-unread");
+
+    unreadButton.addEventListener("click", () => {
+      unreadOnly = !unreadOnly;
+      unreadButton.textContent =
+        unreadOnly ? "Show all" : "Show unread";
+
+      updateNotifications();
+    });
+  </script>
+
+</body>
+</html>
