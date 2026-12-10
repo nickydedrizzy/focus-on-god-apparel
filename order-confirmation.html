@@ -1,0 +1,452 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="Order confirmation at Focus On God Apparel.">
+    <title>Order Confirmation | FOCUS ON GOD APPAREL</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .confirmation-page {
+            min-height: 100vh;
+            background: #080808;
+            color: #fff;
+        }
+
+        .confirmation-hero {
+            padding: 75px 8% 45px;
+            text-align: center;
+            background: linear-gradient(120deg, #111, #080808 65%, #250909);
+            border-bottom: 1px solid #222;
+        }
+
+        .confirmation-icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 25px;
+            border: 1px solid #d71920;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #d71920;
+            font-size: 35px;
+        }
+
+        .confirmation-hero .eyebrow {
+            color: #d71920;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-size: 11px;
+        }
+
+        .confirmation-hero h1 {
+            font-size: clamp(36px, 6vw, 70px);
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            margin: 15px 0;
+        }
+
+        .confirmation-hero p {
+            color: #aaa;
+            max-width: 650px;
+            line-height: 1.8;
+            margin: auto;
+        }
+
+        .confirmation-container {
+            width: min(900px, 88%);
+            margin: 55px auto 100px;
+        }
+
+        .demo-notice {
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 1px solid #5b2929;
+            background: #180d0d;
+            color: #d6baba;
+            line-height: 1.7;
+            font-size: 12px;
+        }
+
+        .demo-notice strong {
+            color: #fff;
+        }
+
+        .confirmation-card {
+            background: #101010;
+            border: 1px solid #292929;
+            padding: 35px;
+            margin-bottom: 25px;
+        }
+
+        .confirmation-card h2 {
+            text-transform: uppercase;
+            font-size: 17px;
+            margin-bottom: 25px;
+        }
+
+        .order-reference {
+            padding: 25px;
+            background: #080808;
+            border: 1px solid #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .order-reference small {
+            color: #888;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .order-reference strong {
+            display: block;
+            font-size: 25px;
+            letter-spacing: 3px;
+            margin-top: 12px;
+        }
+
+        .reference-status {
+            display: inline-block;
+            color: #e4c37b;
+            border: 1px solid #5b4928;
+            padding: 8px 15px;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 18px;
+        }
+
+        .confirmation-details {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .detail-item small {
+            display: block;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 10px;
+            margin-bottom: 9px;
+        }
+
+        .detail-item strong {
+            font-size: 13px;
+            line-height: 1.7;
+            font-weight: 500;
+        }
+
+        .confirmation-message {
+            padding: 25px;
+            background: #151010;
+            border-left: 3px solid #d71920;
+            margin-bottom: 25px;
+        }
+
+        .confirmation-message h3 {
+            text-transform: uppercase;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .confirmation-message p {
+            color: #aaa;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .next-steps {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .next-steps li {
+            display: flex;
+            gap: 15px;
+            padding: 18px 0;
+            border-bottom: 1px solid #292929;
+        }
+
+        .step-number {
+            color: #d71920;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .step-content strong {
+            display: block;
+            font-size: 12px;
+            text-transform: uppercase;
+            margin-bottom: 7px;
+        }
+
+        .step-content p {
+            color: #888;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .confirmation-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        .confirmation-button {
+            display: inline-block;
+            padding: 16px 24px;
+            background: #d71920;
+            border: 1px solid #d71920;
+            color: #fff;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 10px;
+            transition: .3s;
+        }
+
+        .confirmation-button:hover {
+            background: transparent;
+        }
+
+        .confirmation-button.secondary {
+            background: transparent;
+            border-color: #444;
+        }
+
+        .confirmation-button.secondary:hover {
+            border-color: #d71920;
+        }
+
+        @media (max-width: 600px) {
+            .confirmation-hero {
+                padding: 65px 6% 40px;
+            }
+
+            .confirmation-container {
+                width: 90%;
+                margin-top: 35px;
+            }
+
+            .confirmation-card {
+                padding: 23px;
+            }
+
+            .confirmation-details {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .order-reference strong {
+                font-size: 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="confirmation-page">
+
+        <header class="site-header">
+            <div class="logo">
+                <a href="home.html">FOCUS <span>ON GOD</span></a>
+            </div>
+
+            <nav class="main-nav">
+                <a href="home.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="collections.html">Collections</a>
+                <a href="lookbook.html">Lookbook</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="wishlist.html">Wishlist</a>
+                <a href="cart.html">Cart</a>
+                <a href="profile.html">My Account</a>
+            </div>
+        </header>
+
+        <section class="confirmation-hero">
+            <div class="confirmation-icon">✓</div>
+
+            <span class="eyebrow">FOCUS ON GOD APPAREL</span>
+
+            <h1>Thank You.</h1>
+
+            <p>
+                We appreciate your support.
+                Every purchase helps us continue building something
+                bigger than clothing.
+            </p>
+        </section>
+
+        <main class="confirmation-container">
+
+            <div class="demo-notice">
+                <strong>Demonstration page — no order has been confirmed.</strong>
+                <br>
+                This page is designed for the successful checkout journey.
+                It must only display a genuine confirmation after the payment
+                provider verifies payment and the backend creates an order.
+                No order reference or payment status is generated by this page.
+            </div>
+
+            <section class="confirmation-card">
+
+                <h2>Order Overview</h2>
+
+                <div class="order-reference">
+                    <small>Order Reference</small>
+                    <strong>Generated After Checkout</strong>
+                    <span class="reference-status">Awaiting Order Verification</span>
+                </div>
+
+                <div class="confirmation-details">
+
+                    <div class="detail-item">
+                        <small>Order Date</small>
+                        <strong>Available After Order Creation</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <small>Payment Status</small>
+                        <strong>Not Yet Verified</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <small>Delivery Status</small>
+                        <strong>Not Yet Available</strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <small>Order Total</small>
+                        <strong>Calculated During Checkout</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <div class="confirmation-message">
+                <h3>What Happens Next?</h3>
+                <p>
+                    Once your payment has been securely verified,
+                    your order confirmation will be sent to your registered
+                    email address. You will then be able to follow its
+                    progress through your customer account.
+                </p>
+            </div>
+
+            <section class="confirmation-card">
+
+                <h2>Your Order Journey</h2>
+
+                <ol class="next-steps">
+
+                    <li>
+                        <span class="step-number">01</span>
+                        <div class="step-content">
+                            <strong>Payment Verification</strong>
+                            <p>
+                                The payment provider confirms whether
+                                your transaction was successful.
+                            </p>
+                        </div>
+                    </li>
+
+                    <li>
+                        <span class="step-number">02</span>
+                        <div class="step-content">
+                            <strong>Order Processing</strong>
+                            <p>
+                                Your order is recorded and prepared
+                                for fulfilment.
+                            </p>
+                        </div>
+                    </li>
+
+                    <li>
+                        <span class="step-number">03</span>
+                        <div class="step-content">
+                            <strong>Dispatch</strong>
+                            <p>
+                                Once dispatched, your order can receive
+                                a tracking reference where available.
+                            </p>
+                        </div>
+                    </li>
+
+                    <li>
+                        <span class="step-number">04</span>
+                        <div class="step-content">
+                            <strong>Delivery</strong>
+                            <p>
+                                Your selected items make their way to you.
+                            </p>
+                        </div>
+                    </li>
+
+                </ol>
+
+            </section>
+
+            <div class="confirmation-actions">
+                <a href="shop.html" class="confirmation-button">
+                    Continue Shopping
+                </a>
+
+                <a href="orders.html" class="confirmation-button secondary">
+                    View My Orders
+                </a>
+
+                <a href="contact.html" class="confirmation-button secondary">
+                    Contact Us
+                </a>
+            </div>
+
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-brand">
+                <h2>FOCUS ON GOD</h2>
+                <p>Wear your faith boldly. Walk your purpose.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="shop.html">Shop</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+                <a href="faq.html">FAQs</a>
+                <a href="shipping.html">Shipping</a>
+                <a href="returns.html">Returns</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms & Conditions</a>
+            </div>
+
+            <p class="copyright">
+                © 2026 FOCUS ON GOD APPAREL. ALL RIGHTS RESERVED.
+            </p>
+        </footer>
+
+    </div>
+
+    <script src="js/translations.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
