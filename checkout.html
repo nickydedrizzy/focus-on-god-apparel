@@ -1,0 +1,600 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="Secure checkout at Focus On God Apparel.">
+    <title>Checkout | FOCUS ON GOD APPAREL</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .checkout-page {
+            min-height: 100vh;
+            background: #080808;
+            color: #fff;
+        }
+
+        .checkout-hero {
+            padding: 85px 8% 45px;
+            background: linear-gradient(120deg, #111, #080808 65%, #250909);
+            border-bottom: 1px solid #222;
+        }
+
+        .checkout-hero .eyebrow {
+            color: #d71920;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+
+        .checkout-hero h1 {
+            font-size: clamp(38px, 6vw, 70px);
+            text-transform: uppercase;
+            margin: 15px 0;
+            letter-spacing: -2px;
+        }
+
+        .checkout-hero p {
+            color: #aaa;
+            line-height: 1.8;
+        }
+
+        .checkout-container {
+            width: min(1200px, 88%);
+            margin: 55px auto 100px;
+        }
+
+        .checkout-notice {
+            padding: 20px;
+            margin-bottom: 35px;
+            border: 1px solid #5b2929;
+            background: #180d0d;
+            color: #d6baba;
+            line-height: 1.7;
+        }
+
+        .checkout-notice strong {
+            color: #fff;
+        }
+
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1fr 390px;
+            gap: 45px;
+            align-items: start;
+        }
+
+        .checkout-section {
+            background: #101010;
+            border: 1px solid #292929;
+            padding: 30px;
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .section-number {
+            width: 30px;
+            height: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #d71920;
+            font-size: 12px;
+        }
+
+        .section-title h2 {
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 10px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            box-sizing: border-box;
+            background: #080808;
+            color: #fff;
+            border: 1px solid #333;
+            padding: 15px;
+            font: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #d71920;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .shipping-option,
+        .payment-option {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 18px;
+            background: #080808;
+            border: 1px solid #333;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: border-color .3s;
+        }
+
+        .shipping-option:hover,
+        .payment-option:hover {
+            border-color: #d71920;
+        }
+
+        .shipping-option input,
+        .payment-option input {
+            accent-color: #d71920;
+            margin-top: 3px;
+        }
+
+        .option-description {
+            flex: 1;
+        }
+
+        .option-description strong {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .option-description small {
+            color: #888;
+            line-height: 1.6;
+        }
+
+        .checkout-summary {
+            background: #101010;
+            border: 1px solid #292929;
+            padding: 30px;
+            position: sticky;
+            top: 25px;
+        }
+
+        .checkout-summary h2 {
+            text-transform: uppercase;
+            font-size: 17px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid #333;
+        }
+
+        .summary-placeholder {
+            padding: 25px 0;
+            color: #888;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin: 20px 0;
+            color: #999;
+            font-size: 13px;
+        }
+
+        .summary-line strong {
+            color: #fff;
+        }
+
+        .summary-total {
+            border-top: 1px solid #333;
+            padding-top: 22px;
+            font-size: 15px;
+            color: #fff;
+        }
+
+        .summary-total strong {
+            font-size: 20px;
+        }
+
+        .place-order-button {
+            display: block;
+            width: 100%;
+            background: #d71920;
+            color: #fff;
+            border: 1px solid #d71920;
+            padding: 17px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 11px;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: .3s;
+        }
+
+        .place-order-button:hover {
+            background: transparent;
+        }
+
+        .place-order-button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .checkout-security {
+            color: #777;
+            font-size: 10px;
+            text-align: center;
+            line-height: 1.8;
+            margin-top: 18px;
+        }
+
+        .checkout-feedback {
+            display: none;
+            color: #d71920;
+            padding: 15px;
+            border: 1px solid #5b2929;
+            background: #180d0d;
+            margin-top: 20px;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .checkout-feedback.visible {
+            display: block;
+        }
+
+        .back-to-cart {
+            display: inline-block;
+            color: #999;
+            text-decoration: none;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+        }
+
+        .back-to-cart:hover {
+            color: #d71920;
+        }
+
+        @media (max-width: 950px) {
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .checkout-summary {
+                position: static;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .checkout-hero {
+                padding: 70px 6% 40px;
+            }
+
+            .checkout-container {
+                width: 90%;
+                margin-top: 35px;
+            }
+
+            .checkout-section,
+            .checkout-summary {
+                padding: 22px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="checkout-page">
+
+        <header class="site-header">
+            <div class="logo">
+                <a href="home.html">FOCUS <span>ON GOD</span></a>
+            </div>
+
+            <nav class="main-nav">
+                <a href="home.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="collections.html">Collections</a>
+                <a href="lookbook.html">Lookbook</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="wishlist.html">Wishlist</a>
+                <a href="cart.html">Cart</a>
+                <a href="profile.html">My Account</a>
+            </div>
+        </header>
+
+        <section class="checkout-hero">
+            <span class="eyebrow">Shopping Bag / Final Step</span>
+            <h1>Checkout</h1>
+            <p>Almost yours. Complete your details to prepare your order.</p>
+        </section>
+
+        <main class="checkout-container">
+
+            <a href="cart.html" class="back-to-cart">← Return to Shopping Bag</a>
+
+            <div class="checkout-notice">
+                <strong>Checkout is not yet connected to a payment provider.</strong>
+                <br>
+                This page is a checkout interface only. Do not submit real
+                customer or payment information here. Secure order creation,
+                shipping calculations and payment processing must be
+                implemented before accepting purchases.
+            </div>
+
+            <div class="checkout-layout">
+
+                <form id="checkoutForm">
+
+                    <section class="checkout-section">
+                        <div class="section-title">
+                            <span class="section-number">01</span>
+                            <h2>Contact Information</h2>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group full">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" required placeholder="you@example.com" autocomplete="email">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="firstName">First Name</label>
+                                <input type="text" id="firstName" required autocomplete="given-name">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="lastName">Last Name</label>
+                                <input type="text" id="lastName" required autocomplete="family-name">
+                            </div>
+
+                            <div class="form-group full">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" required autocomplete="tel">
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="checkout-section">
+                        <div class="section-title">
+                            <span class="section-number">02</span>
+                            <h2>Delivery Address</h2>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group full">
+                                <label for="country">Country</label>
+                                <select id="country" required>
+                                    <option value="">Choose Country</option>
+                                    <option value="Botswana">Botswana</option>
+                                    <option value="South Africa">South Africa</option>
+                                    <option value="Namibia">Namibia</option>
+                                    <option value="Zimbabwe">Zimbabwe</option>
+                                    <option value="Zambia">Zambia</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group full">
+                                <label for="address">Street Address</label>
+                                <input type="text" id="address" required autocomplete="address-line1">
+                            </div>
+
+                            <div class="form-group full">
+                                <label for="addressExtra">Apartment / Additional Details</label>
+                                <input type="text" id="addressExtra" autocomplete="address-line2">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="city">City / Town</label>
+                                <input type="text" id="city" required autocomplete="address-level2">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="postalCode">Postal Code (If Applicable)</label>
+                                <input type="text" id="postalCode" autocomplete="postal-code">
+                            </div>
+
+                            <div class="form-group full">
+                                <label for="deliveryNotes">Delivery Instructions (Optional)</label>
+                                <textarea id="deliveryNotes" placeholder="Any additional delivery instructions?"></textarea>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="checkout-section">
+                        <div class="section-title">
+                            <span class="section-number">03</span>
+                            <h2>Delivery Method</h2>
+                        </div>
+
+                        <label class="shipping-option">
+                            <input type="radio" name="shipping" value="standard" required>
+                            <span class="option-description">
+                                <strong>Standard Delivery</strong>
+                                <small>Delivery costs and estimated arrival will be confirmed at checkout.</small>
+                            </span>
+                        </label>
+
+                        <label class="shipping-option">
+                            <input type="radio" name="shipping" value="collection">
+                            <span class="option-description">
+                                <strong>Collection / Pickup</strong>
+                                <small>Availability and collection arrangements must be confirmed by the store.</small>
+                            </span>
+                        </label>
+                    </section>
+
+                    <section class="checkout-section">
+                        <div class="section-title">
+                            <span class="section-number">04</span>
+                            <h2>Payment Method</h2>
+                        </div>
+
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="card" required>
+                            <span class="option-description">
+                                <strong>Debit / Credit Card</strong>
+                                <small>Secure card processing through a supported payment provider, once integrated.</small>
+                            </span>
+                        </label>
+
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="mobile">
+                            <span class="option-description">
+                                <strong>Mobile / Digital Payment</strong>
+                                <small>Available payment services will be confirmed before launch.</small>
+                            </span>
+                        </label>
+
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="bank">
+                            <span class="option-description">
+                                <strong>Bank Transfer</strong>
+                                <small>Banking instructions will be provided only after this payment method is configured.</small>
+                            </span>
+                        </label>
+                    </section>
+
+                    <button type="submit" class="place-order-button">
+                        Continue to Payment
+                    </button>
+
+                    <div class="checkout-feedback" id="checkoutFeedback"></div>
+
+                </form>
+
+                <aside class="checkout-summary">
+                    <h2>Your Order</h2>
+
+                    <div class="summary-placeholder">
+                        Your selected products will appear here
+                        when the shopping cart is connected.
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Subtotal</span>
+                        <strong>—</strong>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Delivery</span>
+                        <strong>Calculated later</strong>
+                    </div>
+
+                    <div class="summary-line summary-total">
+                        <span>Total</span>
+                        <strong>—</strong>
+                    </div>
+
+                    <p class="checkout-security">
+                        Your security matters. Payment details must be
+                        handled by a secure, approved payment provider.
+                        This demonstration page does not collect card details.
+                    </p>
+                </aside>
+
+            </div>
+
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-brand">
+                <h2>FOCUS ON GOD</h2>
+                <p>Wear your faith boldly. Walk your purpose.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="shop.html">Shop</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+                <a href="faq.html">FAQs</a>
+                <a href="shipping.html">Shipping</a>
+                <a href="returns.html">Returns</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms & Conditions</a>
+            </div>
+
+            <p class="copyright">
+                © 2026 FOCUS ON GOD APPAREL. ALL RIGHTS RESERVED.
+            </p>
+        </footer>
+
+    </div>
+
+    <script src="js/translations.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        const checkoutForm = document.getElementById("checkoutForm");
+        const checkoutFeedback = document.getElementById("checkoutFeedback");
+
+        checkoutForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            checkoutFeedback.textContent =
+                "Your details have passed the form's basic validation, " +
+                "but checkout cannot proceed yet. The secure payment provider, " +
+                "shipping calculations and order database still need to be connected. " +
+                "No order has been placed and no payment has been taken.";
+
+            checkoutFeedback.classList.add("visible");
+
+            checkoutFeedback.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest"
+            });
+        });
+    </script>
+
+</body>
+</html>
