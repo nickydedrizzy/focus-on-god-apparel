@@ -1,0 +1,1545 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Discover premium faith-inspired streetwear from FOCUS ON GOD APPAREL.">
+  <title>Product Details | FOCUS ON GOD APPAREL</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #080808;
+      color: #f5f5f5;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    button, input, select { font: inherit; }
+
+    a { color: inherit; }
+
+    .announcement {
+      padding: 11px 15px;
+      background: #e52b35;
+      color: white;
+      text-align: center;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+      padding: 20px 5%;
+      background: rgba(8,8,8,.96);
+      border-bottom: 1px solid #252525;
+      backdrop-filter: blur(15px);
+    }
+
+    .brand {
+      color: #fff;
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand span { color: #e52b35; }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+    }
+
+    .main-nav a {
+      color: #aaa;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+
+    .main-nav a:hover,
+    .main-nav a.active { color: #fff; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 17px;
+    }
+
+    .header-actions a {
+      color: #ddd;
+      font-size: 11px;
+      text-decoration: none;
+    }
+
+    .cart-count {
+      display: inline-grid;
+      place-items: center;
+      min-width: 17px;
+      height: 17px;
+      margin-left: 3px;
+      padding: 0 4px;
+      background: #e52b35;
+      color: #fff;
+      border-radius: 50%;
+      font-size: 9px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .breadcrumb {
+      max-width: 1450px;
+      padding: 24px 5%;
+      margin: auto;
+      color: #777;
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .breadcrumb a {
+      color: #aaa;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover { color: #e52b35; }
+
+    .product-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(340px, .8fr);
+      gap: 65px;
+      max-width: 1450px;
+      padding: 0 5% 90px;
+      margin: auto;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: 85px minmax(0, 1fr);
+      gap: 15px;
+      align-items: start;
+    }
+
+    .thumbnail-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .thumbnail {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      padding: 0;
+      overflow: hidden;
+      background: #151515;
+      border: 1px solid #333;
+      cursor: pointer;
+      opacity: .65;
+      transition: .2s;
+    }
+
+    .thumbnail.active,
+    .thumbnail:hover {
+      border-color: #e52b35;
+      opacity: 1;
+    }
+
+    .thumbnail img,
+    .main-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .main-image {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      background: #151515;
+      cursor: zoom-in;
+    }
+
+    .main-image img {
+      transition: transform .5s;
+    }
+
+    .main-image:hover img { transform: scale(1.035); }
+
+    .image-label {
+      position: absolute;
+      top: 17px;
+      left: 17px;
+      padding: 9px 12px;
+      background: #e52b35;
+      color: #fff;
+      font-size: 8px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .gallery-note {
+      grid-column: 2;
+      margin: 0;
+      color: #666;
+      font-size: 8px;
+      letter-spacing: 1px;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .product-info {
+      position: sticky;
+      top: 115px;
+      align-self: start;
+      padding-top: 8px;
+    }
+
+    .product-category {
+      color: #e52b35;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .product-info h1 {
+      margin: 17px 0 12px;
+      font-size: clamp(29px, 4vw, 45px);
+      line-height: 1.08;
+      letter-spacing: -1.5px;
+      text-transform: uppercase;
+    }
+
+    .product-subtitle {
+      max-width: 440px;
+      color: #999;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    .rating-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 20px 0;
+      color: #e6bd72;
+      font-size: 10px;
+    }
+
+    .rating-row span:last-child {
+      color: #888;
+      font-size: 9px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 0;
+      border-top: 1px solid #292929;
+      border-bottom: 1px solid #292929;
+    }
+
+    .current-price {
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .old-price {
+      color: #777;
+      font-size: 13px;
+      text-decoration: line-through;
+    }
+
+    .sale-label {
+      padding: 6px 8px;
+      background: rgba(229,43,53,.12);
+      color: #e52b35;
+      font-size: 8px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .selection-block { margin-top: 26px; }
+
+    .selection-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 13px;
+    }
+
+    .selection-heading strong {
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .selection-heading span {
+      color: #999;
+      font-size: 9px;
+    }
+
+    .colour-options {
+      display: flex;
+      gap: 11px;
+    }
+
+    .colour-option {
+      width: 32px;
+      height: 32px;
+      padding: 3px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .colour-option.active,
+    .colour-option:hover { border-color: #e52b35; }
+
+    .colour-swatch {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 1px solid #666;
+      border-radius: 50%;
+    }
+
+    .size-options {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .size-option {
+      min-height: 43px;
+      background: #111;
+      border: 1px solid #383838;
+      color: #ddd;
+      cursor: pointer;
+      font-size: 10px;
+      transition: .2s;
+    }
+
+    .size-option:hover,
+    .size-option.active {
+      background: #e52b35;
+      border-color: #e52b35;
+      color: #fff;
+    }
+
+    .size-option:disabled {
+      opacity: .3;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+
+    .size-help {
+      display: inline-block;
+      color: #aaa;
+      font-size: 9px;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .size-help:hover { color: #e52b35; }
+
+    .quantity-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-top: 27px;
+    }
+
+    .quantity-row strong {
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .quantity-control {
+      display: flex;
+      align-items: center;
+      border: 1px solid #383838;
+    }
+
+    .quantity-control button {
+      width: 38px;
+      height: 38px;
+      background: transparent;
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      font-size: 17px;
+    }
+
+    .quantity-control input {
+      width: 38px;
+      height: 38px;
+      background: transparent;
+      border: none;
+      color: #fff;
+      text-align: center;
+      outline: none;
+      font-size: 11px;
+    }
+
+    .purchase-actions {
+      display: grid;
+      grid-template-columns: 1fr 50px;
+      gap: 10px;
+      margin-top: 25px;
+    }
+
+    .add-to-cart {
+      min-height: 53px;
+      background: #e52b35;
+      border: 1px solid #e52b35;
+      color: #fff;
+      cursor: pointer;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: .2s;
+    }
+
+    .add-to-cart:hover {
+      background: #bd1e28;
+      border-color: #bd1e28;
+    }
+
+    .wishlist-button {
+      display: grid;
+      place-items: center;
+      background: transparent;
+      border: 1px solid #444;
+      color: #fff;
+      cursor: pointer;
+      font-size: 21px;
+      transition: .2s;
+    }
+
+    .wishlist-button:hover,
+    .wishlist-button.active {
+      border-color: #e52b35;
+      color: #e52b35;
+    }
+
+    .delivery-note {
+      margin-top: 17px;
+      padding: 15px;
+      background: #121212;
+      border: 1px solid #292929;
+    }
+
+    .delivery-note strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .delivery-note p {
+      margin: 0;
+      color: #888;
+      font-size: 9px;
+      line-height: 1.8;
+    }
+
+    .product-accordion {
+      margin-top: 25px;
+      border-top: 1px solid #333;
+    }
+
+    .accordion-item { border-bottom: 1px solid #333; }
+
+    .accordion-trigger {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      padding: 19px 0;
+      background: transparent;
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      text-align: left;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .accordion-trigger span:last-child {
+      color: #e52b35;
+      font-size: 17px;
+    }
+
+    .accordion-content {
+      display: none;
+      padding: 0 0 18px;
+      color: #999;
+      font-size: 10px;
+      line-height: 1.9;
+    }
+
+    .accordion-item.open .accordion-content { display: block; }
+
+    .product-message {
+      display: none;
+      margin-top: 15px;
+      padding: 13px;
+      background: #171717;
+      border: 1px solid #444;
+      color: #ddd;
+      font-size: 10px;
+      line-height: 1.7;
+    }
+
+    .product-message.show { display: block; }
+
+    .editorial-section {
+      padding: 75px 5%;
+      background: #101010;
+      border-top: 1px solid #292929;
+    }
+
+    .editorial-inner {
+      max-width: 1300px;
+      margin: auto;
+    }
+
+    .editorial-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 35px;
+    }
+
+    .editorial-heading span {
+      color: #e52b35;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 3px;
+    }
+
+    .editorial-heading h2 {
+      margin: 10px 0 0;
+      font-size: clamp(25px, 4vw, 38px);
+      text-transform: uppercase;
+    }
+
+    .editorial-heading a {
+      color: #aaa;
+      font-size: 9px;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .editorial-heading a:hover { color: #e52b35; }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .related-card { text-decoration: none; }
+
+    .related-image {
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #181818;
+    }
+
+    .related-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .4s;
+    }
+
+    .related-card:hover .related-image img {
+      transform: scale(1.05);
+    }
+
+    .related-card h3 {
+      margin: 14px 0 7px;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    .related-card p {
+      margin: 0;
+      color: #aaa;
+      font-size: 10px;
+    }
+
+    .site-footer {
+      padding: 60px 5% 25px;
+      background: #080808;
+      border-top: 1px solid #292929;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 35px;
+      max-width: 1300px;
+      margin: auto;
+    }
+
+    .footer-brand {
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .footer-brand span { color: #e52b35; }
+
+    .footer-about {
+      max-width: 270px;
+      color: #888;
+      font-size: 10px;
+      line-height: 1.9;
+    }
+
+    .footer-column h4 {
+      margin: 0 0 18px;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .footer-column a {
+      display: block;
+      margin-bottom: 13px;
+      color: #888;
+      font-size: 10px;
+      text-decoration: none;
+    }
+
+    .footer-column a:hover { color: #e52b35; }
+
+    .footer-bottom {
+      max-width: 1300px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 25px;
+      margin: 45px auto 0;
+      border-top: 1px solid #292929;
+      color: #666;
+      font-size: 9px;
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 300;
+      max-width: calc(100vw - 40px);
+      padding: 15px 20px;
+      background: #171717;
+      border: 1px solid #e52b35;
+      color: #fff;
+      font-size: 10px;
+      opacity: 0;
+      transform: translateY(15px);
+      pointer-events: none;
+      transition: .25s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media(max-width: 1050px) {
+      .main-nav { gap: 12px; }
+      .main-nav a { font-size: 8px; }
+      .product-layout { gap: 35px; }
+    }
+
+    @media(max-width: 850px) {
+      .menu-toggle { display: block; }
+
+      .site-header { flex-wrap: wrap; }
+
+      .main-nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 0;
+        border-top: 1px solid #292929;
+      }
+
+      .main-nav.open { display: flex; }
+
+      .main-nav a { font-size: 10px; }
+
+      .product-layout {
+        grid-template-columns: 1fr;
+        max-width: 700px;
+        gap: 35px;
+      }
+
+      .product-info { position: static; }
+    }
+
+    @media(max-width: 600px) {
+      .site-header { padding: 17px 4%; }
+      .brand { font-size: 13px; }
+      .header-actions { gap: 11px; }
+      .header-actions a { font-size: 10px; }
+
+      .breadcrumb { padding: 18px 4%; }
+
+      .product-layout { padding: 0 4% 60px; }
+
+      .gallery {
+        grid-template-columns: 58px minmax(0, 1fr);
+        gap: 9px;
+      }
+
+      .thumbnail-list { gap: 8px; }
+
+      .product-info h1 { font-size: 30px; }
+
+      .related-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 13px;
+      }
+
+      .related-card:last-child { display: none; }
+
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .footer-grid > div:first-child { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="announcement">
+    WEAR YOUR FAITH BOLDLY · WALK YOUR PURPOSE
+  </div>
+
+  <header class="site-header">
+
+    <button class="menu-toggle" id="menu-toggle"
+      aria-label="Open navigation" aria-expanded="false">☰</button>
+
+    <a href="home.html" class="brand">
+      FOCUS ON GOD<span>.</span>
+    </a>
+
+    <nav class="main-nav" id="main-nav">
+      <a href="home.html">Home</a>
+      <a href="shop.html" class="active">Shop</a>
+      <a href="collections.html">Collections</a>
+      <a href="lookbook.html">Lookbook</a>
+      <a href="our-story.html">Our Story</a>
+      <a href="journal.html">Journal</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="account.html" aria-label="My account">♙</a>
+      <a href="wishlist.html" aria-label="Wishlist">♡</a>
+      <a href="cart.html" aria-label="Shopping cart">
+        Bag <span class="cart-count" id="cart-count">0</span>
+      </a>
+    </div>
+
+  </header>
+
+  <div class="breadcrumb">
+    <a href="home.html">Home</a> /
+    <a href="shop.html">Shop</a> /
+    <span id="breadcrumb-product">Product</span>
+  </div>
+
+  <main>
+
+    <section class="product-layout">
+
+      <!-- PRODUCT GALLERY -->
+      <div class="gallery">
+
+        <div class="thumbnail-list" id="thumbnail-list">
+
+          <button class="thumbnail active" data-image="0"
+            aria-label="View product image 1">
+            <img src="assets/product-black-tee.jpg"
+              alt="Black FOCUS ON GOD T-shirt front view">
+          </button>
+
+          <button class="thumbnail" data-image="1"
+            aria-label="View product image 2">
+            <img src="assets/product-black-tee-back.jpg"
+              alt="Black T-shirt back view">
+          </button>
+
+          <button class="thumbnail" data-image="2"
+            aria-label="View product image 3">
+            <img src="assets/product-black-tee-detail.jpg"
+              alt="T-shirt fabric and print detail">
+          </button>
+
+          <button class="thumbnail" data-image="3"
+            aria-label="View product image 4">
+            <img src="assets/product-black-tee-model.jpg"
+              alt="Black T-shirt lifestyle photograph">
+          </button>
+
+        </div>
+
+        <div class="main-image" id="main-image">
+          <span class="image-label">FOG ESSENTIALS</span>
+          <img id="main-product-image"
+            src="assets/product-black-tee.jpg"
+            alt="FOCUS ON GOD black T-shirt">
+        </div>
+
+        <p class="gallery-note">
+          Product photography is illustrative. Actual product images must be supplied.
+        </p>
+
+      </div>
+
+      <!-- PRODUCT INFORMATION -->
+      <div class="product-info">
+
+        <span class="product-category" id="product-category">
+          THE ESSENTIALS COLLECTION
+        </span>
+
+        <h1 id="product-title">FOCUS ON GOD T-SHIRT</h1>
+
+        <p class="product-subtitle" id="product-description">
+          More than a statement. A reminder of who you are, what you stand
+          for and the foundation on which you build your life.
+        </p>
+
+        <div class="rating-row">
+          <span>★★★★★</span>
+          <span>Customer reviews are not yet connected.</span>
+        </div>
+
+        <div class="price-row">
+          <span class="current-price" id="product-price">P250.00</span>
+          <span class="old-price" id="old-price" hidden></span>
+          <span class="sale-label" id="sale-label" hidden>SALE</span>
+        </div>
+
+        <!-- COLOUR -->
+        <div class="selection-block">
+
+          <div class="selection-heading">
+            <strong>Colour</strong>
+            <span id="selected-colour">Black</span>
+          </div>
+
+          <div class="colour-options">
+
+            <button class="colour-option active"
+              data-colour="Black"
+              data-colour-code="#111111"
+              aria-label="Black colour">
+              <span class="colour-swatch" style="background:#111"></span>
+            </button>
+
+            <button class="colour-option"
+              data-colour="White"
+              data-colour-code="#f4f4f4"
+              aria-label="White colour">
+              <span class="colour-swatch" style="background:#f4f4f4"></span>
+            </button>
+
+            <button class="colour-option"
+              data-colour="Red"
+              data-colour-code="#b51e2b"
+              aria-label="Red colour">
+              <span class="colour-swatch" style="background:#b51e2b"></span>
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- SIZE -->
+        <div class="selection-block">
+
+          <div class="selection-heading">
+            <strong>Select size</strong>
+            <a class="size-help" href="size-guide.html">Size guide</a>
+          </div>
+
+          <div class="size-options" id="size-options">
+            <button class="size-option" data-size="XS">XS</button>
+            <button class="size-option" data-size="S">S</button>
+            <button class="size-option active" data-size="M">M</button>
+            <button class="size-option" data-size="L">L</button>
+            <button class="size-option" data-size="XL">XL</button>
+          </div>
+
+          <p style="color:#777;font-size:9px;line-height:1.7;margin-top:12px;">
+            Size availability and final measurements must be confirmed
+            against actual inventory before launch.
+          </p>
+
+        </div>
+
+        <!-- QUANTITY -->
+        <div class="quantity-row">
+          <strong>Quantity</strong>
+
+          <div class="quantity-control">
+            <button type="button" id="quantity-minus"
+              aria-label="Decrease quantity">−</button>
+
+            <input type="number" id="quantity"
+              value="1" min="1" max="10" readonly
+              aria-label="Quantity">
+
+            <button type="button" id="quantity-plus"
+              aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+
+        <!-- PURCHASE -->
+        <div class="purchase-actions">
+
+          <button class="add-to-cart" id="add-to-cart">
+            Add to bag — P250
+          </button>
+
+          <button class="wishlist-button" id="wishlist-button"
+            aria-label="Add to wishlist" aria-pressed="false">
+            ♡
+          </button>
+
+        </div>
+
+        <div class="product-message" id="product-message"
+          role="status" aria-live="polite"></div>
+
+        <div class="delivery-note">
+          <strong>Delivery and fulfilment</strong>
+          <p>
+            Delivery availability, fees and estimated times are subject
+            to the store's confirmed shipping policy.
+            <a href="shipping.html">Read shipping information</a>.
+          </p>
+        </div>
+
+        <!-- ACCORDION -->
+        <div class="product-accordion">
+
+          <div class="accordion-item open">
+            <button class="accordion-trigger" aria-expanded="true">
+              <span>Product description</span>
+              <span>−</span>
+            </button>
+
+            <div class="accordion-content">
+              FOCUS ON GOD APPAREL represents faith, identity and purpose.
+              Our clothing is designed to make a statement that goes
+              beyond fashion.
+
+              <br><br>
+
+              <strong>I AM A CHILD OF GOD.</strong>
+              <br>
+              Wear your faith boldly. Walk your purpose.
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" aria-expanded="false">
+              <span>Fabric and specifications</span>
+              <span>+</span>
+            </button>
+
+            <div class="accordion-content">
+              <ul>
+                <li>Illustrative product: T-shirt.</li>
+                <li>Sample fabric specification: 250 GSM.</li>
+                <li>Colour and print depend on the selected product.</li>
+                <li>Confirm final composition and care details on the garment label.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" aria-expanded="false">
+              <span>Shipping and returns</span>
+              <span>+</span>
+            </button>
+
+            <div class="accordion-content">
+              Delivery charges, processing times and return eligibility
+              must be confirmed in the store's official policies.
+
+              <br><br>
+
+              <a href="shipping.html">Shipping information</a>
+              <br>
+              <a href="returns.html">Returns and exchanges</a>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button class="accordion-trigger" aria-expanded="false">
+              <span>Need assistance?</span>
+              <span>+</span>
+            </button>
+
+            <div class="accordion-content">
+              Have a question about sizing, availability or an order?
+
+              <br><br>
+
+              <a href="contact.html">Contact our team</a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- RELATED PRODUCTS -->
+    <section class="editorial-section">
+
+      <div class="editorial-inner">
+
+        <div class="editorial-heading">
+          <div>
+            <span>COMPLETE THE LOOK</span>
+            <h2>You may also like.</h2>
+          </div>
+
+          <a href="shop.html">Explore the collection →</a>
+        </div>
+
+        <div class="related-grid">
+
+          <a href="product.html?product=white-tee" class="related-card">
+            <div class="related-image">
+              <img src="assets/product-white-tee.jpg"
+                alt="White FOCUS ON GOD T-shirt">
+            </div>
+            <h3>FOCUS ON GOD — White</h3>
+            <p>P250.00</p>
+          </a>
+
+          <a href="product.html?product=black-hoodie" class="related-card">
+            <div class="related-image">
+              <img src="assets/product-hoodie.jpg"
+                alt="FOCUS ON GOD hoodie">
+            </div>
+            <h3>FOCUS ON GOD Hoodie</h3>
+            <p>Price to be confirmed</p>
+          </a>
+
+          <a href="shop.html" class="related-card">
+            <div class="related-image">
+              <img src="assets/product-black-tee-model.jpg"
+                alt="FOCUS ON GOD apparel lifestyle">
+            </div>
+            <h3>Explore the essentials</h3>
+            <p>Discover the collection</p>
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+    <div class="footer-grid">
+
+      <div>
+        <div class="footer-brand">FOCUS ON GOD<span>.</span></div>
+        <p class="footer-about">
+          More than apparel. A statement of faith, identity and purpose.
+          Wear your faith boldly.
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h4>Explore</h4>
+        <a href="shop.html">Shop all</a>
+        <a href="collections.html">Collections</a>
+        <a href="lookbook.html">Lookbook</a>
+        <a href="our-story.html">Our story</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Customer care</h4>
+        <a href="contact.html">Contact us</a>
+        <a href="faq.html">FAQs</a>
+        <a href="shipping.html">Shipping</a>
+        <a href="returns.html">Returns</a>
+        <a href="size-guide.html">Size guide</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Information</h4>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="terms.html">Terms and conditions</a>
+        <a href="care-guide.html">Care guide</a>
+        <a href="membership.html">Membership</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="footer-year"></span> FOCUS ON GOD APPAREL.</span>
+      <span>WEAR YOUR FAITH. WALK YOUR PURPOSE.</span>
+    </div>
+
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/translations.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    /*
+      PRODUCT PAGE DEMONSTRATION
+
+      This page uses localStorage for a basic browser-only cart and
+      wishlist demonstration.
+
+      It does not verify inventory, process payments, create orders,
+      or synchronise customer data across devices.
+
+      Replace demonstration product data with the connected product
+      database before accepting real customer orders.
+    */
+
+    const products = {
+      "black-tee": {
+        id: "black-tee",
+        title: "FOCUS ON GOD T-SHIRT",
+        category: "THE ESSENTIALS COLLECTION",
+        description:
+          "More than a statement. A reminder of who you are, what you stand for and the foundation on which you build your life.",
+        price: 250,
+        oldPrice: null,
+        colour: "Black",
+        images: [
+          "assets/product-black-tee.jpg",
+          "assets/product-black-tee-back.jpg",
+          "assets/product-black-tee-detail.jpg",
+          "assets/product-black-tee-model.jpg"
+        ]
+      },
+
+      "white-tee": {
+        id: "white-tee",
+        title: "FOCUS ON GOD — WHITE",
+        category: "THE ESSENTIALS COLLECTION",
+        description:
+          "A clean expression of faith and identity. Designed for those who carry their purpose into every space.",
+        price: 250,
+        oldPrice: null,
+        colour: "White",
+        images: [
+          "assets/product-white-tee.jpg",
+          "assets/product-white-tee-back.jpg",
+          "assets/product-white-tee-detail.jpg",
+          "assets/product-white-tee-model.jpg"
+        ]
+      },
+
+      "black-hoodie": {
+        id: "black-hoodie",
+        title: "FOCUS ON GOD HOODIE",
+        category: "THE PREMIUM COLLECTION",
+        description:
+          "A premium statement piece built around faith, comfort and purpose. Final product specifications and pricing are to be confirmed.",
+        price: 0,
+        oldPrice: null,
+        colour: "Black",
+        images: [
+          "assets/product-hoodie.jpg",
+          "assets/product-hoodie-back.jpg",
+          "assets/product-hoodie-detail.jpg",
+          "assets/product-hoodie-model.jpg"
+        ]
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const productKey = params.get("product") || "black-tee";
+
+    const product = products[productKey] || products["black-tee"];
+
+    let selectedSize = "M";
+    let selectedColour = product.colour;
+    let quantity = 1;
+    let currentImage = 0;
+
+    const quantityInput = document.getElementById("quantity");
+    const mainImage = document.getElementById("main-product-image");
+    const message = document.getElementById("product-message");
+    const addButton = document.getElementById("add-to-cart");
+    const wishlistButton = document.getElementById("wishlist-button");
+
+    function safeRead(key, fallback) {
+      try {
+        const value = JSON.parse(localStorage.getItem(key));
+        return value === null ? fallback : value;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function safeWrite(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    function money(value) {
+      return "P" + Number(value).toFixed(2);
+    }
+
+    function updateCartCount() {
+      const cart = safeRead("fog_cart", []);
+
+      const count = Array.isArray(cart)
+        ? cart.reduce((sum, item) => sum + (Number(item.quantity) || 0), 0)
+        : 0;
+
+      document.getElementById("cart-count").textContent = count;
+    }
+
+    function showToast(text) {
+      const toast = document.getElementById("toast");
+
+      toast.textContent = text;
+      toast.classList.add("show");
+
+      clearTimeout(showToast.timer);
+
+      showToast.timer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2800);
+    }
+
+    function showProductMessage(text) {
+      message.textContent = text;
+      message.classList.add("show");
+    }
+
+    function updateProductPage() {
+      document.title = product.title + " | FOCUS ON GOD APPAREL";
+
+      document.getElementById("product-title").textContent = product.title;
+      document.getElementById("product-category").textContent = product.category;
+      document.getElementById("product-description").textContent =
+        product.description;
+
+      document.getElementById("breadcrumb-product").textContent =
+        product.title;
+
+      document.getElementById("product-price").textContent =
+        product.price > 0 ? money(product.price) : "Price to be confirmed";
+
+      const oldPrice = document.getElementById("old-price");
+      const saleLabel = document.getElementById("sale-label");
+
+      if (product.oldPrice && product.oldPrice > product.price) {
+        oldPrice.textContent = money(product.oldPrice);
+        oldPrice.hidden = false;
+        saleLabel.hidden = false;
+      } else {
+        oldPrice.hidden = true;
+        saleLabel.hidden = true;
+      }
+
+      addButton.textContent = product.price > 0
+        ? "Add to bag — " + money(product.price)
+        : "Pricing to be confirmed";
+
+      addButton.disabled = product.price <= 0;
+      addButton.style.opacity = product.price <= 0 ? ".5" : "1";
+
+      mainImage.src = product.images[0];
+      mainImage.alt = product.title;
+
+      document.querySelectorAll(".thumbnail img").forEach((image, index) => {
+        image.src = product.images[index];
+        image.alt = product.title + " image " + (index + 1);
+      });
+
+      document.getElementById("selected-colour").textContent =
+        product.colour;
+
+      selectedColour = product.colour;
+
+      document.querySelectorAll(".colour-option").forEach(button => {
+        button.classList.toggle(
+          "active",
+          button.dataset.colour === selectedColour
+        );
+      });
+
+      const wishlist = safeRead("fog_wishlist", []);
+      const isSaved = Array.isArray(wishlist) &&
+        wishlist.some(item => item.id === product.id);
+
+      wishlistButton.classList.toggle("active", isSaved);
+      wishlistButton.textContent = isSaved ? "♥" : "♡";
+      wishlistButton.setAttribute("aria-pressed", String(isSaved));
+    }
+
+    // Image gallery
+    document.querySelectorAll(".thumbnail").forEach(button => {
+      button.addEventListener("click", () => {
+        currentImage = Number(button.dataset.image);
+
+        mainImage.src = product.images[currentImage];
+
+        document.querySelectorAll(".thumbnail").forEach(item => {
+          item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+      });
+    });
+
+    // Colour selection
+    document.querySelectorAll(".colour-option").forEach(button => {
+      button.addEventListener("click", () => {
+        selectedColour = button.dataset.colour;
+
+        document.getElementById("selected-colour").textContent =
+          selectedColour;
+
+        document.querySelectorAll(".colour-option").forEach(item => {
+          item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        showProductMessage(
+          "Selected colour: " + selectedColour +
+          ". Actual colour availability must be confirmed."
+        );
+      });
+    });
+
+    // Size selection
+    document.querySelectorAll(".size-option").forEach(button => {
+      button.addEventListener("click", () => {
+        if (button.disabled) return;
+
+        selectedSize = button.dataset.size;
+
+        document.querySelectorAll(".size-option").forEach(item => {
+          item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+      });
+    });
+
+    // Quantity
+    document.getElementById("quantity-minus")
+      .addEventListener("click", () => {
+        quantity = Math.max(1, quantity - 1);
+        quantityInput.value = quantity;
+      });
+
+    document.getElementById("quantity-plus")
+      .addEventListener("click", () => {
+        quantity = Math.min(10, quantity + 1);
+        quantityInput.value = quantity;
+      });
+
+    // Add to cart
+    addButton.addEventListener("click", () => {
+      if (product.price <= 0) {
+        showProductMessage(
+          "Pricing for this product has not yet been confirmed."
+        );
+        return;
+      }
+
+      if (!selectedSize) {
+        showProductMessage("Please select a size first.");
+        return;
+      }
+
+      const cart = safeRead("fog_cart", []);
+
+      if (!Array.isArray(cart)) {
+        showProductMessage("Your browser cart could not be read.");
+        return;
+      }
+
+      const existing = cart.find(item =>
+        item.id === product.id &&
+        item.size === selectedSize &&
+        item.colour === selectedColour
+      );
+
+      if (existing) {
+        existing.quantity = (Number(existing.quantity) || 0) + quantity;
+      } else {
+        cart.push({
+          id: product.id,
+          name: product.title,
+          price: product.price,
+          size: selectedSize,
+          colour: selectedColour,
+          quantity: quantity,
+          image: product.images[0]
+        });
+      }
+
+      if (!safeWrite("fog_cart", cart)) {
+        showProductMessage(
+          "Your browser could not save the cart. Please check available storage."
+        );
+        return;
+      }
+
+      updateCartCount();
+
+      showProductMessage(
+        product.title + " (" + selectedSize + ", " +
+        selectedColour + ") added to your demonstration shopping bag."
+      );
+
+      showToast("Added to your bag.");
+    });
+
+    // Wishlist
+    wishlistButton.addEventListener("click", () => {
+      let wishlist = safeRead("fog_wishlist", []);
+
+      if (!Array.isArray(wishlist)) wishlist = [];
+
+      const existingIndex = wishlist.findIndex(
+        item => item.id === product.id
+      );
+
+      if (existingIndex >= 0) {
+        wishlist.splice(existingIndex, 1);
+        wishlistButton.classList.remove("active");
+        wishlistButton.textContent = "♡";
+        wishlistButton.setAttribute("aria-pressed", "false");
+        showToast("Removed from wishlist.");
+      } else {
+        wishlist.push({
+          id: product.id,
+          name: product.title,
+          price: product.price,
+          image: product.images[0]
+        });
+
+        wishlistButton.classList.add("active");
+        wishlistButton.textContent = "♥";
+        wishlistButton.setAttribute("aria-pressed", "true");
+        showToast("Added to wishlist.");
+      }
+
+      if (!safeWrite("fog_wishlist", wishlist)) {
+        showProductMessage("Your browser could not save the wishlist.");
+      }
+    });
+
+    // Product information accordions
+    document.querySelectorAll(".accordion-trigger").forEach(button => {
+      button.addEventListener("click", () => {
+        const item = button.closest(".accordion-item");
+        const isOpen = item.classList.toggle("open");
+
+        button.setAttribute("aria-expanded", String(isOpen));
+        button.querySelector("span:last-child").textContent =
+          isOpen ? "−" : "+";
+      });
+    });
+
+    // Mobile navigation
+    const menuToggle = document.getElementById("menu-toggle");
+    const mainNav = document.getElementById("main-nav");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("open");
+
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation" : "Open navigation"
+      );
+    });
+
+    document.getElementById("footer-year").textContent =
+      new Date().getFullYear();
+
+    updateProductPage();
+    updateCartCount();
+  </script>
+
+</body>
+</html>
