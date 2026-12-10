@@ -1,0 +1,1009 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover the FOCUS ON GOD APPAREL rewards programme. A proposed way to celebrate loyalty, faith and community.">
+  <meta name="theme-color" content="#080808">
+  <title>Rewards Programme | FOCUS ON GOD APPAREL</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <style>
+    .rewards-page {
+      background: #080808;
+      color: #f5f5f5;
+      overflow: hidden;
+    }
+
+    .rewards-page .eyebrow {
+      color: #e52b35;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .rewards-page .section-heading {
+      max-width: 760px;
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+
+    .rewards-page .section-heading h2 {
+      font-size: clamp(30px, 5vw, 52px);
+      line-height: 1.08;
+      margin: 14px 0;
+      text-transform: uppercase;
+    }
+
+    .rewards-page .section-heading p {
+      color: #aaa;
+      line-height: 1.8;
+    }
+
+    .rewards-hero {
+      min-height: 610px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 100px 8%;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.94), rgba(0,0,0,.62), rgba(0,0,0,.15)),
+        url("assets/rewards-hero.jpg") center/cover no-repeat,
+        #171717;
+    }
+
+    .rewards-hero-content {
+      max-width: 690px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .rewards-hero h1 {
+      font-size: clamp(48px, 8vw, 94px);
+      line-height: .98;
+      letter-spacing: -3px;
+      text-transform: uppercase;
+      margin: 20px 0;
+    }
+
+    .rewards-hero h1 span {
+      color: #e52b35;
+    }
+
+    .rewards-hero p {
+      max-width: 540px;
+      color: #ccc;
+      font-size: 16px;
+      line-height: 1.9;
+      margin-bottom: 30px;
+    }
+
+    .rewards-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .rewards-btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 15px 25px;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 11px;
+      font-weight: 800;
+      transition: .3s ease;
+      border: 1px solid #e52b35;
+    }
+
+    .rewards-btn.primary {
+      background: #e52b35;
+      color: #fff;
+    }
+
+    .rewards-btn.secondary {
+      background: transparent;
+      color: #fff;
+    }
+
+    .rewards-btn:hover {
+      background: #fff;
+      border-color: #fff;
+      color: #080808;
+      transform: translateY(-3px);
+    }
+
+    .programme-notice {
+      max-width: 1100px;
+      margin: 45px auto 0;
+      padding: 22px 25px;
+      border: 1px solid rgba(229,43,53,.5);
+      background: rgba(229,43,53,.07);
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+    }
+
+    .notice-symbol {
+      color: #e52b35;
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .programme-notice p {
+      color: #bbb;
+      font-size: 13px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .programme-notice strong {
+      color: #fff;
+    }
+
+    .rewards-intro {
+      padding: 100px 8%;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 65px;
+      align-items: center;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .intro-copy h2 {
+      font-size: clamp(32px, 5vw, 55px);
+      line-height: 1.08;
+      text-transform: uppercase;
+      margin: 15px 0 25px;
+    }
+
+    .intro-copy p {
+      color: #aaa;
+      line-height: 1.9;
+      margin-bottom: 18px;
+    }
+
+    .intro-image {
+      min-height: 460px;
+      background:
+        linear-gradient(0deg, rgba(0,0,0,.25), transparent),
+        url("assets/rewards-banner.jpg") center/cover no-repeat,
+        #1a1a1a;
+      border: 1px solid #292929;
+    }
+
+    .rewards-tiers {
+      padding: 100px 8%;
+      background: #101010;
+    }
+
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .tier-card {
+      position: relative;
+      background: #171717;
+      border: 1px solid #303030;
+      padding: 36px 28px;
+      min-height: 390px;
+      transition: .35s ease;
+    }
+
+    .tier-card:hover {
+      transform: translateY(-8px);
+      border-color: #e52b35;
+    }
+
+    .tier-card.featured {
+      border-color: #e52b35;
+      background: linear-gradient(145deg, #241315, #171717 65%);
+    }
+
+    .tier-level {
+      color: #e52b35;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .tier-card h3 {
+      font-size: 29px;
+      text-transform: uppercase;
+      margin: 18px 0 12px;
+    }
+
+    .tier-card .tier-description {
+      color: #999;
+      font-size: 13px;
+      line-height: 1.8;
+      min-height: 68px;
+    }
+
+    .tier-divider {
+      height: 1px;
+      background: #353535;
+      margin: 25px 0;
+    }
+
+    .tier-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .tier-card li {
+      color: #ccc;
+      font-size: 13px;
+      line-height: 1.6;
+      margin: 13px 0;
+      display: flex;
+      gap: 10px;
+    }
+
+    .tier-card li::before {
+      content: "✦";
+      color: #e52b35;
+    }
+
+    .tier-status {
+      display: inline-block;
+      margin-top: 22px;
+      padding: 7px 10px;
+      border: 1px solid #5b3436;
+      color: #e6a1a5;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .how-it-works {
+      padding: 100px 8%;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .step-card {
+      padding: 30px 22px;
+      border-top: 2px solid #e52b35;
+      background: #131313;
+    }
+
+    .step-number {
+      font-size: 38px;
+      color: #e52b35;
+      font-weight: 900;
+      margin-bottom: 25px;
+    }
+
+    .step-card h3 {
+      text-transform: uppercase;
+      font-size: 17px;
+      margin-bottom: 13px;
+    }
+
+    .step-card p {
+      color: #999;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .points-section {
+      padding: 90px 8%;
+      background: #101010;
+    }
+
+    .points-layout {
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .points-copy h2 {
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.1;
+      text-transform: uppercase;
+      margin: 15px 0;
+    }
+
+    .points-copy p {
+      color: #aaa;
+      line-height: 1.9;
+      font-size: 14px;
+    }
+
+    .points-example {
+      border: 1px solid #333;
+      background: #171717;
+      padding: 35px;
+    }
+
+    .points-example h3 {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #aaa;
+      margin-bottom: 25px;
+    }
+
+    .points-example .example-number {
+      font-size: 58px;
+      font-weight: 900;
+      color: #e52b35;
+      line-height: 1;
+    }
+
+    .points-example .example-caption {
+      font-size: 11px;
+      color: #999;
+      margin-top: 10px;
+    }
+
+    .example-rule {
+      height: 1px;
+      background: #333;
+      margin: 25px 0;
+    }
+
+    .points-example p {
+      color: #aaa;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .rewards-values {
+      padding: 100px 8%;
+      text-align: center;
+    }
+
+    .values-grid {
+      max-width: 1050px;
+      margin: 45px auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 35px;
+    }
+
+    .value-item {
+      padding: 20px;
+    }
+
+    .value-icon {
+      color: #e52b35;
+      font-size: 32px;
+      margin-bottom: 18px;
+    }
+
+    .value-item h3 {
+      font-size: 16px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .value-item p {
+      color: #999;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .rewards-faq {
+      padding: 90px 8%;
+      background: #101010;
+    }
+
+    .rewards-faq-list {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .rewards-faq details {
+      border-bottom: 1px solid #333;
+      padding: 22px 0;
+    }
+
+    .rewards-faq summary {
+      cursor: pointer;
+      list-style: none;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .rewards-faq summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .rewards-faq summary::after {
+      content: "+";
+      color: #e52b35;
+      font-size: 21px;
+    }
+
+    .rewards-faq details[open] summary::after {
+      content: "−";
+    }
+
+    .rewards-faq details p {
+      color: #999;
+      font-size: 13px;
+      line-height: 1.9;
+      padding-top: 15px;
+      max-width: 720px;
+    }
+
+    .rewards-cta {
+      padding: 100px 8%;
+      text-align: center;
+      background:
+        linear-gradient(rgba(0,0,0,.83), rgba(0,0,0,.9)),
+        url("assets/rewards-banner.jpg") center/cover no-repeat,
+        #181818;
+    }
+
+    .rewards-cta h2 {
+      font-size: clamp(35px, 6vw, 65px);
+      text-transform: uppercase;
+      max-width: 800px;
+      line-height: 1.05;
+      margin: 15px auto 20px;
+    }
+
+    .rewards-cta p {
+      color: #bbb;
+      line-height: 1.8;
+      max-width: 600px;
+      margin: 0 auto 30px;
+    }
+
+    @media (max-width: 900px) {
+      .tier-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .steps-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .intro-grid,
+      .points-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .intro-image {
+        min-height: 350px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .rewards-hero {
+        min-height: 560px;
+        padding: 80px 7%;
+      }
+
+      .rewards-hero h1 {
+        letter-spacing: -1px;
+      }
+
+      .rewards-intro,
+      .rewards-tiers,
+      .how-it-works,
+      .points-section,
+      .rewards-values,
+      .rewards-faq,
+      .rewards-cta {
+        padding: 70px 7%;
+      }
+
+      .tier-grid,
+      .steps-grid,
+      .values-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tier-card {
+        min-height: auto;
+      }
+
+      .programme-notice {
+        margin: 25px 7% 0;
+      }
+
+      .points-example {
+        padding: 25px;
+      }
+
+      .points-example .example-number {
+        font-size: 48px;
+      }
+    }
+  </style>
+</head>
+
+<body class="rewards-page">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="home.html" class="logo" aria-label="Focus on God Apparel home">
+        FOCUS ON GOD<span>.</span>
+      </a>
+
+      <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-navigation">
+        <a href="home.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="collections.html">Collections</a>
+        <a href="lookbook.html">Lookbook</a>
+        <a href="our-story.html">Our Story</a>
+        <a href="journal.html">Journal</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="wishlist.html" aria-label="Wishlist">♡</a>
+        <a href="cart.html" aria-label="Shopping bag">Bag</a>
+        <a href="account.html" aria-label="My account">Account</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="rewards-hero">
+      <div class="rewards-hero-content">
+        <span class="eyebrow">FOCUS ON GOD / REWARDS</span>
+        <h1>Loyalty with a <span>purpose.</span></h1>
+        <p>
+          More than a rewards programme. A way to recognise the people
+          who continue to believe in the vision, support the movement
+          and wear their faith boldly.
+        </p>
+
+        <div class="rewards-actions">
+          <a href="membership.html" class="rewards-btn primary">Explore Membership</a>
+          <a href="#how-it-works" class="rewards-btn secondary">Discover How It Works</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAMME STATUS -->
+    <div class="programme-notice">
+      <div class="notice-symbol">!</div>
+      <p>
+        <strong>Programme preview:</strong> The FOCUS ON GOD rewards programme
+        is currently being developed. The tiers, points, benefits and examples
+        on this page are proposed concepts, not active offers. Points cannot
+        currently be earned, redeemed or exchanged for products.
+      </p>
+    </div>
+
+    <!-- INTRODUCTION -->
+    <section class="rewards-intro">
+      <div class="intro-grid">
+        <div class="intro-copy">
+          <span class="eyebrow">01 / THE VISION</span>
+          <h2>Support the movement. Be part of the journey.</h2>
+          <p>
+            FOCUS ON GOD APPAREL was built around a message that goes beyond
+            clothing. Every piece represents identity, purpose and the decision
+            to stand firmly in faith.
+          </p>
+          <p>
+            The proposed rewards programme is designed to appreciate that
+            journey. Whether you have supported us from the beginning or
+            discovered the brand recently, your support matters.
+          </p>
+          <p>
+            Our goal is to build a community where loyalty is recognised,
+            milestones are celebrated and members receive meaningful
+            experiences as the brand grows.
+          </p>
+          <a href="our-story.html" class="rewards-btn secondary">Read Our Story</a>
+        </div>
+
+        <div class="intro-image" role="img" aria-label="FOCUS ON GOD campaign image"></div>
+      </div>
+    </section>
+
+    <!-- MEMBERSHIP TIERS -->
+    <section class="rewards-tiers">
+      <div class="section-heading">
+        <span class="eyebrow">02 / MEMBERSHIP LEVELS</span>
+        <h2>Your journey. Your level.</h2>
+        <p>
+          A proposed tier structure designed to recognise different stages
+          of customer loyalty. Final qualification requirements and benefits
+          will be announced before the programme launches.
+        </p>
+      </div>
+
+      <div class="tier-grid">
+
+        <article class="tier-card">
+          <span class="tier-level">Level 01</span>
+          <h3>Member</h3>
+          <p class="tier-description">
+            Your starting point. Join the community and stay connected
+            to everything happening at FOCUS ON GOD.
+          </p>
+
+          <div class="tier-divider"></div>
+
+          <ul>
+            <li>Member account access</li>
+            <li>Brand news and updates</li>
+            <li>Access to standard collections</li>
+            <li>Potential rewards eligibility</li>
+          </ul>
+
+          <span class="tier-status">Proposed tier</span>
+        </article>
+
+        <article class="tier-card featured">
+          <span class="tier-level">Level 02</span>
+          <h3>Elevated</h3>
+          <p class="tier-description">
+            A proposed recognition level for customers who consistently
+            support the brand and its vision.
+          </p>
+
+          <div class="tier-divider"></div>
+
+          <ul>
+            <li>All Member benefits</li>
+            <li>Potential early collection access</li>
+            <li>Exclusive campaign updates</li>
+            <li>Potential member-only offers</li>
+          </ul>
+
+          <span class="tier-status">Proposed tier</span>
+        </article>
+
+        <article class="tier-card">
+          <span class="tier-level">Level 03</span>
+          <h3>Elite</h3>
+          <p class="tier-description">
+            A proposed premium recognition level for some of the brand's
+            most dedicated supporters.
+          </p>
+
+          <div class="tier-divider"></div>
+
+          <ul>
+            <li>All Elevated benefits</li>
+            <li>Potential exclusive releases</li>
+            <li>Special community experiences</li>
+            <li>Potential priority access to campaigns</li>
+          </ul>
+
+          <span class="tier-status">Proposed tier</span>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-it-works" id="how-it-works">
+      <div class="section-heading">
+        <span class="eyebrow">03 / THE PROCESS</span>
+        <h2>Simple in principle. Meaningful in experience.</h2>
+        <p>
+          This is how the proposed rewards journey may work once the programme
+          is officially launched.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+
+        <article class="step-card">
+          <div class="step-number">01</div>
+          <h3>Create an account</h3>
+          <p>
+            Become part of the FOCUS ON GOD community through your customer
+            account.
+          </p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-number">02</div>
+          <h3>Support the brand</h3>
+          <p>
+            Make eligible purchases and participate in approved community
+            activities.
+          </p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-number">03</div>
+          <h3>Build recognition</h3>
+          <p>
+            Eligible activity may contribute towards points or membership
+            progression under the final programme rules.
+          </p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-number">04</div>
+          <h3>Enjoy your benefits</h3>
+          <p>
+            Access qualifying rewards and experiences once the programme
+            becomes active.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- POINTS SYSTEM -->
+    <section class="points-section">
+      <div class="points-layout">
+        <div class="points-copy">
+          <span class="eyebrow">04 / THE POINTS SYSTEM</span>
+          <h2>Every contribution could count.</h2>
+          <p>
+            We are exploring a points-based system that may recognise eligible
+            purchases, referrals and selected community activities.
+          </p>
+          <p>
+            The final programme will define how points are earned, whether
+            points expire, what they can be exchanged for and how customer
+            accounts display their balance.
+          </p>
+          <p>
+            All earning rates and redemption values will be published before
+            customers are able to participate.
+          </p>
+        </div>
+
+        <div class="points-example">
+          <h3>Illustrative points dashboard</h3>
+          <div class="example-number">0000</div>
+          <div class="example-caption">POINTS BALANCE / PREVIEW ONLY</div>
+
+          <div class="example-rule"></div>
+
+          <p>
+            Potential earning activities:
+          </p>
+          <p>✦ Eligible purchases</p>
+          <p>✦ Successful referrals</p>
+          <p>✦ Approved community activities</p>
+          <p>✦ Selected brand milestones</p>
+
+          <div class="example-rule"></div>
+
+          <p>
+            This is a visual concept only. No points are currently being
+            issued or stored.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BRAND VALUES -->
+    <section class="rewards-values">
+      <div class="section-heading">
+        <span class="eyebrow">05 / BEYOND THE REWARDS</span>
+        <h2>What we want this to represent.</h2>
+        <p>
+          The programme should reflect the values behind the brand,
+          not simply create another discount system.
+        </p>
+      </div>
+
+      <div class="values-grid">
+
+        <article class="value-item">
+          <div class="value-icon">✦</div>
+          <h3>Community</h3>
+          <p>
+            Building a space where people can connect through shared
+            purpose, identity and faith.
+          </p>
+        </article>
+
+        <article class="value-item">
+          <div class="value-icon">✧</div>
+          <h3>Recognition</h3>
+          <p>
+            Appreciating the people who support the vision and contribute
+            to the growth of the brand.
+          </p>
+        </article>
+
+        <article class="value-item">
+          <div class="value-icon">✝</div>
+          <h3>Purpose</h3>
+          <p>
+            Keeping the message at the centre of everything we create:
+            I AM A CHILD OF GOD.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="rewards-faq">
+      <div class="section-heading">
+        <span class="eyebrow">06 / QUESTIONS</span>
+        <h2>Frequently asked questions.</h2>
+        <p>Some things worth knowing about the proposed programme.</p>
+      </div>
+
+      <div class="rewards-faq-list">
+
+        <details>
+          <summary>Is the rewards programme active?</summary>
+          <p>
+            Not yet. This page presents the proposed programme structure.
+            Official launch details will be communicated when the system
+            is ready.
+          </p>
+        </details>
+
+        <details>
+          <summary>Can I earn points on purchases right now?</summary>
+          <p>
+            No. Purchases are not currently generating rewards points.
+            The earning system must first be implemented and officially
+            announced.
+          </p>
+        </details>
+
+        <details>
+          <summary>How will I qualify for a higher tier?</summary>
+          <p>
+            Qualification rules are still to be determined. The final
+            programme terms will explain any spending thresholds,
+            qualifying activity, review periods and tier requirements.
+          </p>
+        </details>
+
+        <details>
+          <summary>Will rewards be available internationally?</summary>
+          <p>
+            International participation will depend on the final programme
+            rules, payment arrangements, shipping availability and applicable
+            requirements in supported countries.
+          </p>
+        </details>
+
+        <details>
+          <summary>Will my points expire?</summary>
+          <p>
+            The points expiry policy has not yet been finalised. This will
+            be explained clearly in the official programme terms before
+            activation.
+          </p>
+        </details>
+
+        <details>
+          <summary>Do I need an account?</summary>
+          <p>
+            A customer account is expected to be required for the proposed
+            digital rewards experience, so that eligible activity and
+            benefits can be associated with the correct customer.
+          </p>
+        </details>
+
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="rewards-cta">
+      <span class="eyebrow">FOCUS ON GOD APPAREL</span>
+      <h2>Wear your faith. Walk your purpose.</h2>
+      <p>
+        The movement is bigger than the clothing. Become part of the community
+        and stay connected as we continue building.
+      </p>
+
+      <div class="rewards-actions" style="justify-content:center;">
+        <a href="account.html" class="rewards-btn primary">Create an Account</a>
+        <a href="shop.html" class="rewards-btn secondary">Explore the Collection</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-container">
+
+      <div class="footer-brand">
+        <a href="home.html" class="logo">FOCUS ON GOD<span>.</span></a>
+        <p>Wear your faith boldly. Walk your purpose.</p>
+        <p class="footer-motto">I AM A CHILD OF GOD.</p>
+      </div>
+
+      <div class="footer-column">
+        <h4>Explore</h4>
+        <a href="shop.html">Shop</a>
+        <a href="collections.html">Collections</a>
+        <a href="lookbook.html">Lookbook</a>
+        <a href="journal.html">Journal</a>
+        <a href="our-story.html">Our Story</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Customer Care</h4>
+        <a href="contact.html">Contact</a>
+        <a href="faq.html">FAQs</a>
+        <a href="shipping.html">Shipping</a>
+        <a href="returns.html">Returns</a>
+        <a href="size-guide.html">Size Guide</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Community</h4>
+        <a href="membership.html">Membership</a>
+        <a href="rewards.html">Rewards</a>
+        <a href="referrals.html">Referrals</a>
+        <a href="collaboration.html">Collaborations</a>
+        <a href="affiliate.html">Ambassadors</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Legal</h4>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms & Conditions</a>
+        <a href="accessibility.html">Accessibility</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="current-year"></span> FOCUS ON GOD APPAREL. All rights reserved.</p>
+      <p>Built on faith. Designed with purpose.</p>
+    </div>
+  </footer>
+
+  <script src="js/translations.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    const yearElement = document.getElementById("current-year");
+
+    if (yearElement) {
+      yearElement.textContent = new Date().getFullYear();
+    }
+
+    // Accessible FAQ behaviour is provided by native details elements.
+    // Rewards calculations and account integration will be added
+    // after the rewards backend and programme rules are finalised.
+  </script>
+
+</body>
+</html>
