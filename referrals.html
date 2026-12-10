@@ -1,0 +1,862 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Share FOCUS ON GOD APPAREL with your community. Discover our proposed customer referral programme.">
+  <meta name="theme-color" content="#080808">
+  <title>Refer a Friend | FOCUS ON GOD APPAREL</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <style>
+    .referrals-page {
+      background: #080808;
+      color: #f5f5f5;
+      overflow: hidden;
+    }
+
+    .referrals-page .eyebrow {
+      color: #e52b35;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .referrals-page .section-heading {
+      max-width: 750px;
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+
+    .referrals-page .section-heading h2 {
+      font-size: clamp(30px, 5vw, 52px);
+      line-height: 1.08;
+      margin: 15px 0;
+      text-transform: uppercase;
+    }
+
+    .referrals-page .section-heading p {
+      color: #aaa;
+      line-height: 1.8;
+    }
+
+    .referral-hero {
+      min-height: 610px;
+      display: flex;
+      align-items: center;
+      padding: 100px 8%;
+      position: relative;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.95), rgba(0,0,0,.65), rgba(0,0,0,.2)),
+        url("assets/referrals-hero.jpg") center/cover no-repeat,
+        #191919;
+    }
+
+    .referral-hero-content {
+      max-width: 690px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .referral-hero h1 {
+      font-size: clamp(48px, 8vw, 92px);
+      line-height: .98;
+      letter-spacing: -3px;
+      text-transform: uppercase;
+      margin: 20px 0;
+    }
+
+    .referral-hero h1 span {
+      color: #e52b35;
+    }
+
+    .referral-hero p {
+      color: #ccc;
+      max-width: 540px;
+      font-size: 16px;
+      line-height: 1.9;
+      margin-bottom: 30px;
+    }
+
+    .referral-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .referral-btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 15px 25px;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 11px;
+      font-weight: 800;
+      border: 1px solid #e52b35;
+      transition: .3s ease;
+      cursor: pointer;
+    }
+
+    .referral-btn.primary {
+      background: #e52b35;
+      color: #fff;
+    }
+
+    .referral-btn.secondary {
+      background: transparent;
+      color: #fff;
+    }
+
+    .referral-btn:hover {
+      background: #fff;
+      border-color: #fff;
+      color: #080808;
+      transform: translateY(-3px);
+    }
+
+    .referral-notice {
+      max-width: 1100px;
+      margin: 40px auto 0;
+      padding: 22px 25px;
+      border: 1px solid rgba(229,43,53,.5);
+      background: rgba(229,43,53,.07);
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+    }
+
+    .referral-notice .notice-symbol {
+      color: #e52b35;
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .referral-notice p {
+      color: #bbb;
+      font-size: 13px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .referral-notice strong {
+      color: #fff;
+    }
+
+    .referral-intro {
+      padding: 100px 8%;
+    }
+
+    .intro-grid {
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .intro-copy h2 {
+      font-size: clamp(32px, 5vw, 55px);
+      line-height: 1.08;
+      text-transform: uppercase;
+      margin: 15px 0 25px;
+    }
+
+    .intro-copy p {
+      color: #aaa;
+      font-size: 14px;
+      line-height: 1.9;
+      margin-bottom: 18px;
+    }
+
+    .intro-image {
+      min-height: 450px;
+      background:
+        url("assets/referrals-community.jpg") center/cover no-repeat,
+        #181818;
+      border: 1px solid #292929;
+    }
+
+    .referral-process {
+      padding: 100px 8%;
+      background: #101010;
+    }
+
+    .process-grid {
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .process-card {
+      padding: 35px 28px;
+      background: #171717;
+      border: 1px solid #303030;
+      transition: .3s ease;
+    }
+
+    .process-card:hover {
+      transform: translateY(-7px);
+      border-color: #e52b35;
+    }
+
+    .process-number {
+      font-size: 42px;
+      color: #e52b35;
+      font-weight: 900;
+      margin-bottom: 25px;
+    }
+
+    .process-card h3 {
+      font-size: 18px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    .process-card p {
+      color: #999;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .referral-preview {
+      padding: 100px 8%;
+    }
+
+    .referral-dashboard {
+      max-width: 950px;
+      margin: auto;
+      padding: 40px;
+      background: #141414;
+      border: 1px solid #343434;
+    }
+
+    .dashboard-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 35px;
+    }
+
+    .dashboard-top h3 {
+      text-transform: uppercase;
+      font-size: 19px;
+    }
+
+    .preview-label {
+      padding: 8px 12px;
+      border: 1px solid #694043;
+      color: #e6a1a5;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .dashboard-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-bottom: 35px;
+    }
+
+    .stat-box {
+      padding: 25px 18px;
+      background: #1d1d1d;
+      border: 1px solid #303030;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 38px;
+      color: #e52b35;
+      margin-bottom: 8px;
+    }
+
+    .stat-box span {
+      color: #999;
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .referral-link-area label {
+      display: block;
+      font-size: 11px;
+      color: #aaa;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .referral-link-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .referral-link-row input {
+      flex: 1;
+      min-width: 0;
+      background: #090909;
+      color: #aaa;
+      border: 1px solid #333;
+      padding: 15px;
+      outline: none;
+      font-size: 12px;
+    }
+
+    .referral-link-row button {
+      background: #e52b35;
+      color: #fff;
+      border: none;
+      padding: 0 20px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .referral-link-row button:hover {
+      background: #fff;
+      color: #080808;
+    }
+
+    .dashboard-message {
+      min-height: 22px;
+      margin-top: 12px;
+      font-size: 12px;
+      color: #e6a1a5;
+    }
+
+    .dashboard-explanation {
+      border-top: 1px solid #333;
+      margin-top: 25px;
+      padding-top: 20px;
+      color: #888;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .referral-benefits {
+      padding: 100px 8%;
+      background: #101010;
+    }
+
+    .benefit-grid {
+      max-width: 1050px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .benefit-card {
+      padding: 30px;
+      background: #171717;
+      border-top: 2px solid #e52b35;
+    }
+
+    .benefit-card .benefit-icon {
+      font-size: 32px;
+      color: #e52b35;
+      margin-bottom: 18px;
+    }
+
+    .benefit-card h3 {
+      text-transform: uppercase;
+      font-size: 16px;
+      margin-bottom: 13px;
+    }
+
+    .benefit-card p {
+      color: #999;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .referral-terms {
+      padding: 100px 8%;
+    }
+
+    .terms-content {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .terms-content h2 {
+      font-size: clamp(30px, 5vw, 48px);
+      text-transform: uppercase;
+      margin: 15px 0 25px;
+    }
+
+    .terms-content p {
+      color: #999;
+      font-size: 13px;
+      line-height: 1.9;
+      margin-bottom: 17px;
+    }
+
+    .terms-content ul {
+      padding-left: 20px;
+      color: #999;
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    .referral-cta {
+      padding: 100px 8%;
+      text-align: center;
+      background:
+        linear-gradient(rgba(0,0,0,.85), rgba(0,0,0,.92)),
+        url("assets/referrals-banner.jpg") center/cover no-repeat,
+        #171717;
+    }
+
+    .referral-cta h2 {
+      font-size: clamp(35px, 6vw, 65px);
+      text-transform: uppercase;
+      line-height: 1.05;
+      max-width: 800px;
+      margin: 15px auto 20px;
+    }
+
+    .referral-cta p {
+      max-width: 600px;
+      margin: 0 auto 30px;
+      color: #bbb;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 900px) {
+      .intro-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .process-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .benefit-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .referral-hero {
+        min-height: 550px;
+        padding: 80px 7%;
+      }
+
+      .referral-hero h1 {
+        letter-spacing: -1px;
+      }
+
+      .referral-intro,
+      .referral-process,
+      .referral-preview,
+      .referral-benefits,
+      .referral-terms,
+      .referral-cta {
+        padding: 70px 7%;
+      }
+
+      .referral-notice {
+        margin: 25px 7% 0;
+      }
+
+      .process-grid,
+      .benefit-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .dashboard-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .referral-dashboard {
+        padding: 25px 18px;
+      }
+
+      .referral-link-row {
+        flex-direction: column;
+      }
+
+      .referral-link-row input,
+      .referral-link-row button {
+        min-height: 48px;
+      }
+
+      .intro-image {
+        min-height: 330px;
+      }
+    }
+  </style>
+</head>
+
+<body class="referrals-page">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="home.html" class="logo" aria-label="Focus on God Apparel home">
+        FOCUS ON GOD<span>.</span>
+      </a>
+
+      <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-navigation">
+        <a href="home.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="collections.html">Collections</a>
+        <a href="lookbook.html">Lookbook</a>
+        <a href="our-story.html">Our Story</a>
+        <a href="journal.html">Journal</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="wishlist.html" aria-label="Wishlist">♡</a>
+        <a href="cart.html" aria-label="Shopping bag">Bag</a>
+        <a href="account.html" aria-label="My account">Account</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="referral-hero">
+      <div class="referral-hero-content">
+        <span class="eyebrow">FOCUS ON GOD / REFER A FRIEND</span>
+        <h1>Faith is better <span>shared.</span></h1>
+        <p>
+          Introduce someone to the movement. Share the message, spread the
+          purpose and bring more people into the FOCUS ON GOD community.
+        </p>
+
+        <div class="referral-actions">
+          <a href="account.html" class="referral-btn primary">Create an Account</a>
+          <a href="#how-it-works" class="referral-btn secondary">How It Works</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATUS NOTICE -->
+    <div class="referral-notice">
+      <div class="notice-symbol">!</div>
+      <p>
+        <strong>Referral programme preview:</strong> The referral system is
+        not currently active. Referral links, tracking, rewards and invitations
+        cannot yet be generated or processed. The benefits described here are
+        proposed and are not guaranteed offers.
+      </p>
+    </div>
+
+    <!-- INTRODUCTION -->
+    <section class="referral-intro">
+      <div class="intro-grid">
+        <div class="intro-copy">
+          <span class="eyebrow">01 / SHARE THE MESSAGE</span>
+          <h2>One message. More voices. Greater impact.</h2>
+
+          <p>
+            Some people discover a brand through a product. Others discover
+            it through a person who believes in what it represents.
+          </p>
+
+          <p>
+            Our proposed referral programme will give customers an opportunity
+            to introduce friends, family and their wider community to
+            FOCUS ON GOD APPAREL.
+          </p>
+
+          <p>
+            We want every recommendation to carry something deeper than
+            a purchase. It should carry the message of faith, identity
+            and purpose.
+          </p>
+
+          <a href="our-story.html" class="referral-btn secondary">Discover Our Story</a>
+        </div>
+
+        <div class="intro-image" role="img" aria-label="FOCUS ON GOD community campaign"></div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="referral-process" id="how-it-works">
+      <div class="section-heading">
+        <span class="eyebrow">02 / THE PROCESS</span>
+        <h2>Share. Connect. Celebrate.</h2>
+        <p>
+          The intended customer referral experience, once the programme
+          is officially launched.
+        </p>
+      </div>
+
+      <div class="process-grid">
+
+        <article class="process-card">
+          <div class="process-number">01</div>
+          <h3>Join the community</h3>
+          <p>
+            Create your customer account and access your personal referral
+            area when the system becomes available.
+          </p>
+        </article>
+
+        <article class="process-card">
+          <div class="process-number">02</div>
+          <h3>Share your invitation</h3>
+          <p>
+            Receive a unique referral link and share it with people
+            who may appreciate the brand and its message.
+          </p>
+        </article>
+
+        <article class="process-card">
+          <div class="process-number">03</div>
+          <h3>Receive recognition</h3>
+          <p>
+            Eligible referrals may qualify for rewards under the final
+            programme rules once the system is activated.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- DASHBOARD PREVIEW -->
+    <section class="referral-preview">
+      <div class="section-heading">
+        <span class="eyebrow">03 / YOUR REFERRAL SPACE</span>
+        <h2>Your community at a glance.</h2>
+        <p>
+          A preview of how a future customer referral dashboard could look.
+        </p>
+      </div>
+
+      <div class="referral-dashboard">
+        <div class="dashboard-top">
+          <h3>Referral dashboard</h3>
+          <span class="preview-label">Design preview</span>
+        </div>
+
+        <div class="dashboard-stats">
+          <div class="stat-box">
+            <strong>00</strong>
+            <span>Invitations sent</span>
+          </div>
+
+          <div class="stat-box">
+            <strong>00</strong>
+            <span>Successful referrals</span>
+          </div>
+
+          <div class="stat-box">
+            <strong>000</strong>
+            <span>Potential points</span>
+          </div>
+        </div>
+
+        <div class="referral-link-area">
+          <label for="referral-link">Your personal referral link</label>
+
+          <div class="referral-link-row">
+            <input
+              type="text"
+              id="referral-link"
+              value="Available after programme launch"
+              readonly
+              aria-label="Referral link preview"
+            >
+
+            <button type="button" id="copy-referral-link" disabled>
+              Not available
+            </button>
+          </div>
+
+          <div class="dashboard-message" id="referral-message" aria-live="polite"></div>
+        </div>
+
+        <div class="dashboard-explanation">
+          This dashboard is a visual demonstration only. It does not generate
+          referral codes, track invitations, store customer activity or
+          calculate rewards. These features require a connected backend.
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section class="referral-benefits">
+      <div class="section-heading">
+        <span class="eyebrow">04 / PROPOSED BENEFITS</span>
+        <h2>Recognition for spreading the message.</h2>
+        <p>
+          Possible benefits being considered for qualifying referrals.
+          Final rewards will be announced with the official programme terms.
+        </p>
+      </div>
+
+      <div class="benefit-grid">
+
+        <article class="benefit-card">
+          <div class="benefit-icon">✦</div>
+          <h3>Reward points</h3>
+          <p>
+            Eligible successful referrals may contribute towards a customer's
+            rewards balance.
+          </p>
+        </article>
+
+        <article class="benefit-card">
+          <div class="benefit-icon">◇</div>
+          <h3>Exclusive access</h3>
+          <p>
+            Selected referral milestones may unlock opportunities to access
+            special releases or experiences.
+          </p>
+        </article>
+
+        <article class="benefit-card">
+          <div class="benefit-icon">✧</div>
+          <h3>Community recognition</h3>
+          <p>
+            We are exploring ways to recognise customers who actively help
+            grow the FOCUS ON GOD community.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- TERMS -->
+    <section class="referral-terms">
+      <div class="terms-content">
+        <span class="eyebrow">05 / PROGRAMME GUIDELINES</span>
+        <h2>Keeping referrals genuine.</h2>
+
+        <p>
+          When the referral programme launches, participation will be governed
+          by official terms and conditions. The following principles are
+          proposed as part of that framework.
+        </p>
+
+        <ul>
+          <li>Referral participation may require a verified customer account.</li>
+          <li>Only qualifying referrals will be considered successful.</li>
+          <li>Self-referrals and duplicate or fraudulent activity may be excluded.</li>
+          <li>Rewards will only be issued after the relevant eligibility checks.</li>
+          <li>Referral benefits will not be transferable unless expressly permitted.</li>
+          <li>Any reward expiry, limits and redemption rules will be disclosed.</li>
+          <li>Programme availability may vary by country and applicable requirements.</li>
+        </ul>
+
+        <p>
+          These are planning principles, not active contractual terms.
+          The final referral policy will be published before customers
+          can participate.
+        </p>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="referral-cta">
+      <span class="eyebrow">FOCUS ON GOD APPAREL</span>
+      <h2>The movement grows when we share it.</h2>
+
+      <p>
+        Stay connected, explore the collection and be part of a community
+        built around faith and purpose.
+      </p>
+
+      <div class="referral-actions" style="justify-content:center;">
+        <a href="account.html" class="referral-btn primary">Create an Account</a>
+        <a href="shop.html" class="referral-btn secondary">Shop the Collection</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-container">
+
+      <div class="footer-brand">
+        <a href="home.html" class="logo">FOCUS ON GOD<span>.</span></a>
+        <p>Wear your faith boldly. Walk your purpose.</p>
+        <p class="footer-motto">I AM A CHILD OF GOD.</p>
+      </div>
+
+      <div class="footer-column">
+        <h4>Explore</h4>
+        <a href="shop.html">Shop</a>
+        <a href="collections.html">Collections</a>
+        <a href="lookbook.html">Lookbook</a>
+        <a href="journal.html">Journal</a>
+        <a href="our-story.html">Our Story</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Customer Care</h4>
+        <a href="contact.html">Contact</a>
+        <a href="faq.html">FAQs</a>
+        <a href="shipping.html">Shipping</a>
+        <a href="returns.html">Returns</a>
+        <a href="size-guide.html">Size Guide</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Community</h4>
+        <a href="membership.html">Membership</a>
+        <a href="rewards.html">Rewards</a>
+        <a href="referrals.html">Referrals</a>
+        <a href="collaboration.html">Collaborations</a>
+        <a href="affiliate.html">Ambassadors</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Legal</h4>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms & Conditions</a>
+        <a href="accessibility.html">Accessibility</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="current-year"></span> FOCUS ON GOD APPAREL. All rights reserved.</p>
+      <p>Built on faith. Designed with purpose.</p>
+    </div>
+  </footer>
+
+  <script src="js/translations.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    const yearElement = document.getElementById("current-year");
+
+    if (yearElement) {
+      yearElement.textContent = new Date().getFullYear();
+    }
+
+    // Referral tracking and personal referral links are not active.
+    // They will require customer authentication, database storage,
+    // referral validation and rewards integration.
+  </script>
+
+</body>
+</html>
