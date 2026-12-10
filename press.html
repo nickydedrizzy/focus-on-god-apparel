@@ -1,0 +1,584 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="Discover official news, media resources and press enquiries for FOCUS ON GOD APPAREL.">
+    <title>Press & Media | FOCUS ON GOD APPAREL</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .press-page {
+            min-height: 100vh;
+            background: #080808;
+            color: #fff;
+        }
+
+        .press-hero {
+            min-height: 430px;
+            padding: 85px 8%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background:
+                linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.88)),
+                url("assets/press-hero.jpg") center/cover no-repeat,
+                #171717;
+            border-bottom: 1px solid #292929;
+        }
+
+        .press-eyebrow {
+            color: #d71920;
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .press-hero h1 {
+            max-width: 850px;
+            font-size: clamp(38px, 7vw, 78px);
+            letter-spacing: -2px;
+            text-transform: uppercase;
+            margin: 18px 0;
+        }
+
+        .press-hero p {
+            max-width: 650px;
+            color: #bbb;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .press-hero a {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 16px 28px;
+            background: #d71920;
+            border: 1px solid #d71920;
+            color: #fff;
+            text-decoration: none;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: .3s;
+        }
+
+        .press-hero a:hover {
+            background: transparent;
+        }
+
+        .press-container {
+            width: min(1100px, 90%);
+            margin: 75px auto 100px;
+        }
+
+        .press-intro {
+            max-width: 760px;
+            text-align: center;
+            margin: 0 auto 75px;
+        }
+
+        .press-intro h2 {
+            font-size: 25px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .press-intro p {
+            color: #888;
+            font-size: 12px;
+            line-height: 2;
+        }
+
+        .press-section {
+            margin-bottom: 80px;
+        }
+
+        .press-heading {
+            margin-bottom: 30px;
+        }
+
+        .press-heading span {
+            color: #d71920;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .press-heading h2 {
+            font-size: 25px;
+            text-transform: uppercase;
+            margin-top: 12px;
+        }
+
+        .press-heading p {
+            max-width: 650px;
+            color: #888;
+            font-size: 12px;
+            line-height: 1.9;
+            margin-top: 12px;
+        }
+
+        .press-story-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .press-story {
+            padding: 28px;
+            min-height: 190px;
+            background: #101010;
+            border: 1px solid #292929;
+        }
+
+        .press-story span {
+            color: #d71920;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .press-story h3 {
+            font-size: 14px;
+            line-height: 1.6;
+            text-transform: uppercase;
+            margin: 17px 0 10px;
+        }
+
+        .press-story p {
+            color: #888;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        .press-kit {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .press-kit-card {
+            padding: 30px;
+            background: #101010;
+            border: 1px solid #292929;
+        }
+
+        .press-kit-card h3 {
+            font-size: 14px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .press-kit-card p {
+            color: #888;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        .press-kit-card a {
+            display: inline-block;
+            margin-top: 18px;
+            color: #fff;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-bottom: 1px solid #d71920;
+            padding-bottom: 7px;
+        }
+
+        .press-quote {
+            padding: 55px 35px;
+            text-align: center;
+            background:
+                linear-gradient(rgba(0,0,0,.7), rgba(0,0,0,.85)),
+                url("assets/press-banner.jpg") center/cover no-repeat,
+                #171717;
+            border: 1px solid #292929;
+            margin-bottom: 80px;
+        }
+
+        .press-quote span {
+            color: #d71920;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .press-quote h2 {
+            max-width: 800px;
+            margin: 20px auto 0;
+            font-size: clamp(23px, 4vw, 39px);
+            line-height: 1.35;
+            text-transform: uppercase;
+        }
+
+        .press-contact {
+            padding: 40px;
+            background: #101010;
+            border: 1px solid #292929;
+        }
+
+        .press-contact h2 {
+            font-size: 22px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .press-contact > p {
+            color: #888;
+            font-size: 12px;
+            line-height: 1.9;
+            margin-bottom: 25px;
+        }
+
+        .press-contact-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .press-contact-item {
+            padding: 20px;
+            background: #080808;
+            border: 1px solid #292929;
+        }
+
+        .press-contact-item span {
+            color: #d71920;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .press-contact-item p {
+            color: #ccc;
+            font-size: 12px;
+            margin-top: 10px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .press-contact-item a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .press-notice {
+            margin-top: 25px;
+            padding: 20px;
+            background: #180d0d;
+            border: 1px solid #5b2929;
+            color: #d6baba;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        @media (max-width: 800px) {
+            .press-story-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .press-hero {
+                min-height: 340px;
+                padding: 60px 6%;
+            }
+
+            .press-story-grid,
+            .press-kit,
+            .press-contact-details {
+                grid-template-columns: 1fr;
+            }
+
+            .press-contact {
+                padding: 24px;
+            }
+
+            .press-quote {
+                padding: 40px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="press-page">
+
+        <header class="site-header">
+            <div class="logo">
+                <a href="home.html">FOCUS <span>ON GOD</span></a>
+            </div>
+
+            <nav class="main-nav">
+                <a href="home.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="collections.html">Collections</a>
+                <a href="lookbook.html">Lookbook</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="wishlist.html">Wishlist</a>
+                <a href="cart.html">Cart</a>
+                <a href="profile.html">My Account</a>
+            </div>
+        </header>
+
+        <section class="press-hero">
+            <span class="press-eyebrow">The Official Media Centre</span>
+
+            <h1>Our Story Deserves to Be Heard.</h1>
+
+            <p>
+                Discover the vision, identity and message behind
+                FOCUS ON GOD APPAREL. This is the official space
+                for media enquiries, brand information and
+                press resources.
+            </p>
+
+            <a href="#media-contact">Media Enquiries</a>
+        </section>
+
+        <main class="press-container">
+
+            <section class="press-intro">
+                <h2>A Brand With a Message.</h2>
+
+                <p>
+                    Born in Botswana, FOCUS ON GOD APPAREL is
+                    a faith-inspired streetwear brand built around
+                    identity, purpose and the expression of belief.
+                    Our ambition is to build a brand whose message
+                    reaches beyond borders.
+                </p>
+            </section>
+
+            <section class="press-section">
+
+                <div class="press-heading">
+                    <span>Brand Information</span>
+                    <h2>Get to Know Us.</h2>
+                    <p>
+                        A few essential starting points for
+                        publications and media professionals
+                        researching the brand.
+                    </p>
+                </div>
+
+                <div class="press-story-grid">
+
+                    <article class="press-story">
+                        <span>01 / The Beginning</span>
+                        <h3>Founded in Botswana.</h3>
+                        <p>
+                            FOCUS ON GOD APPAREL launched on
+                            28 June 2025 with a vision to bring
+                            faith and fashion together.
+                        </p>
+                    </article>
+
+                    <article class="press-story">
+                        <span>02 / The Message</span>
+                        <h3>More Than Apparel.</h3>
+                        <p>
+                            Our clothing carries a message of
+                            faith, identity and the importance
+                            of keeping God at the centre.
+                        </p>
+                    </article>
+
+                    <article class="press-story">
+                        <span>03 / The Vision</span>
+                        <h3>From Botswana to the World.</h3>
+                        <p>
+                            We aspire to grow beyond geographical
+                            boundaries and connect with a global
+                            community through our message.
+                        </p>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <section class="press-quote">
+                <span>Our Brand Philosophy</span>
+
+                <h2>
+                    "I AM A CHILD OF GOD."
+                </h2>
+            </section>
+
+            <section class="press-section">
+
+                <div class="press-heading">
+                    <span>Media Resources</span>
+                    <h2>Brand Assets & Materials.</h2>
+                    <p>
+                        Official brand materials can be made
+                        available to media partners and approved
+                        collaborators.
+                    </p>
+                </div>
+
+                <div class="press-kit">
+
+                    <article class="press-kit-card">
+                        <h3>Brand Logo</h3>
+                        <p>
+                            Official logo variations and brand
+                            identity assets for approved
+                            editorial and promotional use.
+                        </p>
+                        <a href="contact.html">Request Logo Assets</a>
+                    </article>
+
+                    <article class="press-kit-card">
+                        <h3>Brand Photography</h3>
+                        <p>
+                            Selected campaign photography,
+                            product imagery and editorial
+                            visuals for media enquiries.
+                        </p>
+                        <a href="contact.html">Request Photography</a>
+                    </article>
+
+                    <article class="press-kit-card">
+                        <h3>Brand Background</h3>
+                        <p>
+                            Information about the brand's
+                            history, purpose, founder and
+                            creative direction.
+                        </p>
+                        <a href="our-story.html">Read Our Story</a>
+                    </article>
+
+                    <article class="press-kit-card">
+                        <h3>Product Information</h3>
+                        <p>
+                            Explore our collections and
+                            discover the apparel, designs
+                            and message behind the brand.
+                        </p>
+                        <a href="shop.html">Explore Products</a>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <section class="press-section" id="media-contact">
+
+                <div class="press-heading">
+                    <span>Get in Touch</span>
+                    <h2>Media & Press Enquiries.</h2>
+                    <p>
+                        For interviews, editorial features,
+                        collaborations, brand information
+                        and other media-related enquiries,
+                        please contact our team.
+                    </p>
+                </div>
+
+                <div class="press-contact">
+
+                    <h2>Let's Start a Conversation.</h2>
+
+                    <p>
+                        We welcome relevant enquiries from
+                        journalists, publications, photographers,
+                        creative professionals and potential
+                        collaborators.
+                    </p>
+
+                    <div class="press-contact-details">
+
+                        <div class="press-contact-item">
+                            <span>General Enquiries</span>
+                            <p>
+                                Use our official contact page
+                                to reach the brand.
+                            </p>
+                            <p>
+                                <a href="contact.html">Contact FOCUS ON GOD</a>
+                            </p>
+                        </div>
+
+                        <div class="press-contact-item">
+                            <span>Instagram</span>
+                            <p>
+                                Follow the official brand account.
+                            </p>
+                            <p>
+                                <a
+                                    href="https://www.instagram.com/focusongod.apparel/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    @focusongod.apparel
+                                </a>
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="press-notice">
+                        <strong>Media information:</strong>
+                        This page is a brand information centre.
+                        It does not imply previous media coverage,
+                        press partnerships, awards or endorsements.
+                        Media assets and downloadable press kits
+                        will be added when officially prepared.
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-brand">
+                <h2>FOCUS ON GOD</h2>
+                <p>Wear your faith boldly. Walk your purpose.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="shop.html">Shop</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="journal.html">Journal</a>
+                <a href="community.html">Community</a>
+                <a href="affiliate.html">Ambassadors</a>
+                <a href="careers.html">Careers</a>
+                <a href="store-locator.html">Store Locator</a>
+                <a href="contact.html">Contact</a>
+                <a href="faq.html">FAQs</a>
+                <a href="shipping.html">Shipping</a>
+                <a href="returns.html">Returns</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms & Conditions</a>
+            </div>
+
+            <p class="copyright">
+                © 2026 FOCUS ON GOD APPAREL. ALL RIGHTS RESERVED.
+            </p>
+        </footer>
+
+    </div>
+
+    <script src="js/translations.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
