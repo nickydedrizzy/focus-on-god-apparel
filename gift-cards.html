@@ -1,0 +1,614 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="Give the gift of faith, purpose and style with FOCUS ON GOD APPAREL gift cards.">
+    <title>Gift Cards | FOCUS ON GOD APPAREL</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .gift-page {
+            min-height: 100vh;
+            background: #080808;
+            color: #fff;
+        }
+
+        .gift-hero {
+            padding: 85px 8% 65px;
+            text-align: center;
+            background: linear-gradient(120deg, #171717, #080808 65%, #250909);
+            border-bottom: 1px solid #292929;
+        }
+
+        .gift-eyebrow {
+            color: #d71920;
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .gift-hero h1 {
+            font-size: clamp(38px, 6vw, 70px);
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            margin: 17px 0;
+        }
+
+        .gift-hero p {
+            max-width: 620px;
+            margin: auto;
+            color: #aaa;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .gift-container {
+            width: min(1050px, 90%);
+            margin: 65px auto 100px;
+        }
+
+        .gift-intro {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .gift-intro h2 {
+            font-size: 22px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .gift-intro p {
+            color: #888;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        .gift-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .gift-card-preview {
+            min-height: 350px;
+            padding: 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background:
+                linear-gradient(135deg, rgba(0,0,0,.1), rgba(0,0,0,.8)),
+                linear-gradient(135deg, #8d1118, #1a0809 70%);
+            border: 1px solid #6b2929;
+            box-shadow: 0 25px 60px rgba(0,0,0,.35);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gift-card-preview::after {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 50%;
+            right: -100px;
+            bottom: -100px;
+            box-shadow: 0 0 0 25px rgba(255,255,255,.025),
+                        0 0 0 50px rgba(255,255,255,.025);
+        }
+
+        .gift-card-brand {
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .gift-card-middle {
+            position: relative;
+            z-index: 1;
+        }
+
+        .gift-card-middle small {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: #e6c5c5;
+        }
+
+        .gift-card-middle h2 {
+            font-size: clamp(35px, 5vw, 55px);
+            text-transform: uppercase;
+            margin: 15px 0;
+        }
+
+        .gift-card-middle p {
+            color: #e5caca;
+            font-size: 12px;
+        }
+
+        .gift-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            position: relative;
+            z-index: 1;
+        }
+
+        .gift-card-footer strong {
+            font-size: 23px;
+        }
+
+        .gift-card-footer small {
+            font-size: 9px;
+            letter-spacing: 2px;
+        }
+
+        .gift-form {
+            padding: 30px;
+            background: #101010;
+            border: 1px solid #292929;
+        }
+
+        .gift-form h2 {
+            font-size: 16px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        .gift-field {
+            margin-bottom: 22px;
+        }
+
+        .gift-field label {
+            display: block;
+            color: #aaa;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .gift-field input,
+        .gift-field textarea,
+        .gift-field select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 15px;
+            background: #080808;
+            color: #fff;
+            border: 1px solid #333;
+            outline: none;
+            font-family: inherit;
+            font-size: 12px;
+        }
+
+        .gift-field input:focus,
+        .gift-field textarea:focus,
+        .gift-field select:focus {
+            border-color: #d71920;
+        }
+
+        .gift-field textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .gift-amounts {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .amount-option {
+            padding: 14px;
+            background: #080808;
+            border: 1px solid #333;
+            color: #fff;
+            cursor: pointer;
+            font-size: 12px;
+            transition: .3s;
+        }
+
+        .amount-option:hover,
+        .amount-option.active {
+            background: #d71920;
+            border-color: #d71920;
+        }
+
+        .gift-submit {
+            width: 100%;
+            padding: 17px;
+            background: #d71920;
+            border: 1px solid #d71920;
+            color: #fff;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 10px;
+            transition: .3s;
+        }
+
+        .gift-submit:hover {
+            background: transparent;
+        }
+
+        .gift-status {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #5b2929;
+            background: #180d0d;
+            color: #d6baba;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .gift-benefits {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 65px;
+        }
+
+        .gift-benefit {
+            padding: 25px;
+            background: #101010;
+            border: 1px solid #292929;
+        }
+
+        .gift-benefit span {
+            color: #d71920;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        .gift-benefit h3 {
+            font-size: 12px;
+            text-transform: uppercase;
+            margin: 14px 0 10px;
+        }
+
+        .gift-benefit p {
+            color: #888;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .gift-notice {
+            padding: 20px;
+            margin-top: 35px;
+            background: #180d0d;
+            border: 1px solid #5b2929;
+            color: #d6baba;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        @media (max-width: 750px) {
+            .gift-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .gift-benefits {
+                grid-template-columns: 1fr;
+            }
+
+            .gift-hero {
+                padding: 65px 6% 50px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gift-card-preview {
+                min-height: 290px;
+                padding: 25px;
+            }
+
+            .gift-form {
+                padding: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="gift-page">
+
+        <header class="site-header">
+            <div class="logo">
+                <a href="home.html">FOCUS <span>ON GOD</span></a>
+            </div>
+
+            <nav class="main-nav">
+                <a href="home.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="collections.html">Collections</a>
+                <a href="lookbook.html">Lookbook</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="wishlist.html">Wishlist</a>
+                <a href="cart.html">Cart</a>
+                <a href="profile.html">My Account</a>
+            </div>
+        </header>
+
+        <section class="gift-hero">
+            <span class="gift-eyebrow">Give with purpose</span>
+            <h1>The Gift of Purpose.</h1>
+            <p>
+                Some gifts go beyond what is wrapped.
+                Give someone the freedom to choose something
+                that represents their faith, identity and purpose.
+            </p>
+        </section>
+
+        <main class="gift-container">
+
+            <section class="gift-intro">
+                <h2>Make Their Day Meaningful.</h2>
+                <p>
+                    Create a personalised gift-card design
+                    and let someone choose their favourite pieces.
+                </p>
+            </section>
+
+            <div class="gift-layout">
+
+                <section class="gift-card-preview" aria-label="Gift card preview">
+
+                    <div class="gift-card-brand">
+                        FOCUS ON GOD
+                    </div>
+
+                    <div class="gift-card-middle">
+                        <small>A GIFT WITH PURPOSE</small>
+                        <h2>Gift Card.</h2>
+                        <p>WEAR YOUR FAITH BOLDLY.</p>
+                    </div>
+
+                    <div class="gift-card-footer">
+                        <div>
+                            <small>GIFT VALUE</small>
+                            <strong id="previewAmount">P250</strong>
+                        </div>
+
+                        <small>I AM A CHILD OF GOD</small>
+                    </div>
+
+                </section>
+
+                <section class="gift-form">
+
+                    <h2>Personalise Your Gift</h2>
+
+                    <form id="giftForm">
+
+                        <div class="gift-field">
+                            <label>Choose a Gift Amount</label>
+
+                            <div class="gift-amounts">
+                                <button type="button" class="amount-option active" data-amount="250">
+                                    P250
+                                </button>
+
+                                <button type="button" class="amount-option" data-amount="400">
+                                    P400
+                                </button>
+
+                                <button type="button" class="amount-option" data-amount="500">
+                                    P500
+                                </button>
+
+                                <button type="button" class="amount-option" data-amount="1000">
+                                    P1,000
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="gift-field">
+                            <label for="customAmount">Or Enter a Custom Amount (P)</label>
+                            <input
+                                type="number"
+                                id="customAmount"
+                                min="1"
+                                step="1"
+                                placeholder="Enter amount in pula"
+                            >
+                        </div>
+
+                        <div class="gift-field">
+                            <label for="recipientName">Recipient's Name</label>
+                            <input
+                                type="text"
+                                id="recipientName"
+                                placeholder="Who is this gift for?"
+                                maxlength="80"
+                                required
+                            >
+                        </div>
+
+                        <div class="gift-field">
+                            <label for="recipientEmail">Recipient's Email</label>
+                            <input
+                                type="email"
+                                id="recipientEmail"
+                                placeholder="recipient@example.com"
+                                required
+                            >
+                        </div>
+
+                        <div class="gift-field">
+                            <label for="senderName">Your Name</label>
+                            <input
+                                type="text"
+                                id="senderName"
+                                placeholder="Your name"
+                                maxlength="80"
+                                required
+                            >
+                        </div>
+
+                        <div class="gift-field">
+                            <label for="giftMessage">Personal Message</label>
+                            <textarea
+                                id="giftMessage"
+                                maxlength="300"
+                                placeholder="Write something meaningful..."
+                            ></textarea>
+                        </div>
+
+                        <button type="submit" class="gift-submit">
+                            Continue to Gift Card
+                        </button>
+
+                    </form>
+
+                    <div class="gift-status" id="giftStatus" role="status"></div>
+
+                </section>
+
+            </div>
+
+            <section class="gift-benefits">
+
+                <article class="gift-benefit">
+                    <span>01 / PERSONAL</span>
+                    <h3>Made for Someone Special</h3>
+                    <p>
+                        Add a recipient's name and a message
+                        that makes the gift feel personal.
+                    </p>
+                </article>
+
+                <article class="gift-benefit">
+                    <span>02 / FREEDOM</span>
+                    <h3>Let Them Choose</h3>
+                    <p>
+                        Give the recipient the freedom to select
+                        apparel they genuinely love.
+                    </p>
+                </article>
+
+                <article class="gift-benefit">
+                    <span>03 / PURPOSE</span>
+                    <h3>More Than a Gift</h3>
+                    <p>
+                        Share a brand whose message is rooted
+                        in faith, identity and purpose.
+                    </p>
+                </article>
+
+            </section>
+
+            <div class="gift-notice">
+                <strong>Gift-card service not yet activated:</strong>
+                This page is a front-end preview. Gift cards cannot
+                currently be purchased, issued, redeemed or emailed.
+                Before launch, the business must configure gift-card
+                balances, unique codes, payment verification, expiry
+                and redemption rules, and applicable customer terms.
+                The displayed amounts are design examples, not confirmed
+                gift-card denominations.
+            </div>
+
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-brand">
+                <h2>FOCUS ON GOD</h2>
+                <p>Wear your faith boldly. Walk your purpose.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="shop.html">Shop</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+                <a href="faq.html">FAQs</a>
+                <a href="size-guide.html">Size Guide</a>
+                <a href="care-guide.html">Care Guide</a>
+                <a href="shipping.html">Shipping</a>
+                <a href="returns.html">Returns</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms & Conditions</a>
+            </div>
+
+            <p class="copyright">
+                © 2026 FOCUS ON GOD APPAREL. ALL RIGHTS RESERVED.
+            </p>
+        </footer>
+
+    </div>
+
+    <script>
+        const amountButtons = document.querySelectorAll(".amount-option");
+        const customAmount = document.getElementById("customAmount");
+        const previewAmount = document.getElementById("previewAmount");
+        const giftForm = document.getElementById("giftForm");
+        const giftStatus = document.getElementById("giftStatus");
+
+        let selectedAmount = 250;
+
+        function updateGiftAmount(amount) {
+            selectedAmount = amount;
+            previewAmount.textContent = "P" + amount.toLocaleString("en-BW");
+        }
+
+        amountButtons.forEach(button => {
+            button.addEventListener("click", function() {
+                amountButtons.forEach(item => item.classList.remove("active"));
+                this.classList.add("active");
+
+                customAmount.value = "";
+                updateGiftAmount(Number(this.dataset.amount));
+            });
+        });
+
+        customAmount.addEventListener("input", function() {
+            amountButtons.forEach(item => item.classList.remove("active"));
+
+            if (this.value && Number(this.value) > 0) {
+                updateGiftAmount(Number(this.value));
+            } else {
+                updateGiftAmount(0);
+            }
+        });
+
+        giftForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const amount = customAmount.value
+                ? Number(customAmount.value)
+                : selectedAmount;
+
+            if (!Number.isFinite(amount) || amount <= 0) {
+                giftStatus.textContent = "Please select a valid gift-card amount.";
+                giftStatus.style.display = "block";
+                return;
+            }
+
+            giftStatus.textContent =
+                "Your gift-card details have been entered, but purchasing is not available yet. No payment has been taken and no gift card has been created.";
+
+            giftStatus.style.display = "block";
+            giftStatus.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+        });
+    </script>
+
+    <script src="js/translations.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
