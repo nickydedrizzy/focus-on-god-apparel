@@ -1,0 +1,561 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="Find your perfect fit with the FOCUS ON GOD APPAREL size guide.">
+    <title>Size Guide | FOCUS ON GOD APPAREL</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .size-guide-page {
+            min-height: 100vh;
+            background: #080808;
+            color: #fff;
+        }
+
+        .size-hero {
+            padding: 85px 8% 65px;
+            text-align: center;
+            background: linear-gradient(120deg, #171717, #080808 65%, #250909);
+            border-bottom: 1px solid #252525;
+        }
+
+        .size-eyebrow {
+            color: #d71920;
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .size-hero h1 {
+            font-size: clamp(38px, 6vw, 70px);
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            margin: 17px 0;
+        }
+
+        .size-hero p {
+            max-width: 650px;
+            margin: auto;
+            color: #aaa;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .size-container {
+            width: min(1050px, 90%);
+            margin: 65px auto 100px;
+        }
+
+        .size-intro {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 45px;
+        }
+
+        .size-intro h2 {
+            font-size: 21px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .size-intro p {
+            color: #888;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        .size-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .size-tab {
+            padding: 14px 25px;
+            border: 1px solid #333;
+            background: transparent;
+            color: #aaa;
+            cursor: pointer;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: .3s;
+        }
+
+        .size-tab:hover,
+        .size-tab.active {
+            background: #d71920;
+            border-color: #d71920;
+            color: #fff;
+        }
+
+        .size-table-wrapper {
+            overflow-x: auto;
+            border: 1px solid #292929;
+            background: #101010;
+        }
+
+        .size-table {
+            width: 100%;
+            min-width: 550px;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        .size-table th {
+            background: #181818;
+            color: #d71920;
+            text-transform: uppercase;
+            font-size: 10px;
+            letter-spacing: 1px;
+            padding: 20px 15px;
+        }
+
+        .size-table td {
+            padding: 19px 15px;
+            border-top: 1px solid #292929;
+            color: #aaa;
+            font-size: 12px;
+        }
+
+        .size-table td:first-child {
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .size-table tr:hover td {
+            background: #171717;
+        }
+
+        .measurement-section {
+            margin-top: 65px;
+        }
+
+        .measurement-section h2 {
+            text-transform: uppercase;
+            font-size: 21px;
+            margin-bottom: 15px;
+        }
+
+        .measurement-section > p {
+            color: #888;
+            font-size: 12px;
+            line-height: 1.9;
+            margin-bottom: 30px;
+        }
+
+        .measurement-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .measurement-card {
+            padding: 25px;
+            background: #101010;
+            border: 1px solid #292929;
+        }
+
+        .measurement-number {
+            color: #d71920;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        .measurement-card h3 {
+            font-size: 13px;
+            text-transform: uppercase;
+            margin: 13px 0;
+        }
+
+        .measurement-card p {
+            color: #888;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        .fit-guide {
+            margin-top: 65px;
+            padding: 35px;
+            background: #111;
+            border: 1px solid #292929;
+        }
+
+        .fit-guide h2 {
+            font-size: 20px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        .fit-options {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .fit-option {
+            border-top: 2px solid #d71920;
+            padding-top: 18px;
+        }
+
+        .fit-option h3 {
+            font-size: 12px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .fit-option p {
+            color: #888;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .size-disclaimer {
+            margin-top: 35px;
+            padding: 20px;
+            background: #180d0d;
+            border: 1px solid #5b2929;
+            color: #d6baba;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .size-help {
+            text-align: center;
+            margin-top: 55px;
+        }
+
+        .size-help h2 {
+            text-transform: uppercase;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .size-help p {
+            color: #888;
+            font-size: 12px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .size-help a {
+            display: inline-block;
+            padding: 15px 25px;
+            background: #d71920;
+            color: #fff;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 700px) {
+            .measurement-grid,
+            .fit-options {
+                grid-template-columns: 1fr;
+            }
+
+            .size-hero {
+                padding: 65px 6% 50px;
+            }
+
+            .fit-guide {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="size-guide-page">
+
+        <header class="site-header">
+            <div class="logo">
+                <a href="home.html">FOCUS <span>ON GOD</span></a>
+            </div>
+
+            <nav class="main-nav">
+                <a href="home.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="collections.html">Collections</a>
+                <a href="lookbook.html">Lookbook</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="wishlist.html">Wishlist</a>
+                <a href="cart.html">Cart</a>
+                <a href="profile.html">My Account</a>
+            </div>
+        </header>
+
+        <section class="size-hero">
+            <span class="size-eyebrow">Find your fit</span>
+            <h1>The Size Guide.</h1>
+            <p>
+                The right fit makes all the difference.
+                Use our sizing information to make a more confident
+                choice before adding your next piece to your collection.
+            </p>
+        </section>
+
+        <main class="size-container">
+
+            <section class="size-intro">
+                <h2>Made to Wear With Purpose.</h2>
+                <p>
+                    Explore the sizing information below for our apparel.
+                    Measurements should be confirmed against the actual
+                    garment specifications before products are listed for sale.
+                </p>
+            </section>
+
+            <div class="size-tabs" role="tablist" aria-label="Product size categories">
+                <button class="size-tab active" type="button" data-category="tshirts">
+                    T-Shirts
+                </button>
+
+                <button class="size-tab" type="button" data-category="hoodies">
+                    Hoodies
+                </button>
+
+                <button class="size-tab" type="button" data-category="bottoms">
+                    Bottoms
+                </button>
+            </div>
+
+            <section class="size-table-wrapper">
+                <table class="size-table">
+                    <thead>
+                        <tr>
+                            <th>Size</th>
+                            <th>Chest (cm)</th>
+                            <th>Length (cm)</th>
+                            <th>Shoulder (cm)</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="sizeTableBody">
+                        <tr>
+                            <td>S</td>
+                            <td>To be confirmed</td>
+                            <td>To be confirmed</td>
+                            <td>To be confirmed</td>
+                        </tr>
+                        <tr>
+                            <td>M</td>
+                            <td>To be confirmed</td>
+                            <td>To be confirmed</td>
+                            <td>To be confirmed</td>
+                        </tr>
+                        <tr>
+                            <td>L</td>
+                            <td>To be confirmed</td>
+                            <td>To be confirmed</td>
+                            <td>To be confirmed</td>
+                        </tr>
+                        <tr>
+                            <td>XL</td>
+                            <td>To be confirmed</td>
+                            <td>To be confirmed</td>
+                            <td>To be confirmed</td>
+                        </tr>
+                        <tr>
+                            <td>XXL</td>
+                            <td>To be confirmed</td>
+                            <td>To be confirmed</td>
+                            <td>To be confirmed</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="measurement-section">
+                <h2>How to Measure Yourself.</h2>
+                <p>
+                    Use a flexible measuring tape. Keep it comfortably
+                    positioned without pulling it too tightly.
+                </p>
+
+                <div class="measurement-grid">
+
+                    <article class="measurement-card">
+                        <span class="measurement-number">01 / CHEST</span>
+                        <h3>Chest Measurement</h3>
+                        <p>
+                            Wrap the measuring tape around the fullest
+                            part of your chest, keeping it level under
+                            your arms.
+                        </p>
+                    </article>
+
+                    <article class="measurement-card">
+                        <span class="measurement-number">02 / LENGTH</span>
+                        <h3>Body Length</h3>
+                        <p>
+                            Measure vertically from the highest point
+                            of your shoulder near the neck down to
+                            your preferred garment length.
+                        </p>
+                    </article>
+
+                    <article class="measurement-card">
+                        <span class="measurement-number">03 / WAIST</span>
+                        <h3>Waist Measurement</h3>
+                        <p>
+                            Measure around your natural waistline.
+                            Keep the tape relaxed and level.
+                        </p>
+                    </article>
+
+                </div>
+            </section>
+
+            <section class="fit-guide">
+                <h2>Understanding Your Fit.</h2>
+
+                <div class="fit-options">
+
+                    <article class="fit-option">
+                        <h3>Regular Fit</h3>
+                        <p>
+                            A balanced silhouette designed to sit
+                            comfortably without feeling too tight
+                            or excessively loose.
+                        </p>
+                    </article>
+
+                    <article class="fit-option">
+                        <h3>Oversized Fit</h3>
+                        <p>
+                            A relaxed silhouette with additional
+                            room through the body and shoulders.
+                        </p>
+                    </article>
+
+                    <article class="fit-option">
+                        <h3>Relaxed Fit</h3>
+                        <p>
+                            A comfortable everyday silhouette
+                            offering more room than a traditional
+                            fitted garment.
+                        </p>
+                    </article>
+
+                </div>
+            </section>
+
+            <div class="size-disclaimer">
+                <strong>Important sizing notice:</strong>
+                The measurements on this page are currently awaiting
+                confirmation from the actual garment supplier or production
+                measurements. Do not use this page as a definitive sizing
+                reference until the measurements have been verified.
+                Individual product pages should also identify their specific fit.
+            </div>
+
+            <section class="size-help">
+                <h2>Still Unsure About Your Size?</h2>
+                <p>
+                    Reach out to our team before placing your order.
+                    We would rather help you find the right fit.
+                </p>
+                <a href="contact.html">Get Size Assistance</a>
+            </section>
+
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-brand">
+                <h2>FOCUS ON GOD</h2>
+                <p>Wear your faith boldly. Walk your purpose.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="shop.html">Shop</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+                <a href="faq.html">FAQs</a>
+                <a href="shipping.html">Shipping</a>
+                <a href="returns.html">Returns</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms & Conditions</a>
+            </div>
+
+            <p class="copyright">
+                © 2026 FOCUS ON GOD APPAREL. ALL RIGHTS RESERVED.
+            </p>
+        </footer>
+
+    </div>
+
+    <script>
+        const sizeTabs = document.querySelectorAll(".size-tab");
+        const tableBody = document.getElementById("sizeTableBody");
+
+        const sizeCategories = {
+            tshirts: {
+                headings: ["Chest (cm)", "Length (cm)", "Shoulder (cm)"]
+            },
+            hoodies: {
+                headings: ["Chest (cm)", "Length (cm)", "Shoulder (cm)"]
+            },
+            bottoms: {
+                headings: ["Waist (cm)", "Hip (cm)", "Inside Leg (cm)"]
+            }
+        };
+
+        function showSizeCategory(category) {
+            const selected = sizeCategories[category];
+
+            const tableHead = document.querySelector(".size-table thead tr");
+
+            tableHead.innerHTML = `
+                <th>Size</th>
+                <th>${selected.headings[0]}</th>
+                <th>${selected.headings[1]}</th>
+                <th>${selected.headings[2]}</th>
+            `;
+
+            tableBody.innerHTML = "";
+
+            ["S", "M", "L", "XL", "XXL"].forEach(size => {
+                const row = document.createElement("tr");
+
+                row.innerHTML = `
+                    <td>${size}</td>
+                    <td>To be confirmed</td>
+                    <td>To be confirmed</td>
+                    <td>To be confirmed</td>
+                `;
+
+                tableBody.appendChild(row);
+            });
+        }
+
+        sizeTabs.forEach(tab => {
+            tab.addEventListener("click", function() {
+                sizeTabs.forEach(item => item.classList.remove("active"));
+
+                this.classList.add("active");
+
+                showSizeCategory(this.dataset.category);
+            });
+        });
+    </script>
+
+    <script src="js/translations.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
