@@ -1,0 +1,595 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FOCUS ON GOD APPAREL administration portal.">
+  <meta name="theme-color" content="#080808">
+  <title>Administrator Login | FOCUS ON GOD APPAREL</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body.admin-login-page {
+      margin: 0;
+      min-height: 100vh;
+      background: #080808;
+      color: #f5f5f5;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .admin-topbar {
+      width: 100%;
+      padding: 23px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #292929;
+      background: #080808;
+    }
+
+    .admin-brand {
+      color: #fff;
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-decoration: none;
+    }
+
+    .admin-brand span {
+      color: #e52b35;
+    }
+
+    .admin-topbar a.back-home {
+      color: #999;
+      text-decoration: none;
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: .25s;
+    }
+
+    .admin-topbar a.back-home:hover {
+      color: #e52b35;
+    }
+
+    .admin-login-wrapper {
+      min-height: calc(100vh - 75px);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .admin-visual {
+      position: relative;
+      min-height: 650px;
+      padding: 70px 9%;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background:
+        linear-gradient(0deg, rgba(0,0,0,.96), rgba(0,0,0,.1)),
+        url("assets/admin-login-hero.jpg") center/cover no-repeat,
+        #171717;
+    }
+
+    .admin-visual-content {
+      position: relative;
+      z-index: 1;
+      max-width: 500px;
+    }
+
+    .admin-eyebrow {
+      color: #e52b35;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .admin-visual h1 {
+      margin: 18px 0;
+      font-size: clamp(40px, 5vw, 68px);
+      line-height: .98;
+      letter-spacing: -2px;
+      text-transform: uppercase;
+    }
+
+    .admin-visual h1 span {
+      color: #e52b35;
+    }
+
+    .admin-visual p {
+      max-width: 430px;
+      color: #bbb;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .admin-form-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 8%;
+      background: #0b0b0b;
+    }
+
+    .admin-form-container {
+      width: 100%;
+      max-width: 430px;
+    }
+
+    .admin-form-heading {
+      margin-bottom: 35px;
+    }
+
+    .admin-form-heading .admin-eyebrow {
+      display: block;
+      margin-bottom: 15px;
+    }
+
+    .admin-form-heading h2 {
+      font-size: 30px;
+      text-transform: uppercase;
+      letter-spacing: -1px;
+      margin: 0 0 12px;
+    }
+
+    .admin-form-heading p {
+      color: #888;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .admin-security-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px;
+      margin-bottom: 25px;
+      border: 1px solid #343434;
+      background: #121212;
+    }
+
+    .security-dot {
+      width: 8px;
+      height: 8px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: #e52b35;
+      box-shadow: 0 0 12px rgba(229,43,53,.5);
+    }
+
+    .admin-security-status span:last-child {
+      color: #999;
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    .admin-form label {
+      display: block;
+      margin-bottom: 9px;
+      color: #bbb;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .admin-input-group {
+      position: relative;
+      margin-bottom: 22px;
+    }
+
+    .admin-form input {
+      width: 100%;
+      height: 51px;
+      padding: 0 15px;
+      background: #151515;
+      border: 1px solid #363636;
+      color: #fff;
+      font-size: 12px;
+      outline: none;
+      transition: .25s ease;
+    }
+
+    .admin-form input:focus {
+      border-color: #e52b35;
+    }
+
+    .password-input {
+      padding-right: 75px !important;
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: #aaa;
+      font-size: 10px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .password-toggle:hover {
+      color: #e52b35;
+    }
+
+    .admin-form-options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin: 5px 0 25px;
+    }
+
+    .admin-remember {
+      display: flex !important;
+      align-items: center;
+      gap: 9px;
+      margin: 0 !important;
+      color: #999 !important;
+      font-size: 10px !important;
+      font-weight: 400 !important;
+      letter-spacing: 0 !important;
+      text-transform: none !important;
+      cursor: pointer;
+    }
+
+    .admin-remember input {
+      width: 14px;
+      height: 14px;
+      accent-color: #e52b35;
+    }
+
+    .admin-forgot {
+      color: #e52b35;
+      font-size: 10px;
+      text-decoration: none;
+    }
+
+    .admin-forgot:hover {
+      text-decoration: underline;
+    }
+
+    .admin-login-button {
+      width: 100%;
+      min-height: 53px;
+      background: #e52b35;
+      border: 1px solid #e52b35;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: .3s ease;
+    }
+
+    .admin-login-button:hover {
+      background: #fff;
+      border-color: #fff;
+      color: #080808;
+    }
+
+    .admin-login-button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .admin-form-message {
+      min-height: 22px;
+      margin-top: 16px;
+      color: #e6a1a5;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .admin-divider {
+      height: 1px;
+      background: #292929;
+      margin: 30px 0;
+    }
+
+    .admin-access-note {
+      padding: 18px;
+      border: 1px solid #292929;
+      background: #111;
+    }
+
+    .admin-access-note h3 {
+      font-size: 10px;
+      color: #fff;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 9px;
+    }
+
+    .admin-access-note p {
+      color: #888;
+      font-size: 10px;
+      line-height: 1.8;
+    }
+
+    .admin-footer {
+      padding: 20px 6%;
+      border-top: 1px solid #292929;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      color: #666;
+      font-size: 9px;
+    }
+
+    .admin-footer a {
+      color: #999;
+      text-decoration: none;
+    }
+
+    .admin-footer a:hover {
+      color: #e52b35;
+    }
+
+    @media(max-width: 850px) {
+      .admin-login-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .admin-visual {
+        min-height: 360px;
+        padding: 55px 8%;
+      }
+
+      .admin-form-section {
+        padding: 65px 8%;
+      }
+    }
+
+    @media(max-width: 500px) {
+      .admin-topbar {
+        padding: 20px 5%;
+      }
+
+      .admin-brand {
+        font-size: 13px;
+      }
+
+      .admin-visual {
+        min-height: 300px;
+      }
+
+      .admin-visual h1 {
+        font-size: 42px;
+      }
+
+      .admin-form-heading h2 {
+        font-size: 25px;
+      }
+
+      .admin-footer {
+        padding: 18px 5%;
+      }
+    }
+  </style>
+</head>
+
+<body class="admin-login-page">
+
+  <!-- ADMIN TOP BAR -->
+  <header class="admin-topbar">
+    <a href="home.html" class="admin-brand">
+      FOCUS ON GOD<span>.</span>
+    </a>
+
+    <a href="home.html" class="back-home">
+      ← Return to website
+    </a>
+  </header>
+
+  <main class="admin-login-wrapper">
+
+    <!-- VISUAL PANEL -->
+    <section class="admin-visual">
+      <div class="admin-visual-content">
+        <span class="admin-eyebrow">FOCUS ON GOD APPAREL / PRIVATE ACCESS</span>
+
+        <h1>Behind the <span>vision.</span></h1>
+
+        <p>
+          The administration portal is the operational centre of
+          FOCUS ON GOD APPAREL. Manage the brand, oversee operations
+          and build the next chapter of the vision.
+        </p>
+      </div>
+    </section>
+
+    <!-- LOGIN PANEL -->
+    <section class="admin-form-section">
+      <div class="admin-form-container">
+
+        <div class="admin-form-heading">
+          <span class="admin-eyebrow">ADMINISTRATOR PORTAL</span>
+          <h2>Welcome back.</h2>
+          <p>
+            Sign in using an authorised administrator account
+            to access the management dashboard.
+          </p>
+        </div>
+
+        <div class="admin-security-status">
+          <span class="security-dot"></span>
+          <span>
+            Restricted administrator area. Access should be limited
+            to authorised personnel.
+          </span>
+        </div>
+
+        <form class="admin-form" id="admin-login-form">
+
+          <label for="admin-email">Administrator email</label>
+          <div class="admin-input-group">
+            <input
+              type="email"
+              id="admin-email"
+              name="email"
+              placeholder="admin@example.com"
+              autocomplete="username"
+              required
+            >
+          </div>
+
+          <label for="admin-password">Password</label>
+          <div class="admin-input-group">
+            <input
+              type="password"
+              id="admin-password"
+              name="password"
+              class="password-input"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            >
+
+            <button
+              type="button"
+              class="password-toggle"
+              id="toggle-password"
+              aria-label="Show password"
+            >
+              Show
+            </button>
+          </div>
+
+          <div class="admin-form-options">
+            <label class="admin-remember">
+              <input type="checkbox" id="remember-admin">
+              Remember email
+            </label>
+
+            <a href="contact.html" class="admin-forgot">
+              Need access assistance?
+            </a>
+          </div>
+
+          <button type="submit" class="admin-login-button" id="admin-login-button">
+            Administrator sign in
+          </button>
+
+          <div
+            class="admin-form-message"
+            id="admin-form-message"
+            role="status"
+            aria-live="polite"
+          ></div>
+
+        </form>
+
+        <div class="admin-divider"></div>
+
+        <div class="admin-access-note">
+          <h3>Authorised access only</h3>
+          <p>
+            This portal is intended exclusively for approved
+            administrators. Customer accounts do not provide
+            administrator privileges.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="admin-footer">
+    <span>
+      © <span id="current-year"></span> FOCUS ON GOD APPAREL.
+      All rights reserved.
+    </span>
+
+    <span>
+      <a href="privacy.html">Privacy</a>
+      &nbsp; / &nbsp;
+      <a href="terms.html">Terms</a>
+    </span>
+  </footer>
+
+  <script>
+    document.getElementById("current-year").textContent =
+      new Date().getFullYear();
+
+    const passwordInput = document.getElementById("admin-password");
+    const togglePassword = document.getElementById("toggle-password");
+
+    togglePassword.addEventListener("click", () => {
+      const showing = passwordInput.type === "text";
+
+      passwordInput.type = showing ? "password" : "text";
+      togglePassword.textContent = showing ? "Show" : "Hide";
+      togglePassword.setAttribute(
+        "aria-label",
+        showing ? "Show password" : "Hide password"
+      );
+    });
+
+    const rememberCheckbox = document.getElementById("remember-admin");
+    const emailInput = document.getElementById("admin-email");
+
+    // Remembering the email is optional and limited to this browser.
+    // No password is stored.
+    try {
+      const savedEmail = localStorage.getItem("fog_admin_email");
+
+      if (savedEmail) {
+        emailInput.value = savedEmail;
+        rememberCheckbox.checked = true;
+      }
+    } catch (error) {
+      // Storage may be unavailable in some browser environments.
+    }
+
+    document.getElementById("admin-login-form").addEventListener(
+      "submit",
+      event => {
+        event.preventDefault();
+
+        const message = document.getElementById("admin-form-message");
+
+        if (!emailInput.value.trim() || !passwordInput.value) {
+          message.textContent = "Enter your administrator email and password.";
+          return;
+        }
+
+        try {
+          if (rememberCheckbox.checked) {
+            localStorage.setItem(
+              "fog_admin_email",
+              emailInput.value.trim()
+            );
+          } else {
+            localStorage.removeItem("fog_admin_email");
+          }
+        } catch (error) {
+          // Continue without saving the email.
+        }
+
+        message.textContent =
+          "Administrator authentication is not connected yet. No sign-in has occurred.";
+
+        passwordInput.value = "";
+      }
+    );
+  </script>
+
+</body>
+</html>
