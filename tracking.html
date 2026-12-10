@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="Track your FOCUS ON GOD APPAREL order.">
+    <title>Track Your Order | FOCUS ON GOD APPAREL</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .tracking-page {
+            min-height: 100vh;
+            background: #080808;
+            color: #fff;
+        }
+
+        .tracking-hero {
+            padding: 85px 8% 65px;
+            text-align: center;
+            background: linear-gradient(120deg, #171717, #080808 65%, #250909);
+            border-bottom: 1px solid #252525;
+        }
+
+        .tracking-eyebrow {
+            color: #d71920;
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .tracking-hero h1 {
+            font-size: clamp(38px, 6vw, 70px);
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            margin: 17px 0;
+        }
+
+        .tracking-hero p {
+            max-width: 620px;
+            margin: auto;
+            color: #aaa;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .tracking-container {
+            width: min(850px, 90%);
+            margin: 65px auto 100px;
+        }
+
+        .tracking-intro {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .tracking-intro h2 {
+            text-transform: uppercase;
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .tracking-intro p {
+            color: #888;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .tracking-form-card {
+            background: #101010;
+            border: 1px solid #292929;
+            padding: 35px;
+        }
+
+        .tracking-form-card label {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #aaa;
+            margin-bottom: 10px;
+        }
+
+        .tracking-form-card input {
+            width: 100%;
+            padding: 16px;
+            background: #080808;
+            border: 1px solid #333;
+            color: #fff;
+            outline: none;
+            font-size: 13px;
+            margin-bottom: 23px;
+            box-sizing: border-box;
+        }
+
+        .tracking-form-card input:focus {
+            border-color: #d71920;
+        }
+
+        .tracking-submit {
+            width: 100%;
+            padding: 17px;
+            background: #d71920;
+            color: #fff;
+            border: 1px solid #d71920;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 10px;
+            transition: .3s;
+        }
+
+        .tracking-submit:hover {
+            background: transparent;
+        }
+
+        .tracking-result {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            border: 1px solid #5b2929;
+            background: #180d0d;
+            color: #d6baba;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .tracking-result strong {
+            color: #fff;
+        }
+
+        .tracking-information {
+            margin-top: 40px;
+            padding: 30px;
+            background: #101010;
+            border: 1px solid #292929;
+        }
+
+        .tracking-information h3 {
+            font-size: 14px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .tracking-stages {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .tracking-stage {
+            padding-top: 18px;
+            border-top: 2px solid #333;
+        }
+
+        .tracking-stage span {
+            display: block;
+            color: #d71920;
+            font-size: 11px;
+            margin-bottom: 10px;
+        }
+
+        .tracking-stage strong {
+            display: block;
+            font-size: 10px;
+            text-transform: uppercase;
+            line-height: 1.5;
+        }
+
+        .tracking-stage p {
+            color: #777;
+            font-size: 10px;
+            line-height: 1.7;
+            margin-top: 8px;
+        }
+
+        .tracking-help {
+            text-align: center;
+            margin-top: 45px;
+        }
+
+        .tracking-help p {
+            color: #888;
+            font-size: 12px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .tracking-help a {
+            color: #fff;
+            text-decoration: none;
+            border-bottom: 1px solid #d71920;
+            padding-bottom: 5px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 600px) {
+            .tracking-hero {
+                padding: 65px 6% 50px;
+            }
+
+            .tracking-container {
+                margin-top: 45px;
+            }
+
+            .tracking-form-card,
+            .tracking-information {
+                padding: 23px;
+            }
+
+            .tracking-stages {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                row-gap: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="tracking-page">
+
+        <header class="site-header">
+            <div class="logo">
+                <a href="home.html">FOCUS <span>ON GOD</span></a>
+            </div>
+
+            <nav class="main-nav">
+                <a href="home.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="collections.html">Collections</a>
+                <a href="lookbook.html">Lookbook</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="wishlist.html">Wishlist</a>
+                <a href="cart.html">Cart</a>
+                <a href="profile.html">My Account</a>
+            </div>
+        </header>
+
+        <section class="tracking-hero">
+            <span class="tracking-eyebrow">Your order. Your journey.</span>
+            <h1>Track Your Order.</h1>
+            <p>
+                From the moment you place your order to the moment
+                it reaches you, stay informed every step of the way.
+            </p>
+        </section>
+
+        <main class="tracking-container">
+
+            <div class="tracking-intro">
+                <h2>Where Is Your Order?</h2>
+                <p>
+                    Enter your order reference and the email address
+                    associated with your purchase.
+                </p>
+            </div>
+
+            <section class="tracking-form-card">
+
+                <form id="trackingForm">
+
+                    <label for="orderReference">Order Reference</label>
+                    <input
+                        type="text"
+                        id="orderReference"
+                        name="orderReference"
+                        placeholder="Enter your order reference"
+                        required
+                    >
+
+                    <label for="customerEmail">Email Address</label>
+                    <input
+                        type="email"
+                        id="customerEmail"
+                        name="customerEmail"
+                        placeholder="Enter your email address"
+                        required
+                    >
+
+                    <button type="submit" class="tracking-submit">
+                        Track My Order
+                    </button>
+
+                </form>
+
+                <div class="tracking-result" id="trackingResult" role="status">
+                    <strong>Tracking is not connected yet.</strong>
+                    <br>
+                    This page is currently an interface preview.
+                    Order lookup will become available once the secure
+                    order database and tracking system are integrated.
+                    No order details have been retrieved.
+                </div>
+
+            </section>
+
+            <section class="tracking-information">
+
+                <h3>Understanding Your Order Status</h3>
+
+                <div class="tracking-stages">
+
+                    <div class="tracking-stage">
+                        <span>01</span>
+                        <strong>Order Placed</strong>
+                        <p>Your order has been successfully recorded.</p>
+                    </div>
+
+                    <div class="tracking-stage">
+                        <span>02</span>
+                        <strong>Processing</strong>
+                        <p>Your order is being prepared.</p>
+                    </div>
+
+                    <div class="tracking-stage">
+                        <span>03</span>
+                        <strong>Dispatched</strong>
+                        <p>Your order has left for delivery.</p>
+                    </div>
+
+                    <div class="tracking-stage">
+                        <span>04</span>
+                        <strong>Delivered</strong>
+                        <p>Your order has reached its destination.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <div class="tracking-help">
+                <p>
+                    Having trouble finding your order?
+                    Our team is here to help.
+                </p>
+                <a href="contact.html">Contact Customer Support</a>
+            </div>
+
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-brand">
+                <h2>FOCUS ON GOD</h2>
+                <p>Wear your faith boldly. Walk your purpose.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="shop.html">Shop</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+                <a href="faq.html">FAQs</a>
+                <a href="shipping.html">Shipping</a>
+                <a href="returns.html">Returns</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms & Conditions</a>
+            </div>
+
+            <p class="copyright">
+                © 2026 FOCUS ON GOD APPAREL. ALL RIGHTS RESERVED.
+            </p>
+        </footer>
+
+    </div>
+
+    <script>
+        const trackingForm = document.getElementById("trackingForm");
+        const trackingResult = document.getElementById("trackingResult");
+
+        trackingForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            trackingResult.style.display = "block";
+            trackingResult.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+        });
+    </script>
+
+    <script src="js/translations.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
