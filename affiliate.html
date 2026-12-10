@@ -1,0 +1,712 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="Become a FOCUS ON GOD APPAREL brand ambassador. Partner with a brand built around faith, identity and purpose.">
+    <title>Brand Ambassadors | FOCUS ON GOD APPAREL</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .affiliate-page {
+            min-height: 100vh;
+            background: #080808;
+            color: #fff;
+        }
+
+        .affiliate-hero {
+            min-height: 430px;
+            padding: 85px 8%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background:
+                linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.85)),
+                url("assets/affiliate-hero.jpg") center/cover no-repeat,
+                #171717;
+            border-bottom: 1px solid #292929;
+        }
+
+        .affiliate-eyebrow {
+            color: #d71920;
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .affiliate-hero h1 {
+            max-width: 850px;
+            font-size: clamp(38px, 7vw, 78px);
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            margin: 18px 0;
+        }
+
+        .affiliate-hero p {
+            max-width: 650px;
+            color: #bbb;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .affiliate-hero a {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 16px 28px;
+            background: #d71920;
+            border: 1px solid #d71920;
+            color: #fff;
+            text-decoration: none;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: .3s;
+        }
+
+        .affiliate-hero a:hover {
+            background: transparent;
+        }
+
+        .affiliate-container {
+            width: min(1100px, 90%);
+            margin: 70px auto 100px;
+        }
+
+        .affiliate-intro {
+            max-width: 750px;
+            text-align: center;
+            margin: 0 auto 60px;
+        }
+
+        .affiliate-intro h2 {
+            font-size: 25px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .affiliate-intro p {
+            color: #888;
+            font-size: 12px;
+            line-height: 2;
+        }
+
+        .affiliate-values {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 80px;
+        }
+
+        .affiliate-value {
+            padding: 30px;
+            background: #101010;
+            border: 1px solid #292929;
+        }
+
+        .affiliate-value span {
+            color: #d71920;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        .affiliate-value h3 {
+            font-size: 13px;
+            text-transform: uppercase;
+            margin: 16px 0 10px;
+        }
+
+        .affiliate-value p {
+            color: #888;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        .affiliate-section {
+            margin-bottom: 75px;
+        }
+
+        .affiliate-heading {
+            margin-bottom: 30px;
+        }
+
+        .affiliate-heading span {
+            color: #d71920;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .affiliate-heading h2 {
+            font-size: 24px;
+            text-transform: uppercase;
+            margin-top: 12px;
+        }
+
+        .affiliate-heading p {
+            max-width: 650px;
+            color: #888;
+            font-size: 12px;
+            line-height: 1.9;
+            margin-top: 12px;
+        }
+
+        .affiliate-steps {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .affiliate-step {
+            padding: 25px;
+            border-top: 2px solid #d71920;
+            background: #101010;
+        }
+
+        .affiliate-step strong {
+            color: #d71920;
+            font-size: 22px;
+        }
+
+        .affiliate-step h3 {
+            font-size: 12px;
+            text-transform: uppercase;
+            margin: 15px 0 10px;
+        }
+
+        .affiliate-step p {
+            color: #888;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .affiliate-application {
+            padding: 40px;
+            background: #101010;
+            border: 1px solid #292929;
+        }
+
+        .affiliate-application h2 {
+            font-size: 21px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .affiliate-application > p {
+            color: #888;
+            font-size: 12px;
+            line-height: 1.9;
+            margin-bottom: 30px;
+        }
+
+        .application-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .application-field.full {
+            grid-column: 1 / -1;
+        }
+
+        .application-field label {
+            display: block;
+            color: #aaa;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .application-field input,
+        .application-field select,
+        .application-field textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 15px;
+            background: #080808;
+            border: 1px solid #333;
+            color: #fff;
+            outline: none;
+            font-family: inherit;
+            font-size: 12px;
+        }
+
+        .application-field input:focus,
+        .application-field select:focus,
+        .application-field textarea:focus {
+            border-color: #d71920;
+        }
+
+        .application-field textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .application-consent {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            margin-top: 25px;
+            color: #999;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .application-consent input {
+            accent-color: #d71920;
+            margin-top: 3px;
+        }
+
+        .application-submit {
+            margin-top: 28px;
+            width: 100%;
+            padding: 17px;
+            background: #d71920;
+            border: 1px solid #d71920;
+            color: #fff;
+            cursor: pointer;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: .3s;
+        }
+
+        .application-submit:hover {
+            background: transparent;
+        }
+
+        .application-status {
+            display: none;
+            margin-top: 20px;
+            padding: 17px;
+            background: #180d0d;
+            border: 1px solid #5b2929;
+            color: #d6baba;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .affiliate-notice {
+            margin-top: 30px;
+            padding: 20px;
+            background: #180d0d;
+            border: 1px solid #5b2929;
+            color: #d6baba;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        .affiliate-cta {
+            margin-top: 75px;
+            padding: 65px 25px;
+            text-align: center;
+            background:
+                linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.85)),
+                url("assets/affiliate-banner.jpg") center/cover no-repeat,
+                #171717;
+            border: 1px solid #292929;
+        }
+
+        .affiliate-cta h2 {
+            font-size: clamp(24px, 4vw, 38px);
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .affiliate-cta p {
+            color: #aaa;
+            max-width: 600px;
+            margin: auto;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        @media (max-width: 800px) {
+            .affiliate-values {
+                grid-template-columns: 1fr;
+            }
+
+            .affiliate-steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .affiliate-hero {
+                min-height: 350px;
+                padding: 65px 6%;
+            }
+
+            .application-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .application-field.full {
+                grid-column: auto;
+            }
+
+            .affiliate-application {
+                padding: 24px;
+            }
+
+            .affiliate-steps {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="affiliate-page">
+
+        <header class="site-header">
+            <div class="logo">
+                <a href="home.html">FOCUS <span>ON GOD</span></a>
+            </div>
+
+            <nav class="main-nav">
+                <a href="home.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="collections.html">Collections</a>
+                <a href="lookbook.html">Lookbook</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="wishlist.html">Wishlist</a>
+                <a href="cart.html">Cart</a>
+                <a href="profile.html">My Account</a>
+            </div>
+        </header>
+
+        <section class="affiliate-hero">
+            <span class="affiliate-eyebrow">Join the movement</span>
+
+            <h1>Represent Something Greater.</h1>
+
+            <p>
+                We are building more than an apparel brand.
+                We are building a community centred on faith,
+                identity and purpose. Become part of the movement.
+            </p>
+
+            <a href="#apply">Become an Ambassador</a>
+        </section>
+
+        <main class="affiliate-container">
+
+            <section class="affiliate-intro">
+                <h2>Faith. Influence. Purpose.</h2>
+
+                <p>
+                    We believe influence should stand for something.
+                    Whether you are a content creator, student,
+                    entrepreneur, artist or community leader,
+                    we want to connect with people who genuinely
+                    resonate with our message.
+                </p>
+            </section>
+
+            <section class="affiliate-values">
+
+                <article class="affiliate-value">
+                    <span>01 / IDENTITY</span>
+                    <h3>Represent the Message</h3>
+                    <p>
+                        Help us communicate a message of faith,
+                        confidence and identity through your
+                        own authentic voice.
+                    </p>
+                </article>
+
+                <article class="affiliate-value">
+                    <span>02 / COMMUNITY</span>
+                    <h3>Build Together</h3>
+                    <p>
+                        Become part of a growing community
+                        of individuals who believe in what
+                        FOCUS ON GOD represents.
+                    </p>
+                </article>
+
+                <article class="affiliate-value">
+                    <span>03 / OPPORTUNITY</span>
+                    <h3>Grow With the Brand</h3>
+                    <p>
+                        Explore potential collaborations,
+                        promotional opportunities and
+                        affiliate partnerships.
+                    </p>
+                </article>
+
+            </section>
+
+            <section class="affiliate-section">
+
+                <div class="affiliate-heading">
+                    <span>How It Works</span>
+                    <h2>Your Partnership Journey.</h2>
+                    <p>
+                        A simple process for individuals who want
+                        to collaborate with our brand.
+                    </p>
+                </div>
+
+                <div class="affiliate-steps">
+
+                    <article class="affiliate-step">
+                        <strong>01</strong>
+                        <h3>Apply</h3>
+                        <p>
+                            Tell us about yourself,
+                            your platforms and your interest.
+                        </p>
+                    </article>
+
+                    <article class="affiliate-step">
+                        <strong>02</strong>
+                        <h3>Review</h3>
+                        <p>
+                            Our team reviews your application
+                            and brand alignment.
+                        </p>
+                    </article>
+
+                    <article class="affiliate-step">
+                        <strong>03</strong>
+                        <h3>Connect</h3>
+                        <p>
+                            Selected applicants are contacted
+                            to discuss possible collaboration.
+                        </p>
+                    </article>
+
+                    <article class="affiliate-step">
+                        <strong>04</strong>
+                        <h3>Represent</h3>
+                        <p>
+                            Approved partners receive their
+                            confirmed partnership details.
+                        </p>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <section class="affiliate-application" id="apply">
+
+                <h2>Become a Brand Ambassador.</h2>
+
+                <p>
+                    Introduce yourself. Tell us what you create,
+                    what you stand for and why you want to be
+                    associated with FOCUS ON GOD APPAREL.
+                </p>
+
+                <form id="affiliateForm">
+
+                    <div class="application-grid">
+
+                        <div class="application-field">
+                            <label for="fullName">Full Name</label>
+                            <input
+                                type="text"
+                                id="fullName"
+                                name="fullName"
+                                placeholder="Your full name"
+                                maxlength="100"
+                                required
+                            >
+                        </div>
+
+                        <div class="application-field">
+                            <label for="email">Email Address</label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="you@example.com"
+                                required
+                            >
+                        </div>
+
+                        <div class="application-field">
+                            <label for="country">Country</label>
+                            <input
+                                type="text"
+                                id="country"
+                                name="country"
+                                placeholder="Your country"
+                                required
+                            >
+                        </div>
+
+                        <div class="application-field">
+                            <label for="socialPlatform">Main Platform</label>
+                            <select id="socialPlatform" name="socialPlatform" required>
+                                <option value="">Select a platform</option>
+                                <option value="Instagram">Instagram</option>
+                                <option value="TikTok">TikTok</option>
+                                <option value="YouTube">YouTube</option>
+                                <option value="Facebook">Facebook</option>
+                                <option value="Multiple">Multiple platforms</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="application-field">
+                            <label for="username">Social Media Username</label>
+                            <input
+                                type="text"
+                                id="username"
+                                name="username"
+                                placeholder="@yourusername"
+                                maxlength="100"
+                                required
+                            >
+                        </div>
+
+                        <div class="application-field">
+                            <label for="audience">Audience Size</label>
+                            <select id="audience" name="audience" required>
+                                <option value="">Select audience size</option>
+                                <option value="Under 1,000">Under 1,000</option>
+                                <option value="1,000–5,000">1,000–5,000</option>
+                                <option value="5,000–10,000">5,000–10,000</option>
+                                <option value="10,000–50,000">10,000–50,000</option>
+                                <option value="50,000–100,000">50,000–100,000</option>
+                                <option value="100,000+">100,000+</option>
+                                <option value="Not applicable">Not applicable</option>
+                            </select>
+                        </div>
+
+                        <div class="application-field full">
+                            <label for="contentType">What Type of Content Do You Create?</label>
+                            <input
+                                type="text"
+                                id="contentType"
+                                name="contentType"
+                                placeholder="Fashion, lifestyle, faith, fitness, entertainment..."
+                                maxlength="200"
+                                required
+                            >
+                        </div>
+
+                        <div class="application-field full">
+                            <label for="motivation">Why Do You Want to Partner With Us?</label>
+                            <textarea
+                                id="motivation"
+                                name="motivation"
+                                placeholder="Tell us about yourself and why this partnership matters to you..."
+                                maxlength="1200"
+                                required
+                            ></textarea>
+                        </div>
+
+                    </div>
+
+                    <label class="application-consent">
+                        <input type="checkbox" id="applicationConsent" required>
+                        <span>
+                            I confirm that the information provided is accurate
+                            and agree that FOCUS ON GOD APPAREL may contact me
+                            regarding this application.
+                        </span>
+                    </label>
+
+                    <button type="submit" class="application-submit">
+                        Submit Application
+                    </button>
+
+                </form>
+
+                <div class="application-status" id="applicationStatus" role="status"></div>
+
+                <div class="affiliate-notice">
+                    <strong>Application notice:</strong>
+                    Submitting this form does not guarantee acceptance,
+                    free products, commissions or payment. Partnership
+                    eligibility, commission rates, responsibilities,
+                    benefits and payment terms will be communicated
+                    only after an official agreement is established.
+                    This application form is currently a front-end preview
+                    and does not send or store submissions.
+                </div>
+
+            </section>
+
+            <section class="affiliate-cta">
+                <h2>Don't Just Wear the Message.</h2>
+                <p>
+                    Live it. Represent it. Share it.
+                    Help us take a message of faith and purpose
+                    beyond borders.
+                </p>
+            </section>
+
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-brand">
+                <h2>FOCUS ON GOD</h2>
+                <p>Wear your faith boldly. Walk your purpose.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="shop.html">Shop</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+                <a href="faq.html">FAQs</a>
+                <a href="size-guide.html">Size Guide</a>
+                <a href="care-guide.html">Care Guide</a>
+                <a href="gift-cards.html">Gift Cards</a>
+                <a href="shipping.html">Shipping</a>
+                <a href="returns.html">Returns</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms & Conditions</a>
+            </div>
+
+            <p class="copyright">
+                © 2026 FOCUS ON GOD APPAREL. ALL RIGHTS RESERVED.
+            </p>
+        </footer>
+
+    </div>
+
+    <script>
+        const affiliateForm = document.getElementById("affiliateForm");
+        const applicationStatus = document.getElementById("applicationStatus");
+
+        affiliateForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            if (!affiliateForm.reportValidity()) {
+                return;
+            }
+
+            applicationStatus.textContent =
+                "Your application has been completed in this preview, but it has not been submitted or saved. The application system will be activated after backend integration.";
+
+            applicationStatus.style.display = "block";
+
+            applicationStatus.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+        });
+    </script>
+
+    <script src="js/translations.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
