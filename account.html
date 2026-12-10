@@ -1,0 +1,903 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Account | FOCUS ON GOD APPAREL</title>
+
+    <meta name="description" content="Create your FOCUS ON GOD APPAREL account or sign in to access your profile, orders and member experience.">
+
+    <meta name="theme-color" content="#080808">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .account-page {
+            min-height: 100vh;
+            background: #080808;
+            padding: 140px 6% 100px;
+        }
+
+        .account-container {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 650px;
+            border: 1px solid #242424;
+        }
+
+        .account-visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+            overflow: hidden;
+            background:
+                linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.92)),
+                url("assets/account-hero.jpg") center/cover no-repeat;
+        }
+
+        .account-visual-content {
+            position: relative;
+            z-index: 2;
+            max-width: 450px;
+        }
+
+        .account-visual .eyebrow {
+            color: #e32636;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 5px;
+            margin-bottom: 25px;
+        }
+
+        .account-visual h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(40px, 5vw, 68px);
+            font-weight: 900;
+            line-height: 1.05;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        .account-visual h1 span {
+            color: #e32636;
+        }
+
+        .account-visual p {
+            color: #bdbdbd;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .account-visual .brand-motto {
+            margin-top: 45px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: #fff;
+        }
+
+        .account-form-area {
+            background: #0d0d0d;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .account-heading {
+            margin-bottom: 35px;
+        }
+
+        .account-heading .small-title {
+            color: #e32636;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .account-heading h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 32px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .account-heading p {
+            color: #888;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .account-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #151515;
+            margin-bottom: 30px;
+            padding: 5px;
+        }
+
+        .account-tab {
+            background: transparent;
+            border: none;
+            color: #777;
+            padding: 14px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .account-tab.active {
+            background: #e32636;
+            color: #fff;
+        }
+
+        .account-form {
+            display: none;
+        }
+
+        .account-form.active {
+            display: block;
+            animation: accountFade .3s ease;
+        }
+
+        @keyframes accountFade {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #aaa;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .form-group input {
+            width: 100%;
+            background: #151515;
+            border: 1px solid #2a2a2a;
+            color: #fff;
+            padding: 16px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            outline: none;
+            transition: .3s;
+            border-radius: 0;
+        }
+
+        .form-group input:focus {
+            border-color: #e32636;
+        }
+
+        .form-group input::placeholder {
+            color: #555;
+        }
+
+        .password-field {
+            position: relative;
+        }
+
+        .password-field input {
+            padding-right: 75px;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #888;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: 1px;
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin: 5px 0 25px;
+        }
+
+        .remember-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #888;
+            font-size: 11px;
+        }
+
+        .remember-option input {
+            accent-color: #e32636;
+        }
+
+        .forgot-link {
+            color: #e32636;
+            font-size: 11px;
+            text-decoration: none;
+        }
+
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+        .account-submit {
+            width: 100%;
+            padding: 18px;
+            background: #e32636;
+            color: #fff;
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .account-submit:hover {
+            background: #fff;
+            color: #080808;
+        }
+
+        .account-submit:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .account-terms {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: #777;
+            font-size: 11px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .account-terms input {
+            margin-top: 4px;
+            accent-color: #e32636;
+        }
+
+        .account-terms a {
+            color: #e32636;
+            text-decoration: none;
+        }
+
+        .account-message {
+            display: none;
+            padding: 15px;
+            margin-bottom: 20px;
+            background: #171717;
+            border-left: 3px solid #e32636;
+            color: #aaa;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .account-message.show {
+            display: block;
+        }
+
+        .account-message.success {
+            border-left-color: #5dbb78;
+        }
+
+        .account-bottom {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid #222;
+            text-align: center;
+            color: #666;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .account-bottom a {
+            color: #e32636;
+            text-decoration: none;
+        }
+
+        .account-bottom a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 900px) {
+            .account-container {
+                grid-template-columns: 1fr;
+            }
+
+            .account-visual {
+                min-height: 350px;
+                padding: 45px;
+            }
+
+            .account-form-area {
+                padding: 45px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .account-page {
+                padding: 110px 5% 60px;
+            }
+
+            .account-visual {
+                min-height: 280px;
+                padding: 30px;
+            }
+
+            .account-visual h1 {
+                font-size: 40px;
+            }
+
+            .account-form-area {
+                padding: 30px 22px;
+            }
+
+            .account-heading h2 {
+                font-size: 27px;
+            }
+
+            .form-options {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PAGE LOADER -->
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-logo">FOG<span>.</span></div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="header-inner">
+
+            <a href="home.html" class="logo">
+                FOCUS ON GOD<span>.</span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="main-nav" id="mainNav">
+                <a href="home.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="collections.html">Collections</a>
+                <a href="lookbook.html">Lookbook</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="journal.html">Journal</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="account.html" aria-label="My account">ACCOUNT</a>
+                <a href="cart.html" aria-label="Shopping bag" class="cart-link">
+                    BAG <span class="cart-count">0</span>
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <main>
+
+        <section class="account-page">
+
+            <div class="account-container">
+
+                <!-- BRAND SIDE -->
+                <div class="account-visual">
+
+                    <div class="account-visual-content">
+
+                        <div class="eyebrow">FOCUS ON GOD APPAREL</div>
+
+                        <h1>
+                            Your faith.<br>
+                            Your identity.<br>
+                            <span>Your account.</span>
+                        </h1>
+
+                        <p>
+                            Step into the world of FOCUS ON GOD.
+                            Keep track of your orders, manage your profile
+                            and stay connected to a brand built around
+                            purpose, faith and identity.
+                        </p>
+
+                        <div class="brand-motto">
+                            I AM A CHILD OF GOD.
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- FORM SIDE -->
+                <div class="account-form-area">
+
+                    <div class="account-heading">
+
+                        <div class="small-title">Member access</div>
+
+                        <h2 id="formHeading">Welcome Back.</h2>
+
+                        <p id="formDescription">
+                            Sign in to access your FOG account.
+                        </p>
+
+                    </div>
+
+                    <!-- TABS -->
+                    <div class="account-tabs">
+
+                        <button
+                            class="account-tab active"
+                            id="loginTab"
+                            type="button"
+                            onclick="switchAccountForm('login')">
+                            SIGN IN
+                        </button>
+
+                        <button
+                            class="account-tab"
+                            id="registerTab"
+                            type="button"
+                            onclick="switchAccountForm('register')">
+                            CREATE ACCOUNT
+                        </button>
+
+                    </div>
+
+                    <!-- MESSAGE -->
+                    <div class="account-message" id="accountMessage" role="status"></div>
+
+                    <!-- LOGIN FORM -->
+                    <form class="account-form active" id="loginForm">
+
+                        <div class="form-group">
+
+                            <label for="loginEmail">Email Address</label>
+
+                            <input
+                                type="email"
+                                id="loginEmail"
+                                name="email"
+                                placeholder="Enter your email address"
+                                autocomplete="email"
+                                required>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="loginPassword">Password</label>
+
+                            <div class="password-field">
+
+                                <input
+                                    type="password"
+                                    id="loginPassword"
+                                    name="password"
+                                    placeholder="Enter your password"
+                                    autocomplete="current-password"
+                                    required>
+
+                                <button
+                                    type="button"
+                                    class="password-toggle"
+                                    onclick="togglePassword('loginPassword', this)">
+                                    SHOW
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-options">
+
+                            <label class="remember-option">
+                                <input type="checkbox" id="rememberMe">
+                                Remember me
+                            </label>
+
+                            <a href="password-reset.html" class="forgot-link">
+                                Forgot password?
+                            </a>
+
+                        </div>
+
+                        <button type="submit" class="account-submit">
+                            Sign In
+                        </button>
+
+                    </form>
+
+                    <!-- REGISTER FORM -->
+                    <form class="account-form" id="registerForm">
+
+                        <div class="form-group">
+
+                            <label for="registerName">Full Name</label>
+
+                            <input
+                                type="text"
+                                id="registerName"
+                                name="name"
+                                placeholder="Enter your full name"
+                                autocomplete="name"
+                                required>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="registerEmail">Email Address</label>
+
+                            <input
+                                type="email"
+                                id="registerEmail"
+                                name="email"
+                                placeholder="Enter your email address"
+                                autocomplete="email"
+                                required>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="registerPassword">Create Password</label>
+
+                            <div class="password-field">
+
+                                <input
+                                    type="password"
+                                    id="registerPassword"
+                                    name="password"
+                                    placeholder="Minimum 8 characters"
+                                    autocomplete="new-password"
+                                    minlength="8"
+                                    required>
+
+                                <button
+                                    type="button"
+                                    class="password-toggle"
+                                    onclick="togglePassword('registerPassword', this)">
+                                    SHOW
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="confirmPassword">Confirm Password</label>
+
+                            <div class="password-field">
+
+                                <input
+                                    type="password"
+                                    id="confirmPassword"
+                                    name="confirmPassword"
+                                    placeholder="Enter your password again"
+                                    autocomplete="new-password"
+                                    minlength="8"
+                                    required>
+
+                                <button
+                                    type="button"
+                                    class="password-toggle"
+                                    onclick="togglePassword('confirmPassword', this)">
+                                    SHOW
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <label class="account-terms">
+
+                            <input type="checkbox" id="acceptTerms" required>
+
+                            <span>
+                                I have read and agree to the
+                                <a href="terms.html" target="_blank">Terms & Conditions</a>
+                                and
+                                <a href="privacy.html" target="_blank">Privacy Policy</a>.
+                            </span>
+
+                        </label>
+
+                        <button type="submit" class="account-submit">
+                            Create My Account
+                        </button>
+
+                    </form>
+
+                    <div class="account-bottom">
+
+                        <p>
+                            Your journey is bigger than what you wear.
+                        </p>
+
+                        <p>
+                            <a href="shop.html">Explore the collection</a>
+                            &nbsp; | &nbsp;
+                            <a href="home.html">Return Home</a>
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+
+                <a href="home.html" class="footer-logo">
+                    FOCUS ON GOD<span>.</span>
+                </a>
+
+                <p>
+                    Apparel with a purpose. Wear your faith boldly.
+                    Walk in the identity you were created for.
+                </p>
+
+                <div class="footer-socials">
+                    <a href="https://www.instagram.com/focusongod.apparel/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
+                </div>
+
+            </div>
+
+            <div class="footer-links">
+                <h4>Explore</h4>
+                <a href="shop.html">Shop All</a>
+                <a href="collections.html">Collections</a>
+                <a href="lookbook.html">Lookbook</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="journal.html">Journal</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Customer Care</h4>
+                <a href="contact.html">Contact</a>
+                <a href="faq.html">FAQs</a>
+                <a href="shipping.html">Shipping</a>
+                <a href="returns.html">Returns</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms & Conditions</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                © <span id="currentYear"></span> FOCUS ON GOD APPAREL.
+                ALL RIGHTS RESERVED.
+            </p>
+
+            <p>I AM A CHILD OF GOD.</p>
+
+        </div>
+
+    </footer>
+
+    <script src="js/translations.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        // Footer year
+        document.getElementById("currentYear").textContent =
+            new Date().getFullYear();
+
+        // Mobile navigation
+        const menuToggle = document.getElementById("menuToggle");
+        const mainNav = document.getElementById("mainNav");
+
+        if (menuToggle && mainNav) {
+            menuToggle.addEventListener("click", () => {
+                const isOpen = mainNav.classList.toggle("active");
+
+                menuToggle.classList.toggle("active", isOpen);
+                menuToggle.setAttribute("aria-expanded", isOpen);
+            });
+        }
+
+        document.querySelectorAll(".main-nav a").forEach(link => {
+            link.addEventListener("click", () => {
+                mainNav?.classList.remove("active");
+                menuToggle?.classList.remove("active");
+                menuToggle?.setAttribute("aria-expanded", "false");
+            });
+        });
+
+        // Switch between login and registration
+        function switchAccountForm(type) {
+
+            const loginForm = document.getElementById("loginForm");
+            const registerForm = document.getElementById("registerForm");
+
+            const loginTab = document.getElementById("loginTab");
+            const registerTab = document.getElementById("registerTab");
+
+            const heading = document.getElementById("formHeading");
+            const description = document.getElementById("formDescription");
+
+            const message = document.getElementById("accountMessage");
+
+            message.classList.remove("show");
+
+            if (type === "register") {
+
+                loginForm.classList.remove("active");
+                registerForm.classList.add("active");
+
+                loginTab.classList.remove("active");
+                registerTab.classList.add("active");
+
+                heading.textContent = "Join The Family.";
+                description.textContent =
+                    "Create your account and step into the FOG community.";
+
+            } else {
+
+                registerForm.classList.remove("active");
+                loginForm.classList.add("active");
+
+                registerTab.classList.remove("active");
+                loginTab.classList.add("active");
+
+                heading.textContent = "Welcome Back.";
+                description.textContent =
+                    "Sign in to access your FOG account.";
+
+            }
+        }
+
+        // Show or hide password
+        function togglePassword(inputId, button) {
+
+            const input = document.getElementById(inputId);
+
+            if (input.type === "password") {
+
+                input.type = "text";
+                button.textContent = "HIDE";
+
+            } else {
+
+                input.type = "password";
+                button.textContent = "SHOW";
+
+            }
+        }
+
+        // Display account message
+        function showAccountMessage(text, success = false) {
+
+            const message = document.getElementById("accountMessage");
+
+            message.textContent = text;
+            message.classList.add("show");
+
+            message.classList.toggle("success", success);
+        }
+
+        // Login form
+        document.getElementById("loginForm").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            showAccountMessage(
+                "The account system is not connected yet. Sign-in will become available once secure authentication is configured."
+            );
+
+        });
+
+        // Registration form
+        document.getElementById("registerForm").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const password =
+                document.getElementById("registerPassword").value;
+
+            const confirmPassword =
+                document.getElementById("confirmPassword").value;
+
+            if (password !== confirmPassword) {
+
+                showAccountMessage("Your passwords do not match. Please try again.");
+                return;
+
+            }
+
+            if (password.length < 8) {
+
+                showAccountMessage("Your password must contain at least 8 characters.");
+                return;
+
+            }
+
+            showAccountMessage(
+                "Registration is not connected yet. Secure account creation and email verification will be enabled after backend integration."
+            );
+
+        });
+
+        // Page loader
+        window.addEventListener("load", () => {
+
+            const loader = document.getElementById("pageLoader");
+
+            if (loader) {
+                loader.classList.add("loaded");
+            }
+
+        });
+    </script>
+
+</body>
+</html>
