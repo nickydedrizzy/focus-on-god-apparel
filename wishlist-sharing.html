@@ -1,0 +1,492 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="Share your favourite FOCUS ON GOD APPAREL pieces with friends and family.">
+    <title>Share Your Wishlist | FOCUS ON GOD APPAREL</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .sharing-page {
+            min-height: 100vh;
+            background: #080808;
+            color: #fff;
+        }
+
+        .sharing-hero {
+            padding: 85px 8% 65px;
+            text-align: center;
+            background: linear-gradient(120deg, #171717, #080808 65%, #250909);
+            border-bottom: 1px solid #292929;
+        }
+
+        .sharing-eyebrow {
+            color: #d71920;
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .sharing-hero h1 {
+            font-size: clamp(38px, 6vw, 70px);
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            margin: 17px 0;
+        }
+
+        .sharing-hero p {
+            max-width: 620px;
+            margin: auto;
+            color: #aaa;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .sharing-container {
+            width: min(950px, 90%);
+            margin: 65px auto 100px;
+        }
+
+        .sharing-intro {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .sharing-intro h2 {
+            font-size: 21px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .sharing-intro p {
+            color: #888;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        .sharing-card {
+            padding: 35px;
+            background: #101010;
+            border: 1px solid #292929;
+            margin-bottom: 25px;
+        }
+
+        .sharing-card h2 {
+            font-size: 16px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .sharing-card > p {
+            color: #888;
+            font-size: 12px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .wishlist-preview {
+            padding: 35px 25px;
+            text-align: center;
+            background: linear-gradient(130deg, #171717, #0a0a0a);
+            border: 1px solid #303030;
+        }
+
+        .wishlist-preview small {
+            color: #d71920;
+            letter-spacing: 3px;
+            font-size: 10px;
+        }
+
+        .wishlist-preview h3 {
+            font-size: 26px;
+            text-transform: uppercase;
+            margin: 15px 0;
+        }
+
+        .wishlist-preview p {
+            color: #888;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .wishlist-preview .preview-count {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 9px 15px;
+            border: 1px solid #444;
+            font-size: 10px;
+            color: #aaa;
+        }
+
+        .share-field {
+            margin-top: 25px;
+        }
+
+        .share-field label {
+            display: block;
+            margin-bottom: 10px;
+            color: #aaa;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .share-field input,
+        .share-field textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 15px;
+            color: #fff;
+            background: #080808;
+            border: 1px solid #333;
+            outline: none;
+            font-family: inherit;
+            font-size: 12px;
+        }
+
+        .share-field input:focus,
+        .share-field textarea:focus {
+            border-color: #d71920;
+        }
+
+        .share-field textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .share-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .share-button {
+            padding: 15px 22px;
+            background: #d71920;
+            color: #fff;
+            border: 1px solid #d71920;
+            cursor: pointer;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 10px;
+            transition: .3s;
+        }
+
+        .share-button:hover {
+            background: transparent;
+        }
+
+        .share-button.secondary {
+            background: transparent;
+            border-color: #444;
+        }
+
+        .share-button.secondary:hover {
+            border-color: #d71920;
+        }
+
+        .share-status {
+            display: none;
+            padding: 15px;
+            margin-top: 20px;
+            border: 1px solid #5b4928;
+            background: #17130b;
+            color: #e4c37b;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .sharing-benefits {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 45px;
+        }
+
+        .benefit {
+            padding: 25px;
+            background: #101010;
+            border: 1px solid #292929;
+        }
+
+        .benefit span {
+            color: #d71920;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        .benefit h3 {
+            font-size: 12px;
+            text-transform: uppercase;
+            margin: 14px 0 10px;
+        }
+
+        .benefit p {
+            color: #888;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .sharing-notice {
+            padding: 20px;
+            margin-top: 30px;
+            background: #180d0d;
+            border: 1px solid #5b2929;
+            color: #d6baba;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        @media (max-width: 700px) {
+            .sharing-hero {
+                padding: 65px 6% 50px;
+            }
+
+            .sharing-card {
+                padding: 23px;
+            }
+
+            .sharing-benefits {
+                grid-template-columns: 1fr;
+            }
+
+            .share-actions {
+                flex-direction: column;
+            }
+
+            .share-button {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sharing-page">
+
+        <header class="site-header">
+            <div class="logo">
+                <a href="home.html">FOCUS <span>ON GOD</span></a>
+            </div>
+
+            <nav class="main-nav">
+                <a href="home.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="collections.html">Collections</a>
+                <a href="lookbook.html">Lookbook</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="wishlist.html">Wishlist</a>
+                <a href="cart.html">Cart</a>
+                <a href="profile.html">My Account</a>
+            </div>
+        </header>
+
+        <section class="sharing-hero">
+            <span class="sharing-eyebrow">Good things are worth sharing</span>
+            <h1>Share Your Wishlist.</h1>
+            <p>
+                Let others discover the pieces you love.
+                Share your favourite selections and make it easier
+                for friends and family to find something meaningful.
+            </p>
+        </section>
+
+        <main class="sharing-container">
+
+            <section class="sharing-intro">
+                <h2>Your Favourites. Your People.</h2>
+                <p>
+                    Create a wishlist, give it a personal touch
+                    and share it with the people who matter.
+                </p>
+            </section>
+
+            <section class="sharing-card">
+
+                <h2>Your Wishlist Preview</h2>
+                <p>
+                    This preview represents how a shared wishlist
+                    will appear once your account and wishlist
+                    services are connected.
+                </p>
+
+                <div class="wishlist-preview">
+                    <small>FOCUS ON GOD APPAREL</small>
+                    <h3>My Favourite Pieces</h3>
+                    <p>
+                        Wear your faith boldly.
+                        Walk your purpose.
+                    </p>
+                    <span class="preview-count">
+                        Wishlist products will appear here
+                    </span>
+                </div>
+
+                <div class="share-field">
+                    <label for="wishlistTitle">Wishlist Name</label>
+                    <input
+                        type="text"
+                        id="wishlistTitle"
+                        value="My Favourite Pieces"
+                        maxlength="60"
+                    >
+                </div>
+
+                <div class="share-field">
+                    <label for="wishlistMessage">Personal Message</label>
+                    <textarea id="wishlistMessage" maxlength="300">Here are some of my favourite pieces from FOCUS ON GOD APPAREL. Have a look!</textarea>
+                </div>
+
+                <div class="share-actions">
+                    <button type="button" class="share-button" id="shareButton">
+                        Share Wishlist
+                    </button>
+
+                    <button type="button" class="share-button secondary" id="copyButton">
+                        Copy Share Message
+                    </button>
+                </div>
+
+                <div class="share-status" id="shareStatus" role="status"></div>
+
+            </section>
+
+            <section class="sharing-benefits">
+
+                <article class="benefit">
+                    <span>01 / DISCOVER</span>
+                    <h3>Share Your Style</h3>
+                    <p>
+                        Let your friends discover the pieces
+                        that reflect your personal style.
+                    </p>
+                </article>
+
+                <article class="benefit">
+                    <span>02 / CONNECT</span>
+                    <h3>Make It Personal</h3>
+                    <p>
+                        Add your own message and give your
+                        wishlist a personal touch.
+                    </p>
+                </article>
+
+                <article class="benefit">
+                    <span>03 / INSPIRE</span>
+                    <h3>Spread the Message</h3>
+                    <p>
+                        Share more than clothing.
+                        Share a brand built around faith and purpose.
+                    </p>
+                </article>
+
+            </section>
+
+            <div class="sharing-notice">
+                <strong>Feature availability:</strong>
+                This is currently a front-end preview. It does not
+                retrieve saved wishlist products or generate a private
+                share link. Those features will require customer accounts,
+                database storage and a secure wishlist-sharing service.
+                The sharing buttons below can share the message you create,
+                but they do not publish your actual wishlist.
+            </div>
+
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-brand">
+                <h2>FOCUS ON GOD</h2>
+                <p>Wear your faith boldly. Walk your purpose.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="shop.html">Shop</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+                <a href="faq.html">FAQs</a>
+                <a href="size-guide.html">Size Guide</a>
+                <a href="care-guide.html">Care Guide</a>
+                <a href="shipping.html">Shipping</a>
+                <a href="returns.html">Returns</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms & Conditions</a>
+            </div>
+
+            <p class="copyright">
+                © 2026 FOCUS ON GOD APPAREL. ALL RIGHTS RESERVED.
+            </p>
+        </footer>
+
+    </div>
+
+    <script>
+        const wishlistTitle = document.getElementById("wishlistTitle");
+        const wishlistMessage = document.getElementById("wishlistMessage");
+        const shareStatus = document.getElementById("shareStatus");
+
+        function createShareMessage() {
+            const title = wishlistTitle.value.trim() || "My Wishlist";
+            const message = wishlistMessage.value.trim();
+
+            return `${title}\n\n${message}\n\nDiscover FOCUS ON GOD APPAREL: ${window.location.origin}`;
+        }
+
+        function showStatus(message) {
+            shareStatus.textContent = message;
+            shareStatus.style.display = "block";
+        }
+
+        document.getElementById("copyButton").addEventListener("click", async function() {
+            const text = createShareMessage();
+
+            try {
+                await navigator.clipboard.writeText(text);
+                showStatus("Your share message has been copied.");
+            } catch (error) {
+                showStatus("Automatic copying is unavailable in this browser. You can manually copy your message.");
+            }
+        });
+
+        document.getElementById("shareButton").addEventListener("click", async function() {
+            const text = createShareMessage();
+
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: wishlistTitle.value.trim() || "My Wishlist",
+                        text: text
+                    });
+                } catch (error) {
+                    if (error.name !== "AbortError") {
+                        showStatus("Sharing could not be completed. Try copying your message instead.");
+                    }
+                }
+            } else {
+                try {
+                    await navigator.clipboard.writeText(text);
+                    showStatus("Sharing is not supported in this browser. Your message has been copied instead.");
+                } catch (error) {
+                    showStatus("Please use the Copy Share Message option or manually copy your message.");
+                }
+            }
+        });
+    </script>
+
+    <script src="js/translations.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
