@@ -1,0 +1,501 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="Find official FOCUS ON GOD APPAREL stores, stockists and collection points.">
+    <title>Store Locator | FOCUS ON GOD APPAREL</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .locator-page {
+            min-height: 100vh;
+            background: #080808;
+            color: #fff;
+        }
+
+        .locator-hero {
+            min-height: 370px;
+            padding: 75px 8%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background:
+                linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.88)),
+                url("assets/store-locator-hero.jpg") center/cover no-repeat,
+                #171717;
+            border-bottom: 1px solid #292929;
+        }
+
+        .locator-eyebrow {
+            color: #d71920;
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .locator-hero h1 {
+            font-size: clamp(38px, 7vw, 75px);
+            letter-spacing: -2px;
+            text-transform: uppercase;
+            margin: 18px 0;
+        }
+
+        .locator-hero p {
+            max-width: 650px;
+            color: #bbb;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .locator-container {
+            width: min(1100px, 90%);
+            margin: 70px auto 100px;
+        }
+
+        .locator-intro {
+            max-width: 750px;
+            text-align: center;
+            margin: 0 auto 50px;
+        }
+
+        .locator-intro h2 {
+            font-size: 24px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .locator-intro p {
+            color: #888;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        .locator-search {
+            padding: 30px;
+            background: #101010;
+            border: 1px solid #292929;
+            margin-bottom: 30px;
+        }
+
+        .locator-search label {
+            display: block;
+            color: #aaa;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .locator-search-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .locator-search input {
+            flex: 1;
+            min-width: 0;
+            padding: 16px;
+            background: #080808;
+            border: 1px solid #333;
+            color: #fff;
+            outline: none;
+            font-family: inherit;
+            font-size: 12px;
+        }
+
+        .locator-search input:focus {
+            border-color: #d71920;
+        }
+
+        .locator-search button {
+            padding: 16px 24px;
+            background: #d71920;
+            border: 1px solid #d71920;
+            color: #fff;
+            cursor: pointer;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .locator-search button:hover {
+            background: transparent;
+        }
+
+        .locator-results {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .locator-panel {
+            padding: 30px;
+            background: #101010;
+            border: 1px solid #292929;
+        }
+
+        .locator-panel h3 {
+            font-size: 14px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .locator-panel p {
+            color: #888;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        .locator-map {
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 25px;
+            background:
+                linear-gradient(rgba(0,0,0,.75), rgba(0,0,0,.85)),
+                url("assets/store-map-background.jpg") center/cover no-repeat,
+                #171717;
+            border: 1px solid #292929;
+        }
+
+        .locator-map .map-symbol {
+            color: #d71920;
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .locator-map h3 {
+            font-size: 15px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .locator-map p {
+            max-width: 300px;
+            color: #999;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .locator-map a {
+            margin-top: 18px;
+            color: #fff;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-bottom: 1px solid #d71920;
+            padding-bottom: 7px;
+        }
+
+        .locator-empty {
+            padding: 35px;
+            text-align: center;
+            background: #101010;
+            border: 1px solid #292929;
+        }
+
+        .locator-empty h3 {
+            font-size: 14px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .locator-empty p {
+            color: #888;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        .locator-note {
+            margin-top: 35px;
+            padding: 22px;
+            background: #180d0d;
+            border: 1px solid #5b2929;
+            color: #d6baba;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        .locator-cta {
+            margin-top: 75px;
+            padding: 65px 25px;
+            text-align: center;
+            background:
+                linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.88)),
+                url("assets/store-locator-banner.jpg") center/cover no-repeat,
+                #171717;
+            border: 1px solid #292929;
+        }
+
+        .locator-cta h2 {
+            font-size: clamp(24px, 4vw, 38px);
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .locator-cta p {
+            max-width: 600px;
+            margin: auto;
+            color: #aaa;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        .locator-cta a {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 15px 25px;
+            background: #d71920;
+            border: 1px solid #d71920;
+            color: #fff;
+            text-decoration: none;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .locator-cta a:hover {
+            background: transparent;
+        }
+
+        @media (max-width: 700px) {
+            .locator-results {
+                grid-template-columns: 1fr;
+            }
+
+            .locator-search-row {
+                flex-direction: column;
+            }
+
+            .locator-search button {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .locator-hero {
+                min-height: 300px;
+                padding: 60px 6%;
+            }
+
+            .locator-search,
+            .locator-panel {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="locator-page">
+
+        <header class="site-header">
+            <div class="logo">
+                <a href="home.html">FOCUS <span>ON GOD</span></a>
+            </div>
+
+            <nav class="main-nav">
+                <a href="home.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="collections.html">Collections</a>
+                <a href="lookbook.html">Lookbook</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="wishlist.html">Wishlist</a>
+                <a href="cart.html">Cart</a>
+                <a href="profile.html">My Account</a>
+            </div>
+        </header>
+
+        <section class="locator-hero">
+            <span class="locator-eyebrow">Find Us</span>
+
+            <h1>Closer Than You Think.</h1>
+
+            <p>
+                Discover where to find FOCUS ON GOD APPAREL.
+                Explore our official retail locations,
+                authorised stockists and collection points
+                as our presence continues to grow.
+            </p>
+        </section>
+
+        <main class="locator-container">
+
+            <section class="locator-intro">
+                <h2>Find Your Nearest Location.</h2>
+
+                <p>
+                    Search for a city, country or location to
+                    explore available FOCUS ON GOD APPAREL
+                    locations. Official location listings
+                    will appear here once they are registered.
+                </p>
+            </section>
+
+            <section class="locator-search">
+                <label for="locationSearch">Search by city or country</label>
+
+                <div class="locator-search-row">
+                    <input
+                        type="search"
+                        id="locationSearch"
+                        placeholder="Enter a city, country or postcode..."
+                    >
+
+                    <button type="button" id="searchLocation">
+                        Search Locations
+                    </button>
+                </div>
+            </section>
+
+            <section class="locator-results">
+
+                <div class="locator-panel">
+                    <h3>Location Results</h3>
+
+                    <div class="locator-empty" id="locationResults">
+                        <h3>No Locations Listed Yet.</h3>
+                        <p>
+                            Our official store and stockist directory
+                            is being prepared. Please contact us
+                            to confirm current availability and
+                            collection arrangements.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="locator-map">
+                    <div class="map-symbol">⌖</div>
+
+                    <h3>Explore Our Presence.</h3>
+
+                    <p>
+                        An interactive store map will be available
+                        once official locations have been added
+                        to the directory.
+                    </p>
+
+                    <a href="contact.html">Contact Our Team</a>
+                </div>
+
+            </section>
+
+            <div class="locator-note">
+                <strong>Location information:</strong>
+                This page does not currently list verified physical
+                stores, authorised stockists or collection points.
+                Do not assume that a location is an official seller
+                unless it has been confirmed directly by
+                FOCUS ON GOD APPAREL.
+            </div>
+
+            <section class="locator-cta">
+                <h2>Shop the Movement Online.</h2>
+
+                <p>
+                    You do not have to wait for a physical store
+                    to become part of the movement. Explore
+                    our collections and discover the message
+                    behind every piece.
+                </p>
+
+                <a href="shop.html">Explore the Collection</a>
+            </section>
+
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-brand">
+                <h2>FOCUS ON GOD</h2>
+                <p>Wear your faith boldly. Walk your purpose.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="shop.html">Shop</a>
+                <a href="collections.html">Collections</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+                <a href="community.html">Community</a>
+                <a href="affiliate.html">Ambassadors</a>
+                <a href="careers.html">Careers</a>
+                <a href="faq.html">FAQs</a>
+                <a href="shipping.html">Shipping</a>
+                <a href="returns.html">Returns</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms & Conditions</a>
+            </div>
+
+            <p class="copyright">
+                © 2026 FOCUS ON GOD APPAREL. ALL RIGHTS RESERVED.
+            </p>
+        </footer>
+
+    </div>
+
+    <script>
+        const locationSearch = document.getElementById("locationSearch");
+        const searchLocation = document.getElementById("searchLocation");
+        const locationResults = document.getElementById("locationResults");
+
+        function searchStores() {
+            const query = locationSearch.value.trim();
+
+            if (!query) {
+                locationSearch.focus();
+                return;
+            }
+
+            locationResults.innerHTML = `
+                <h3>No Verified Locations Found.</h3>
+                <p>
+                    There are currently no verified store listings
+                    available for "${escapeHTML(query)}".
+                    Please contact our team to confirm availability.
+                </p>
+            `;
+        }
+
+        function escapeHTML(value) {
+            return value.replace(/[&<>"']/g, function(character) {
+                const entities = {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#039;"
+                };
+
+                return entities[character];
+            });
+        }
+
+        searchLocation.addEventListener("click", searchStores);
+
+        locationSearch.addEventListener("keydown", function(event) {
+            if (event.key === "Enter") {
+                searchStores();
+            }
+        });
+    </script>
+
+    <script src="js/translations.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
