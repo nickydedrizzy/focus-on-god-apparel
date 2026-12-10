@@ -1,0 +1,438 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="Review your shopping bag and prepare your order at Focus On God Apparel.">
+    <title>Shopping Bag | FOCUS ON GOD APPAREL</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .cart-page {
+            min-height: 100vh;
+            background: #080808;
+            color: #fff;
+        }
+
+        .cart-hero {
+            padding: 100px 8% 55px;
+            background: linear-gradient(120deg, #111, #080808 65%, #250909);
+            border-bottom: 1px solid #222;
+        }
+
+        .cart-hero .eyebrow {
+            color: #d71920;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+
+        .cart-hero h1 {
+            font-size: clamp(38px, 6vw, 76px);
+            text-transform: uppercase;
+            margin: 15px 0;
+            letter-spacing: -2px;
+        }
+
+        .cart-hero p {
+            color: #aaa;
+            max-width: 600px;
+            line-height: 1.8;
+        }
+
+        .cart-container {
+            width: min(1200px, 88%);
+            margin: 60px auto 100px;
+        }
+
+        .cart-notice {
+            padding: 20px;
+            margin-bottom: 35px;
+            border: 1px solid #5b2929;
+            background: #180d0d;
+            color: #d6baba;
+            line-height: 1.7;
+        }
+
+        .cart-notice strong {
+            color: #fff;
+        }
+
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 35px;
+            align-items: start;
+        }
+
+        .cart-items-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #292929;
+            margin-bottom: 25px;
+        }
+
+        .cart-items-heading h2,
+        .summary-card h2 {
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 18px;
+        }
+
+        .cart-items-heading span {
+            color: #888;
+            font-size: 12px;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 125px 1fr auto;
+            gap: 22px;
+            padding: 25px 0;
+            border-bottom: 1px solid #292929;
+        }
+
+        .cart-item-image {
+            width: 125px;
+            height: 145px;
+            background: linear-gradient(145deg, #292929, #090909);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #555;
+            font-size: 35px;
+        }
+
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-details h3 {
+            font-size: 15px;
+            text-transform: uppercase;
+            margin: 5px 0 10px;
+        }
+
+        .cart-item-details p {
+            color: #888;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .cart-item-price {
+            font-size: 15px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            margin-top: 18px;
+            border: 1px solid #333;
+            width: fit-content;
+        }
+
+        .quantity-control button {
+            width: 35px;
+            height: 34px;
+            background: transparent;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+        }
+
+        .quantity-control button:hover {
+            color: #d71920;
+        }
+
+        .quantity-control span {
+            min-width: 30px;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .remove-item {
+            display: inline-block;
+            background: none;
+            border: none;
+            color: #888;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+
+        .remove-item:hover {
+            color: #d71920;
+        }
+
+        .summary-card {
+            background: #101010;
+            border: 1px solid #292929;
+            padding: 30px;
+            position: sticky;
+            top: 25px;
+        }
+
+        .summary-card h2 {
+            padding-bottom: 20px;
+            border-bottom: 1px solid #292929;
+        }
+
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin: 22px 0;
+            color: #999;
+            font-size: 13px;
+        }
+
+        .summary-line strong {
+            color: #fff;
+            font-weight: 500;
+        }
+
+        .summary-total {
+            border-top: 1px solid #333;
+            padding-top: 22px;
+            color: #fff;
+            font-size: 15px;
+        }
+
+        .summary-total strong {
+            font-size: 20px;
+        }
+
+        .shipping-note {
+            color: #777;
+            font-size: 11px;
+            line-height: 1.7;
+            margin: 20px 0;
+        }
+
+        .checkout-button {
+            display: block;
+            width: 100%;
+            padding: 17px;
+            background: #d71920;
+            color: #fff;
+            border: 1px solid #d71920;
+            text-align: center;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: .3s;
+            box-sizing: border-box;
+        }
+
+        .checkout-button:hover {
+            background: transparent;
+        }
+
+        .continue-shopping {
+            display: block;
+            text-align: center;
+            color: #aaa;
+            text-decoration: none;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 20px;
+        }
+
+        .continue-shopping:hover {
+            color: #d71920;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 80px 25px;
+            border: 1px solid #292929;
+            background: #101010;
+        }
+
+        .empty-cart .cart-icon {
+            color: #d71920;
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        .empty-cart h2 {
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .empty-cart p {
+            color: #999;
+            line-height: 1.8;
+            max-width: 500px;
+            margin: 0 auto 25px;
+        }
+
+        .cart-feedback {
+            color: #d71920;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-card {
+                position: static;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .cart-hero {
+                padding: 75px 6% 40px;
+            }
+
+            .cart-container {
+                width: 90%;
+                margin-top: 35px;
+            }
+
+            .cart-item {
+                grid-template-columns: 90px 1fr;
+                gap: 15px;
+            }
+
+            .cart-item-image {
+                width: 90px;
+                height: 110px;
+            }
+
+            .cart-item-price {
+                grid-column: 2;
+            }
+
+            .summary-card {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cart-page">
+
+        <header class="site-header">
+            <div class="logo">
+                <a href="home.html">FOCUS <span>ON GOD</span></a>
+            </div>
+
+            <nav class="main-nav">
+                <a href="home.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="collections.html">Collections</a>
+                <a href="lookbook.html">Lookbook</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="wishlist.html">Wishlist</a>
+                <a href="cart.html">Cart</a>
+                <a href="profile.html">My Account</a>
+            </div>
+        </header>
+
+        <section class="cart-hero">
+            <span class="eyebrow">Your Selection / Shopping Bag</span>
+            <h1>Your Bag</h1>
+            <p>
+                Your selected pieces, all in one place.
+                Review your selection before moving to checkout.
+            </p>
+        </section>
+
+        <main class="cart-container">
+
+            <div class="cart-notice">
+                <strong>Shopping cart integration required.</strong>
+                <br>
+                This page provides the shopping bag interface.
+                Product data, live stock availability, customer sessions
+                and secure checkout will be connected through the backend.
+            </div>
+
+            <div id="cartContent">
+                <div class="empty-cart">
+                    <div class="cart-icon">▢</div>
+                    <h2>Your Bag Is Empty</h2>
+                    <p>
+                        You haven't added anything to your bag yet.
+                        Explore the collection and find something that
+                        speaks to your faith and style.
+                    </p>
+                    <a href="shop.html" class="checkout-button" style="display:inline-block;width:auto;padding:15px 25px;">
+                        Explore The Shop
+                    </a>
+                </div>
+            </div>
+
+            <p class="cart-feedback" id="cartFeedback"></p>
+
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-brand">
+                <h2>FOCUS ON GOD</h2>
+                <p>Wear your faith boldly. Walk your purpose.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="shop.html">Shop</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+                <a href="faq.html">FAQs</a>
+                <a href="shipping.html">Shipping</a>
+                <a href="returns.html">Returns</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms & Conditions</a>
+            </div>
+
+            <p class="copyright">
+                © 2026 FOCUS ON GOD APPAREL. ALL RIGHTS RESERVED.
+            </p>
+        </footer>
+
+    </div>
+
+    <script src="js/translations.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        // The shared cart system will be connected later.
+        // This page deliberately does not invent customer orders or products.
+
+        const cartFeedback = document.getElementById("cartFeedback");
+
+        function showCartMessage(message) {
+            cartFeedback.textContent = message;
+        }
+
+        // Checkout must only be enabled after secure payment,
+        // stock validation and order creation are implemented.
+    </script>
+
+</body>
+</html>
