@@ -1,0 +1,816 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Get help with your FOCUS ON GOD APPAREL orders, deliveries, payments and more.">
+  <meta name="theme-color" content="#080808">
+  <title>Customer Support | FOCUS ON GOD APPAREL</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <style>
+    .support-page {
+      min-height: 100vh;
+      background: #080808;
+      color: #f5f5f5;
+    }
+
+    .support-hero {
+      padding: 90px 8%;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.95), rgba(0,0,0,.65)),
+        url("assets/support-hero.jpg") center/cover no-repeat,
+        #171717;
+      border-bottom: 1px solid #292929;
+    }
+
+    .support-hero-inner {
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    .support-eyebrow {
+      color: #e52b35;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .support-hero h1 {
+      margin: 18px 0;
+      font-size: clamp(42px, 7vw, 78px);
+      line-height: 1;
+      letter-spacing: -2px;
+      text-transform: uppercase;
+    }
+
+    .support-hero h1 span {
+      color: #e52b35;
+    }
+
+    .support-hero p {
+      max-width: 570px;
+      color: #bbb;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .support-container {
+      max-width: 1150px;
+      margin: 65px auto 100px;
+      padding: 0 7%;
+    }
+
+    .support-intro {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 45px;
+    }
+
+    .support-intro h2 {
+      font-size: 26px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .support-intro p {
+      color: #999;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .support-categories {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 65px;
+    }
+
+    .support-category {
+      padding: 27px 23px;
+      background: #121212;
+      border: 1px solid #292929;
+      transition: .3s ease;
+    }
+
+    .support-category:hover {
+      border-color: #e52b35;
+      transform: translateY(-4px);
+    }
+
+    .support-category .category-icon {
+      color: #e52b35;
+      font-size: 27px;
+      margin-bottom: 17px;
+    }
+
+    .support-category h3 {
+      font-size: 13px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .support-category p {
+      color: #888;
+      font-size: 11px;
+      line-height: 1.8;
+      min-height: 58px;
+    }
+
+    .support-category a {
+      display: inline-block;
+      margin-top: 14px;
+      color: #fff;
+      font-size: 10px;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 1px solid #e52b35;
+      padding-bottom: 5px;
+    }
+
+    .support-main-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 25px;
+      align-items: start;
+    }
+
+    .support-form-panel,
+    .support-info-panel {
+      padding: 30px;
+      background: #121212;
+      border: 1px solid #292929;
+    }
+
+    .support-form-panel h2,
+    .support-info-panel h2 {
+      font-size: 20px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .support-form-panel > p,
+    .support-info-panel > p {
+      color: #888;
+      font-size: 11px;
+      line-height: 1.8;
+      margin-bottom: 25px;
+    }
+
+    .support-form label {
+      display: block;
+      margin-bottom: 8px;
+      color: #aaa;
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .support-form input,
+    .support-form select,
+    .support-form textarea {
+      width: 100%;
+      margin-bottom: 18px;
+      padding: 14px;
+      background: #080808;
+      border: 1px solid #383838;
+      color: #fff;
+      font-family: inherit;
+      font-size: 12px;
+      outline: none;
+      transition: .25s ease;
+    }
+
+    .support-form input:focus,
+    .support-form select:focus,
+    .support-form textarea:focus {
+      border-color: #e52b35;
+    }
+
+    .support-form textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .support-form select option {
+      background: #111;
+    }
+
+    .support-submit {
+      width: 100%;
+      padding: 15px;
+      background: #e52b35;
+      border: 1px solid #e52b35;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: .25s ease;
+    }
+
+    .support-submit:hover {
+      background: #fff;
+      border-color: #fff;
+      color: #080808;
+    }
+
+    .support-form-status {
+      margin-top: 15px;
+      color: #e6a1a5;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .support-info-item {
+      padding: 19px 0;
+      border-bottom: 1px solid #292929;
+    }
+
+    .support-info-item:last-child {
+      border-bottom: none;
+    }
+
+    .support-info-item span {
+      display: block;
+      color: #e52b35;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .support-info-item h3 {
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .support-info-item p {
+      color: #888;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    .support-info-item a {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .support-faq {
+      margin-top: 70px;
+    }
+
+    .support-faq-heading {
+      margin-bottom: 25px;
+    }
+
+    .support-faq-heading h2 {
+      font-size: 25px;
+      text-transform: uppercase;
+      margin-bottom: 9px;
+    }
+
+    .support-faq-heading p {
+      color: #888;
+      font-size: 11px;
+    }
+
+    .support-faq-item {
+      border-bottom: 1px solid #303030;
+    }
+
+    .support-faq-question {
+      width: 100%;
+      padding: 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 12px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .support-faq-question span:last-child {
+      color: #e52b35;
+      font-size: 19px;
+    }
+
+    .support-faq-answer {
+      display: none;
+      padding: 0 30px 20px 0;
+      color: #999;
+      font-size: 11px;
+      line-height: 1.9;
+    }
+
+    .support-faq-item.open .support-faq-answer {
+      display: block;
+    }
+
+    .support-bottom-banner {
+      margin-top: 70px;
+      padding: 40px;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.93), rgba(0,0,0,.72)),
+        url("assets/support-banner.jpg") center/cover no-repeat,
+        #171717;
+      border: 1px solid #303030;
+    }
+
+    .support-bottom-banner h2 {
+      font-size: 26px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .support-bottom-banner p {
+      max-width: 550px;
+      color: #bbb;
+      font-size: 12px;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .support-bottom-banner a {
+      display: inline-block;
+      padding: 13px 20px;
+      background: #e52b35;
+      color: #fff;
+      text-decoration: none;
+      text-transform: uppercase;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    @media(max-width: 850px) {
+      .support-categories {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .support-main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media(max-width: 550px) {
+      .support-hero {
+        padding: 70px 7%;
+      }
+
+      .support-container {
+        padding: 0 5%;
+        margin: 45px auto 70px;
+      }
+
+      .support-categories {
+        grid-template-columns: 1fr;
+      }
+
+      .support-category p {
+        min-height: auto;
+      }
+
+      .support-form-panel,
+      .support-info-panel {
+        padding: 22px;
+      }
+
+      .support-bottom-banner {
+        padding: 28px 22px;
+      }
+    }
+  </style>
+</head>
+
+<body class="support-page">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="home.html" class="logo">
+        FOCUS ON GOD<span>.</span>
+      </a>
+
+      <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-navigation">
+        <a href="home.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="collections.html">Collections</a>
+        <a href="lookbook.html">Lookbook</a>
+        <a href="our-story.html">Our Story</a>
+        <a href="journal.html">Journal</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="wishlist.html" aria-label="Wishlist">♡</a>
+        <a href="cart.html" aria-label="Shopping bag">Bag</a>
+        <a href="account.html" aria-label="My account">Account</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="support-hero">
+      <div class="support-hero-inner">
+        <span class="support-eyebrow">CUSTOMER CARE / SUPPORT CENTRE</span>
+        <h1>We're here <span>for you.</span></h1>
+        <p>
+          Questions about your order? Need help with a delivery?
+          Looking for information before making a purchase?
+          Find the right support and get the answers you need.
+        </p>
+      </div>
+    </section>
+
+    <section class="support-container">
+
+      <div class="support-intro">
+        <span class="support-eyebrow">HOW CAN WE HELP?</span>
+        <h2>Find the support you need.</h2>
+        <p>
+          Explore our customer-care categories or send us a support
+          request. We're building a more seamless experience around
+          every FOCUS ON GOD APPAREL purchase.
+        </p>
+      </div>
+
+      <!-- SUPPORT CATEGORIES -->
+      <div class="support-categories">
+
+        <article class="support-category">
+          <div class="category-icon">▣</div>
+          <h3>Orders & Purchases</h3>
+          <p>Questions about order placement, confirmation or order details.</p>
+          <a href="orders.html">View orders</a>
+        </article>
+
+        <article class="support-category">
+          <div class="category-icon">⇢</div>
+          <h3>Shipping & Delivery</h3>
+          <p>Learn about delivery information, processing and tracking.</p>
+          <a href="shipping.html">Delivery information</a>
+        </article>
+
+        <article class="support-category">
+          <div class="category-icon">↩</div>
+          <h3>Returns & Exchanges</h3>
+          <p>Find information about returns, exchanges and damaged items.</p>
+          <a href="returns.html">Return information</a>
+        </article>
+
+        <article class="support-category">
+          <div class="category-icon">▤</div>
+          <h3>Payments</h3>
+          <p>Questions about payment methods, checkout and payment issues.</p>
+          <a href="payment-methods.html">Payment information</a>
+        </article>
+
+        <article class="support-category">
+          <div class="category-icon">◈</div>
+          <h3>Products & Sizing</h3>
+          <p>Get help understanding garment measurements and product care.</p>
+          <a href="size-guide.html">Explore size guide</a>
+        </article>
+
+        <article class="support-category">
+          <div class="category-icon">✦</div>
+          <h3>Account Assistance</h3>
+          <p>Questions about registration, login, addresses and your profile.</p>
+          <a href="account.html">My account</a>
+        </article>
+
+      </div>
+
+      <!-- SUPPORT FORM AND CONTACT INFORMATION -->
+      <div class="support-main-grid">
+
+        <section class="support-form-panel">
+          <span class="support-eyebrow">SEND US A MESSAGE</span>
+          <h2>Submit a support request.</h2>
+          <p>
+            Tell us what you need help with. Please avoid including
+            passwords, PINs or full payment-card details.
+          </p>
+
+          <form class="support-form" id="support-form">
+
+            <label for="support-name">Full name</label>
+            <input
+              type="text"
+              id="support-name"
+              name="name"
+              placeholder="Your full name"
+              autocomplete="name"
+              required
+            >
+
+            <label for="support-email">Email address</label>
+            <input
+              type="email"
+              id="support-email"
+              name="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            >
+
+            <label for="support-category">What do you need help with?</label>
+            <select id="support-category" name="category" required>
+              <option value="">Select a support category</option>
+              <option value="Order enquiry">Order enquiry</option>
+              <option value="Shipping and delivery">Shipping and delivery</option>
+              <option value="Returns and exchanges">Returns and exchanges</option>
+              <option value="Payment issue">Payment issue</option>
+              <option value="Product information">Product information</option>
+              <option value="Account assistance">Account assistance</option>
+              <option value="Other">Other</option>
+            </select>
+
+            <label for="support-order">Order reference (if applicable)</label>
+            <input
+              type="text"
+              id="support-order"
+              name="order"
+              placeholder="e.g. FOG-000123"
+            >
+
+            <label for="support-subject">Subject</label>
+            <input
+              type="text"
+              id="support-subject"
+              name="subject"
+              placeholder="Briefly describe your issue"
+              required
+            >
+
+            <label for="support-message">How can we help?</label>
+            <textarea
+              id="support-message"
+              name="message"
+              placeholder="Write your message here..."
+              required
+            ></textarea>
+
+            <button class="support-submit" type="submit">
+              Submit support request
+            </button>
+
+            <div
+              class="support-form-status"
+              id="support-form-status"
+              role="status"
+              aria-live="polite"
+            ></div>
+
+          </form>
+        </section>
+
+        <aside class="support-info-panel">
+          <span class="support-eyebrow">CUSTOMER CARE</span>
+          <h2>Contact information.</h2>
+          <p>
+            Reach out through our official channels for assistance.
+            We will publish verified support contact details here.
+          </p>
+
+          <div class="support-info-item">
+            <span>Location</span>
+            <h3>Gaborone, Botswana</h3>
+            <p>Our brand is proudly based in Botswana.</p>
+          </div>
+
+          <div class="support-info-item">
+            <span>Official website</span>
+            <h3>
+              <a href="home.html">FOCUS ON GOD APPAREL</a>
+            </h3>
+            <p>Explore our collections and customer information.</p>
+          </div>
+
+          <div class="support-info-item">
+            <span>Instagram</span>
+            <h3>
+              <a href="https://www.instagram.com/focusongod.apparel/"
+                 target="_blank" rel="noopener noreferrer">
+                @focusongod.apparel
+              </a>
+            </h3>
+            <p>Follow the brand for updates and announcements.</p>
+          </div>
+
+          <div class="support-info-item">
+            <span>Support availability</span>
+            <h3>Hours to be confirmed</h3>
+            <p>
+              Official response times and support hours will be
+              published once the customer-support operation is established.
+            </p>
+          </div>
+
+          <div class="support-info-item">
+            <span>Helpful reminder</span>
+            <h3>Keep your order reference.</h3>
+            <p>
+              When contacting us about a purchase, include your order
+              reference where available. Never share your account password
+              or payment verification codes.
+            </p>
+          </div>
+        </aside>
+
+      </div>
+
+      <!-- QUICK QUESTIONS -->
+      <section class="support-faq">
+        <div class="support-faq-heading">
+          <span class="support-eyebrow">QUICK ANSWERS</span>
+          <h2>Before you contact us.</h2>
+          <p>Here are a few useful things to know.</p>
+        </div>
+
+        <div class="support-faq-list">
+
+          <div class="support-faq-item">
+            <button class="support-faq-question" type="button" aria-expanded="false">
+              <span>How do I check my order?</span>
+              <span>+</span>
+            </button>
+            <div class="support-faq-answer">
+              Visit the order history section of your account or use the
+              tracking page when order tracking becomes available.
+              You will need your order reference and any required verification.
+            </div>
+          </div>
+
+          <div class="support-faq-item">
+            <button class="support-faq-question" type="button" aria-expanded="false">
+              <span>What if my order has not arrived?</span>
+              <span>+</span>
+            </button>
+            <div class="support-faq-answer">
+              Review the delivery information and check any tracking updates
+              available for your order. If you still need assistance,
+              submit a support request with your order reference.
+            </div>
+          </div>
+
+          <div class="support-faq-item">
+            <button class="support-faq-question" type="button" aria-expanded="false">
+              <span>Can I change my order after placing it?</span>
+              <span>+</span>
+            </button>
+            <div class="support-faq-answer">
+              Changes may depend on the order's processing status.
+              Contact customer support as soon as possible. Changes
+              cannot be guaranteed once an order has been processed.
+            </div>
+          </div>
+
+          <div class="support-faq-item">
+            <button class="support-faq-question" type="button" aria-expanded="false">
+              <span>How do I request a return?</span>
+              <span>+</span>
+            </button>
+            <div class="support-faq-answer">
+              Read the returns information page for the proposed process
+              and eligibility details. Final return conditions must be
+              confirmed before the store begins accepting orders.
+            </div>
+          </div>
+
+          <div class="support-faq-item">
+            <button class="support-faq-question" type="button" aria-expanded="false">
+              <span>How do I contact the brand on social media?</span>
+              <span>+</span>
+            </button>
+            <div class="support-faq-answer">
+              You can find the official Instagram account at
+              @focusongod.apparel. For sensitive order or account issues,
+              use an officially verified support channel once available.
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- BOTTOM CTA -->
+      <section class="support-bottom-banner">
+        <span class="support-eyebrow">MORE INFORMATION</span>
+        <h2>Knowledge is always within reach.</h2>
+        <p>
+          Explore our frequently asked questions for more information
+          about products, orders, shipping, returns and the customer experience.
+        </p>
+        <a href="faq.html">Visit the FAQ centre</a>
+      </section>
+
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-container">
+
+      <div class="footer-brand">
+        <a href="home.html" class="logo">FOCUS ON GOD<span>.</span></a>
+        <p>Wear your faith boldly. Walk your purpose.</p>
+        <p class="footer-motto">I AM A CHILD OF GOD.</p>
+      </div>
+
+      <div class="footer-column">
+        <h4>Explore</h4>
+        <a href="shop.html">Shop</a>
+        <a href="collections.html">Collections</a>
+        <a href="lookbook.html">Lookbook</a>
+        <a href="journal.html">Journal</a>
+        <a href="our-story.html">Our Story</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Customer Care</h4>
+        <a href="contact.html">Contact</a>
+        <a href="customer-support.html">Support Centre</a>
+        <a href="faq.html">FAQs</a>
+        <a href="shipping.html">Shipping</a>
+        <a href="returns.html">Returns</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>My Account</h4>
+        <a href="account.html">Sign In</a>
+        <a href="orders.html">My Orders</a>
+        <a href="addresses.html">My Addresses</a>
+        <a href="wishlist.html">Wishlist</a>
+        <a href="payment-methods.html">Payment Methods</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Legal</h4>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms & Conditions</a>
+        <a href="accessibility.html">Accessibility</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="current-year"></span> FOCUS ON GOD APPAREL. All rights reserved.</p>
+      <p>Built on faith. Designed with purpose.</p>
+    </div>
+  </footer>
+
+  <script src="js/translations.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    document.getElementById("current-year").textContent =
+      new Date().getFullYear();
+
+    // Expandable quick-answer sections.
+    document.querySelectorAll(".support-faq-question").forEach(button => {
+      button.addEventListener("click", () => {
+        const item = button.closest(".support-faq-item");
+        const isOpen = item.classList.toggle("open");
+
+        button.setAttribute("aria-expanded", String(isOpen));
+        button.querySelector("span:last-child").textContent =
+          isOpen ? "−" : "+";
+      });
+    });
+
+    // Preview-only form. No request is transmitted or stored.
+    const supportForm = document.getElementById("support-form");
+    const supportStatus = document.getElementById("support-form-status");
+
+    supportForm.addEventListener("submit", event => {
+      event.preventDefault();
+
+      if (!supportForm.reportValidity()) return;
+
+      supportStatus.textContent =
+        "This support form is currently a preview and is not connected to message delivery. Your request has not been sent.";
+
+      supportForm.reset();
+    });
+  </script>
+
+</body>
+</html>
