@@ -1,0 +1,539 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="Manage your saved shipping addresses at Focus On God Apparel.">
+    <title>My Addresses | FOCUS ON GOD APPAREL</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .addresses-page {
+            min-height: 100vh;
+            background: #080808;
+            color: #fff;
+        }
+
+        .addresses-hero {
+            padding: 100px 8% 55px;
+            background: linear-gradient(120deg, #111, #080808 65%, #250909);
+            border-bottom: 1px solid #222;
+        }
+
+        .addresses-hero .eyebrow {
+            color: #d71920;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+
+        .addresses-hero h1 {
+            font-size: clamp(38px, 6vw, 76px);
+            text-transform: uppercase;
+            margin: 15px 0;
+            letter-spacing: -2px;
+        }
+
+        .addresses-hero p {
+            color: #aaa;
+            max-width: 600px;
+            line-height: 1.8;
+        }
+
+        .addresses-container {
+            width: min(1100px, 88%);
+            margin: 60px auto 100px;
+        }
+
+        .addresses-notice {
+            padding: 20px;
+            margin-bottom: 35px;
+            border: 1px solid #5b2929;
+            background: #180d0d;
+            color: #d6baba;
+            line-height: 1.7;
+        }
+
+        .addresses-notice strong {
+            color: #fff;
+        }
+
+        .addresses-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .addresses-toolbar h2 {
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .address-button {
+            border: none;
+            background: #d71920;
+            color: #fff;
+            padding: 14px 22px;
+            cursor: pointer;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: background .3s;
+        }
+
+        .address-button:hover {
+            background: #a50f15;
+        }
+
+        .address-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .address-card {
+            background: #101010;
+            border: 1px solid #292929;
+            padding: 30px;
+            transition: border-color .3s;
+        }
+
+        .address-card:hover {
+            border-color: #d71920;
+        }
+
+        .address-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .address-card-header h3 {
+            text-transform: uppercase;
+            font-size: 15px;
+        }
+
+        .default-label {
+            font-size: 10px;
+            color: #d71920;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .address-card p {
+            color: #999;
+            line-height: 1.9;
+            font-size: 13px;
+        }
+
+        .address-card strong {
+            color: #fff;
+        }
+
+        .address-actions {
+            display: flex;
+            gap: 20px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .address-actions button {
+            background: none;
+            border: none;
+            color: #d71920;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        .address-actions button:hover {
+            color: #fff;
+        }
+
+        .address-form-section {
+            display: none;
+            margin-top: 50px;
+            padding: 35px;
+            background: #101010;
+            border: 1px solid #292929;
+        }
+
+        .address-form-section.active {
+            display: block;
+            animation: fadeIn .3s ease;
+        }
+
+        .address-form-section h2 {
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .form-intro {
+            color: #999;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .address-form {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            color: #aaa;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            background: #080808;
+            color: #fff;
+            border: 1px solid #333;
+            padding: 15px;
+            font: inherit;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #d71920;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #aaa;
+            font-size: 12px;
+            grid-column: 1 / -1;
+        }
+
+        .checkbox-group input {
+            accent-color: #d71920;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            grid-column: 1 / -1;
+            margin-top: 10px;
+        }
+
+        .cancel-button {
+            background: transparent;
+            color: #aaa;
+            border: 1px solid #333;
+            padding: 14px 22px;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .cancel-button:hover {
+            color: #fff;
+            border-color: #fff;
+        }
+
+        .address-empty {
+            text-align: center;
+            padding: 70px 25px;
+            background: #101010;
+            border: 1px solid #292929;
+            grid-column: 1 / -1;
+        }
+
+        .address-empty h3 {
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .address-empty p {
+            color: #999;
+            line-height: 1.8;
+        }
+
+        .address-feedback {
+            display: none;
+            color: #d71920;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+        .address-feedback.visible {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 750px) {
+            .addresses-hero {
+                padding: 75px 6% 40px;
+            }
+
+            .addresses-container {
+                width: 90%;
+                margin-top: 35px;
+            }
+
+            .address-grid,
+            .address-form {
+                grid-template-columns: 1fr;
+            }
+
+            .address-form-section {
+                padding: 25px;
+            }
+
+            .form-group.full-width,
+            .checkbox-group,
+            .form-actions {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="addresses-page">
+
+        <header class="site-header">
+            <div class="logo">
+                <a href="home.html">FOCUS <span>ON GOD</span></a>
+            </div>
+
+            <nav class="main-nav">
+                <a href="home.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="collections.html">Collections</a>
+                <a href="lookbook.html">Lookbook</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="wishlist.html">Wishlist</a>
+                <a href="cart.html">Cart</a>
+                <a href="profile.html">My Account</a>
+            </div>
+        </header>
+
+        <section class="addresses-hero">
+            <span class="eyebrow">Your Account / Delivery Details</span>
+            <h1>My Addresses</h1>
+            <p>
+                Keep your delivery details organised.
+                Manage your saved addresses for a smoother checkout experience.
+            </p>
+        </section>
+
+        <main class="addresses-container">
+
+            <div class="addresses-notice">
+                <strong>Account connection required.</strong>
+                <br>
+                This page provides the address-management interface.
+                Addresses will be securely saved to your account after
+                the backend and database are connected.
+            </div>
+
+            <div class="addresses-toolbar">
+                <h2>Saved Addresses</h2>
+                <button class="address-button" id="addAddressButton">
+                    + Add New Address
+                </button>
+            </div>
+
+            <div class="address-grid" id="addressGrid">
+                <div class="address-empty">
+                    <h3>No Saved Addresses</h3>
+                    <p>
+                        Add a delivery address to make your future
+                        checkout process easier.
+                    </p>
+                </div>
+            </div>
+
+            <section class="address-form-section" id="addressFormSection">
+                <h2 id="formTitle">Add New Address</h2>
+                <p class="form-intro">
+                    Enter your delivery details below.
+                    This demonstration form does not save information to an account.
+                </p>
+
+                <form class="address-form" id="addressForm">
+
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" required autocomplete="given-name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" required autocomplete="family-name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" required autocomplete="tel">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="country">Country</label>
+                        <select id="country" required>
+                            <option value="">Select Country</option>
+                            <option value="Botswana">Botswana</option>
+                            <option value="South Africa">South Africa</option>
+                            <option value="Namibia">Namibia</option>
+                            <option value="Zimbabwe">Zimbabwe</option>
+                            <option value="Zambia">Zambia</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="addressLine1">Street Address</label>
+                        <input type="text" id="addressLine1" required autocomplete="address-line1">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="addressLine2">Apartment, Unit or Additional Details (Optional)</label>
+                        <input type="text" id="addressLine2" autocomplete="address-line2">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">City / Town</label>
+                        <input type="text" id="city" required autocomplete="address-level2">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="postalCode">Postal Code (If Applicable)</label>
+                        <input type="text" id="postalCode" autocomplete="postal-code">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="deliveryInstructions">Delivery Instructions (Optional)</label>
+                        <textarea id="deliveryInstructions" placeholder="Additional directions for your delivery"></textarea>
+                    </div>
+
+                    <label class="checkbox-group">
+                        <input type="checkbox" id="defaultAddress">
+                        Set as my default delivery address
+                    </label>
+
+                    <div class="form-actions">
+                        <button type="submit" class="address-button">
+                            Save Address
+                        </button>
+
+                        <button type="button" class="cancel-button" id="cancelFormButton">
+                            Cancel
+                        </button>
+                    </div>
+
+                </form>
+
+                <p class="address-feedback" id="addressFeedback"></p>
+            </section>
+
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-brand">
+                <h2>FOCUS ON GOD</h2>
+                <p>Wear your faith boldly. Walk your purpose.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="shop.html">Shop</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+                <a href="faq.html">FAQs</a>
+                <a href="shipping.html">Shipping</a>
+                <a href="returns.html">Returns</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms & Conditions</a>
+            </div>
+
+            <p class="copyright">
+                © 2026 FOCUS ON GOD APPAREL. ALL RIGHTS RESERVED.
+            </p>
+        </footer>
+
+    </div>
+
+    <script src="js/translations.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        const addAddressButton = document.getElementById("addAddressButton");
+        const addressFormSection = document.getElementById("addressFormSection");
+        const addressForm = document.getElementById("addressForm");
+        const cancelFormButton = document.getElementById("cancelFormButton");
+        const addressFeedback = document.getElementById("addressFeedback");
+
+        addAddressButton.addEventListener("click", function () {
+            addressFormSection.classList.add("active");
+            addressFormSection.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        });
+
+        cancelFormButton.addEventListener("click", function () {
+            addressFormSection.classList.remove("active");
+            addressForm.reset();
+            addressFeedback.classList.remove("visible");
+        });
+
+        addressForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            addressFeedback.textContent =
+                "The form is working, but address saving is not connected yet. " +
+                "A secure account database will be required to store and manage addresses.";
+
+            addressFeedback.classList.add("visible");
+        });
+    </script>
+
+</body>
+</html>
