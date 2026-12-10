@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="View your orders, payment status and delivery updates at Focus On God Apparel.">
+    <title>My Orders | FOCUS ON GOD APPAREL</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .orders-page {
+            min-height: 100vh;
+            background: #080808;
+            color: #fff;
+        }
+
+        .orders-hero {
+            padding: 100px 8% 55px;
+            background: linear-gradient(120deg, #111, #080808 65%, #250909);
+            border-bottom: 1px solid #222;
+        }
+
+        .orders-hero .eyebrow {
+            color: #d71920;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+
+        .orders-hero h1 {
+            font-size: clamp(38px, 6vw, 76px);
+            text-transform: uppercase;
+            margin: 15px 0;
+            letter-spacing: -2px;
+        }
+
+        .orders-hero p {
+            color: #aaa;
+            max-width: 600px;
+            line-height: 1.8;
+        }
+
+        .orders-container {
+            width: min(1100px, 88%);
+            margin: 60px auto 100px;
+        }
+
+        .orders-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+
+        .orders-toolbar h2 {
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .orders-filter {
+            background: #111;
+            color: #fff;
+            border: 1px solid #333;
+            padding: 13px 18px;
+            border-radius: 3px;
+        }
+
+        .orders-notice {
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 1px solid #5b2929;
+            background: #180d0d;
+            color: #d6baba;
+            line-height: 1.7;
+        }
+
+        .orders-notice strong {
+            color: #fff;
+        }
+
+        .order-card {
+            border: 1px solid #292929;
+            background: #101010;
+            margin-bottom: 25px;
+            transition: border-color .3s ease;
+        }
+
+        .order-card:hover {
+            border-color: #d71920;
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding: 22px 25px;
+            background: #151515;
+            border-bottom: 1px solid #292929;
+        }
+
+        .order-header small,
+        .order-details small {
+            display: block;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 10px;
+            margin-bottom: 8px;
+        }
+
+        .order-header strong {
+            font-size: 13px;
+            letter-spacing: .5px;
+        }
+
+        .order-status {
+            color: #e4c37b;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 1px;
+            border: 1px solid #5b4928;
+            padding: 7px 12px;
+            align-self: center;
+        }
+
+        .order-body {
+            display: grid;
+            grid-template-columns: 120px 1fr auto;
+            align-items: center;
+            gap: 25px;
+            padding: 25px;
+        }
+
+        .order-image {
+            height: 120px;
+            background: linear-gradient(145deg, #252525, #080808);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #555;
+            font-size: 38px;
+        }
+
+        .order-details h3 {
+            text-transform: uppercase;
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .order-details p {
+            color: #999;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .order-total {
+            text-align: right;
+        }
+
+        .order-total strong {
+            display: block;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .order-button {
+            display: inline-block;
+            padding: 11px 18px;
+            background: #d71920;
+            color: #fff;
+            text-decoration: none;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background .3s;
+        }
+
+        .order-button:hover {
+            background: #a50f15;
+        }
+
+        .empty-orders {
+            text-align: center;
+            padding: 70px 25px;
+            border: 1px solid #292929;
+            background: #101010;
+        }
+
+        .empty-orders .icon {
+            font-size: 45px;
+            color: #d71920;
+            margin-bottom: 20px;
+        }
+
+        .empty-orders h2 {
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .empty-orders p {
+            color: #999;
+            line-height: 1.8;
+            max-width: 500px;
+            margin: 0 auto 25px;
+        }
+
+        .orders-help {
+            margin-top: 60px;
+            padding: 35px;
+            border: 1px solid #292929;
+            background: #101010;
+        }
+
+        .orders-help h3 {
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .orders-help p {
+            color: #999;
+            line-height: 1.8;
+        }
+
+        .orders-help a {
+            color: #d71920;
+            text-decoration: none;
+        }
+
+        @media (max-width: 700px) {
+            .orders-hero {
+                padding: 75px 6% 40px;
+            }
+
+            .orders-container {
+                width: 90%;
+                margin-top: 35px;
+            }
+
+            .order-body {
+                grid-template-columns: 80px 1fr;
+                gap: 15px;
+                padding: 18px;
+            }
+
+            .order-image {
+                height: 80px;
+                font-size: 28px;
+            }
+
+            .order-total {
+                grid-column: 1 / -1;
+                text-align: left;
+                border-top: 1px solid #292929;
+                padding-top: 20px;
+            }
+
+            .order-header {
+                padding: 18px;
+            }
+
+            .orders-help {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="orders-page">
+
+        <header class="site-header">
+            <div class="logo">
+                <a href="home.html">FOCUS <span>ON GOD</span></a>
+            </div>
+
+            <nav class="main-nav">
+                <a href="home.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="collections.html">Collections</a>
+                <a href="lookbook.html">Lookbook</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="wishlist.html">Wishlist</a>
+                <a href="cart.html">Cart</a>
+                <a href="profile.html">My Account</a>
+            </div>
+        </header>
+
+        <section class="orders-hero">
+            <span class="eyebrow">Your Account / Order History</span>
+            <h1>My Orders</h1>
+            <p>
+                Every purchase is part of your journey.
+                View your order history, payment information
+                and delivery updates in one place.
+            </p>
+        </section>
+
+        <main class="orders-container">
+
+            <div class="orders-notice">
+                <strong>Account connection required.</strong>
+                <br>
+                This is the order-history interface. Real orders, payment statuses
+                and tracking information will appear once the customer account
+                system and order database are connected.
+            </div>
+
+            <div class="orders-toolbar">
+                <h2>Order History</h2>
+
+                <select class="orders-filter" id="orderFilter">
+                    <option value="all">All Orders</option>
+                    <option value="processing">Processing</option>
+                    <option value="shipped">Shipped</option>
+                    <option value="delivered">Delivered</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
+            </div>
+
+            <div class="empty-orders" id="emptyOrders">
+                <div class="icon">⌑</div>
+                <h2>No Orders Yet</h2>
+                <p>
+                    Your first order will appear here once you shop with
+                    Focus On God Apparel. Discover the collection and wear
+                    your faith boldly.
+                </p>
+                <a href="shop.html" class="order-button">Explore The Shop</a>
+            </div>
+
+            <section class="orders-help">
+                <h3>Need Help With An Order?</h3>
+                <p>
+                    If you have a question about an order, payment or delivery,
+                    our team is here to help.
+                </p>
+                <p>
+                    <a href="contact.html">Contact Customer Support →</a>
+                </p>
+            </section>
+
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-brand">
+                <h2>FOCUS ON GOD</h2>
+                <p>Wear your faith boldly. Walk your purpose.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="shop.html">Shop</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+                <a href="faq.html">FAQs</a>
+                <a href="shipping.html">Shipping</a>
+                <a href="returns.html">Returns</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms & Conditions</a>
+            </div>
+
+            <p class="copyright">
+                © 2026 FOCUS ON GOD APPAREL. ALL RIGHTS RESERVED.
+            </p>
+        </footer>
+
+    </div>
+
+    <script src="js/translations.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        const orderFilter = document.getElementById("orderFilter");
+
+        orderFilter.addEventListener("change", function () {
+            const selectedStatus = this.value;
+
+            if (selectedStatus !== "all") {
+                alert(
+                    "Order filtering will become available once your account " +
+                    "and order database are connected."
+                );
+            }
+        });
+    </script>
+</body>
+</html>
