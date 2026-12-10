@@ -1,0 +1,927 @@
+
+/* =========================================================
+   FOCUS ON GOD APPAREL
+   RESPONSIVE DESIGN SYSTEM
+   File: css/responsive.css
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. RESPONSIVE FOUNDATION
+--------------------------------------------------------- */
+
+:root {
+    --container-width: 1440px;
+    --page-padding: clamp(16px, 5vw, 80px);
+    --mobile-header-height: 68px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    width: 100%;
+    min-width: 320px;
+    overflow-x: hidden;
+}
+
+img,
+video,
+iframe,
+svg {
+    max-width: 100%;
+}
+
+.container,
+.section-container,
+.page-container {
+    width: min(
+        calc(100% - (var(--page-padding) * 2)),
+        var(--container-width)
+    );
+    margin-inline: auto;
+}
+
+section,
+.section {
+    width: 100%;
+    min-width: 0;
+}
+
+button,
+input,
+textarea,
+select {
+    max-width: 100%;
+}
+
+/* ---------------------------------------------------------
+   2. LARGE DESKTOP
+   1600px and above
+--------------------------------------------------------- */
+
+@media (min-width: 1600px) {
+
+    :root {
+        --page-padding: 90px;
+        --container-width: 1540px;
+    }
+
+    .hero-title {
+        font-size: clamp(64px, 6vw, 110px);
+    }
+
+    .section-title {
+        font-size: clamp(42px, 4vw, 68px);
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .footer-grid {
+        grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    }
+}
+
+/* ---------------------------------------------------------
+   3. STANDARD DESKTOP
+   1200px – 1599px
+--------------------------------------------------------- */
+
+@media (max-width: 1599px) and (min-width: 1200px) {
+
+    :root {
+        --page-padding: 64px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .collection-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* ---------------------------------------------------------
+   4. SMALL DESKTOP / LAPTOP
+   992px – 1199px
+--------------------------------------------------------- */
+
+@media (max-width: 1199px) {
+
+    :root {
+        --page-padding: 42px;
+    }
+
+    .main-navigation {
+        gap: 20px;
+    }
+
+    .header-actions {
+        gap: 14px;
+    }
+
+    .hero-title {
+        font-size: clamp(46px, 6vw, 76px);
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .collection-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-layout {
+        grid-template-columns: 220px minmax(0, 1fr);
+    }
+
+    .checkout-layout {
+        grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr);
+    }
+}
+
+/* ---------------------------------------------------------
+   5. TABLETS
+   768px – 991px
+--------------------------------------------------------- */
+
+@media (max-width: 991px) {
+
+    :root {
+        --page-padding: 28px;
+    }
+
+    /* Header */
+
+    .desktop-navigation,
+    .main-navigation {
+        display: none;
+    }
+
+    .mobile-menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .mobile-navigation {
+        display: block;
+    }
+
+    .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .header-inner {
+        min-height: var(--mobile-header-height);
+    }
+
+    .header-logo img {
+        max-height: 42px;
+    }
+
+    /* Hero */
+
+    .hero,
+    .hero-section {
+        min-height: 620px;
+    }
+
+    .hero-title {
+        font-size: clamp(42px, 7vw, 68px);
+    }
+
+    .hero-grid,
+    .hero-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-image {
+        min-height: 380px;
+    }
+
+    /* Layouts */
+
+    .two-column-layout,
+    .split-layout,
+    .story-layout,
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .collection-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .lookbook-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .testimonials-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Product details */
+
+    .product-details-layout,
+    .product-detail-layout {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+    }
+
+    /* Cart and checkout */
+
+    .cart-layout,
+    .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .cart-summary,
+    .checkout-summary {
+        position: static;
+        width: 100%;
+    }
+
+    /* Account and dashboards */
+
+    .account-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-sidebar {
+        display: none;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Footer */
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Tables */
+
+    .table-wrapper {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+        min-width: 650px;
+    }
+}
+
+/* ---------------------------------------------------------
+   6. MOBILE LANDSCAPE / LARGE PHONES
+   576px – 767px
+--------------------------------------------------------- */
+
+@media (max-width: 767px) {
+
+    :root {
+        --page-padding: 22px;
+    }
+
+    body {
+        font-size: 14px;
+    }
+
+    /* Header */
+
+    .header-inner {
+        min-height: 64px;
+    }
+
+    .header-logo img {
+        max-width: 145px;
+        max-height: 36px;
+    }
+
+    .header-actions {
+        gap: 12px;
+    }
+
+    .header-actions .action-label {
+        display: none;
+    }
+
+    /* Announcement */
+
+    .announcement-bar {
+        min-height: 32px;
+        padding: 7px 12px;
+        font-size: 10px;
+        text-align: center;
+    }
+
+    /* Typography */
+
+    h1,
+    .hero-title {
+        font-size: clamp(38px, 9vw, 56px);
+        line-height: 1.05;
+    }
+
+    h2,
+    .section-title {
+        font-size: clamp(30px, 7vw, 42px);
+    }
+
+    h3 {
+        font-size: 22px;
+    }
+
+    p {
+        line-height: 1.7;
+    }
+
+    /* Hero */
+
+    .hero,
+    .hero-section {
+        min-height: 560px;
+        padding-block: 75px;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .hero-description {
+        max-width: 480px;
+    }
+
+    .hero-actions {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .hero-actions .btn,
+    .hero-actions .button {
+        min-width: 145px;
+    }
+
+    .hero-image {
+        min-height: 300px;
+    }
+
+    /* Grids */
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .collection-grid,
+    .lookbook-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .features-grid,
+    .testimonials-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+    }
+
+    .blog-grid,
+    .journal-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Product cards */
+
+    .product-card {
+        min-width: 0;
+    }
+
+    .product-card img {
+        width: 100%;
+        object-fit: cover;
+    }
+
+    .product-card .product-name {
+        font-size: 13px;
+    }
+
+    .product-card .product-price {
+        font-size: 13px;
+    }
+
+    .product-card .quick-add,
+    .product-card .quick-view {
+        opacity: 1;
+        transform: none;
+    }
+
+    /* Product details */
+
+    .product-details-layout,
+    .product-detail-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .product-gallery {
+        width: 100%;
+    }
+
+    .product-info {
+        width: 100%;
+    }
+
+    .product-title {
+        font-size: 30px;
+    }
+
+    /* Forms */
+
+    .form-grid,
+    .input-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-actions button,
+    .form-actions .btn {
+        width: 100%;
+    }
+
+    /* Cart */
+
+    .cart-item {
+        grid-template-columns: 90px minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .cart-item-image {
+        width: 90px;
+    }
+
+    /* Footer */
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px 18px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    /* Admin */
+
+    .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-content {
+        padding: 20px;
+    }
+
+    /* Modals */
+
+    .modal-content,
+    .dialog {
+        width: calc(100% - 30px);
+        max-width: 520px;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    /* Newsletter */
+
+    .newsletter-form {
+        flex-direction: column;
+    }
+
+    .newsletter-form input,
+    .newsletter-form button {
+        width: 100%;
+    }
+
+    /* Sections */
+
+    .section,
+    section {
+        padding-block: 55px;
+    }
+
+    .section-header {
+        margin-bottom: 28px;
+    }
+
+    /* Hide desktop-only effects */
+
+    .desktop-only {
+        display: none !important;
+    }
+}
+
+/* ---------------------------------------------------------
+   7. SMALL MOBILE PHONES
+   375px – 575px
+--------------------------------------------------------- */
+
+@media (max-width: 575px) {
+
+    :root {
+        --page-padding: 17px;
+    }
+
+    /* Typography */
+
+    h1,
+    .hero-title {
+        font-size: clamp(34px, 10vw, 46px);
+    }
+
+    h2,
+    .section-title {
+        font-size: clamp(27px, 8vw, 35px);
+    }
+
+    h3 {
+        font-size: 20px;
+    }
+
+    /* Header */
+
+    .header-logo img {
+        max-width: 125px;
+    }
+
+    .header-actions {
+        gap: 9px;
+    }
+
+    .header-actions > * {
+        min-width: 22px;
+    }
+
+    /* Hero */
+
+    .hero,
+    .hero-section {
+        min-height: 520px;
+        padding-block: 60px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-actions .btn,
+    .hero-actions .button {
+        width: 100%;
+    }
+
+    .hero-image {
+        min-height: 250px;
+    }
+
+    /* Product grids */
+
+    .product-grid,
+    .collection-grid,
+    .lookbook-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    .product-card .product-name {
+        font-size: 12px;
+    }
+
+    .product-card .product-price {
+        font-size: 12px;
+    }
+
+    .product-card .product-description {
+        font-size: 11px;
+    }
+
+    .product-card .quick-add,
+    .product-card .quick-view {
+        font-size: 11px;
+        padding: 8px;
+    }
+
+    /* Filters */
+
+    .shop-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .shop-filters {
+        width: 100%;
+        overflow-x: auto;
+        white-space: nowrap;
+        padding-bottom: 8px;
+    }
+
+    .shop-sort {
+        width: 100%;
+    }
+
+    /* Dashboard */
+
+    .dashboard-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 14px;
+    }
+
+    .stat-card .stat-value {
+        font-size: 23px;
+    }
+
+    /* Footer */
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-column {
+        min-width: 0;
+    }
+
+    /* Account */
+
+    .account-card,
+    .auth-card {
+        padding: 22px 17px;
+    }
+
+    /* Pagination */
+
+    .pagination {
+        gap: 6px;
+    }
+
+    .pagination button,
+    .pagination a {
+        min-width: 34px;
+        min-height: 34px;
+    }
+
+    /* Tables */
+
+    table {
+        min-width: 560px;
+    }
+
+    /* Section spacing */
+
+    .section,
+    section {
+        padding-block: 45px;
+    }
+}
+
+/* ---------------------------------------------------------
+   8. VERY SMALL PHONES
+   320px – 374px
+--------------------------------------------------------- */
+
+@media (max-width: 374px) {
+
+    :root {
+        --page-padding: 13px;
+    }
+
+    body {
+        font-size: 13px;
+    }
+
+    .header-logo img {
+        max-width: 108px;
+    }
+
+    .header-actions {
+        gap: 7px;
+    }
+
+    h1,
+    .hero-title {
+        font-size: 33px;
+    }
+
+    h2,
+    .section-title {
+        font-size: 26px;
+    }
+
+    .hero,
+    .hero-section {
+        min-height: 470px;
+    }
+
+    .product-grid,
+    .collection-grid,
+    .lookbook-grid {
+        gap: 8px;
+    }
+
+    .product-card .product-name,
+    .product-card .product-price {
+        font-size: 11px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cart-item {
+        grid-template-columns: 72px minmax(0, 1fr);
+    }
+
+    .cart-item-image {
+        width: 72px;
+    }
+
+    .modal-content,
+    .dialog {
+        width: calc(100% - 20px);
+    }
+}
+
+/* ---------------------------------------------------------
+   9. LANDSCAPE PHONE ORIENTATION
+--------------------------------------------------------- */
+
+@media (max-height: 500px) and (orientation: landscape) {
+
+    .hero,
+    .hero-section {
+        min-height: 420px;
+        padding-block: 35px;
+    }
+
+    .mobile-navigation {
+        max-height: calc(100vh - 65px);
+        overflow-y: auto;
+    }
+
+    .modal-content,
+    .dialog {
+        max-height: 85vh;
+        overflow-y: auto;
+    }
+}
+
+/* ---------------------------------------------------------
+   10. TOUCHSCREEN OPTIMISATION
+--------------------------------------------------------- */
+
+@media (hover: none) and (pointer: coarse) {
+
+    button,
+    .btn,
+    .button,
+    a {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .product-card:hover,
+    .collection-card:hover,
+    .lookbook-card:hover,
+    .dashboard-card:hover {
+        transform: none;
+    }
+
+    .product-card:hover img,
+    .collection-card:hover img,
+    .lookbook-card:hover img {
+        transform: none;
+    }
+
+    .product-card .quick-add,
+    .product-card .quick-view {
+        opacity: 1;
+        transform: none;
+    }
+
+    .nav-link::after {
+        display: none;
+    }
+}
+
+/* ---------------------------------------------------------
+   11. ACCESSIBILITY AND PREFERENCES
+--------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ---------------------------------------------------------
+   12. PRINT STYLES
+--------------------------------------------------------- */
+
+@media print {
+
+    .site-header,
+    .site-footer,
+    .announcement-bar,
+    .mobile-menu-toggle,
+    .mobile-navigation,
+    .floating-button,
+    .back-to-top,
+    .no-print {
+        display: none !important;
+    }
+
+    body {
+        background: #fff !important;
+        color: #000 !important;
+        overflow: visible !important;
+    }
+
+    .container,
+    .section-container,
+    .page-container {
+        width: 100% !important;
+        max-width: none !important;
+    }
+
+    * {
+        animation: none !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+    }
+}
+
+/* ---------------------------------------------------------
+   END OF RESPONSIVE DESIGN SYSTEM
+--------------------------------------------------------- */
