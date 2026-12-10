@@ -1,0 +1,591 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage your payment preferences at FOCUS ON GOD APPAREL.">
+  <meta name="theme-color" content="#080808">
+  <title>Payment Methods | FOCUS ON GOD APPAREL</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <style>
+    .payment-page {
+      min-height: 100vh;
+      background: #080808;
+      color: #f5f5f5;
+    }
+
+    .payment-hero {
+      padding: 85px 8%;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.94), rgba(0,0,0,.62)),
+        url("assets/payment-hero.jpg") center/cover no-repeat,
+        #171717;
+      border-bottom: 1px solid #292929;
+    }
+
+    .payment-hero-inner {
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    .payment-eyebrow {
+      color: #e52b35;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .payment-hero h1 {
+      margin: 18px 0;
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: -2px;
+    }
+
+    .payment-hero h1 span {
+      color: #e52b35;
+    }
+
+    .payment-hero p {
+      max-width: 570px;
+      color: #bbb;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .payment-container {
+      max-width: 1150px;
+      margin: 65px auto 100px;
+      padding: 0 7%;
+    }
+
+    .payment-notice {
+      display: flex;
+      gap: 15px;
+      align-items: flex-start;
+      padding: 20px;
+      margin-bottom: 35px;
+      border: 1px solid rgba(229,43,53,.45);
+      background: rgba(229,43,53,.07);
+    }
+
+    .payment-notice-icon {
+      color: #e52b35;
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .payment-notice p {
+      color: #bbb;
+      font-size: 12px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .payment-notice strong {
+      color: #fff;
+    }
+
+    .payment-section {
+      margin-bottom: 50px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .section-heading h2 {
+      font-size: 22px;
+      text-transform: uppercase;
+      margin-bottom: 7px;
+    }
+
+    .section-heading p {
+      color: #888;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .payment-card {
+      padding: 30px;
+      background: #121212;
+      border: 1px solid #292929;
+    }
+
+    .payment-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .payment-card-top h3 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .payment-status {
+      padding: 7px 10px;
+      background: #252525;
+      color: #aaa;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .empty-payment {
+      text-align: center;
+      padding: 35px 15px;
+      border: 1px dashed #3b3b3b;
+    }
+
+    .empty-payment .empty-icon {
+      color: #e52b35;
+      font-size: 35px;
+      margin-bottom: 15px;
+    }
+
+    .empty-payment h3 {
+      font-size: 15px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .empty-payment p {
+      max-width: 470px;
+      margin: auto;
+      color: #888;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    .payment-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 17px;
+    }
+
+    .payment-option {
+      padding: 25px;
+      background: #121212;
+      border: 1px solid #292929;
+      transition: .3s ease;
+    }
+
+    .payment-option:hover {
+      border-color: #e52b35;
+      transform: translateY(-3px);
+    }
+
+    .payment-option-icon {
+      font-size: 28px;
+      margin-bottom: 17px;
+    }
+
+    .payment-option h3 {
+      font-size: 13px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .payment-option p {
+      color: #888;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    .payment-option .option-status {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 7px 9px;
+      background: #252525;
+      color: #aaa;
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .security-panel {
+      padding: 30px;
+      background: #101010;
+      border: 1px solid #292929;
+      display: grid;
+      grid-template-columns: 55px 1fr;
+      gap: 20px;
+    }
+
+    .security-icon {
+      color: #e52b35;
+      font-size: 35px;
+    }
+
+    .security-panel h3 {
+      font-size: 15px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .security-panel p {
+      color: #999;
+      font-size: 11px;
+      line-height: 1.9;
+    }
+
+    .payment-help {
+      padding: 35px;
+      margin-top: 45px;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.92), rgba(0,0,0,.7)),
+        url("assets/payment-support.jpg") center/cover no-repeat,
+        #171717;
+      border: 1px solid #303030;
+    }
+
+    .payment-help h2 {
+      font-size: 24px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .payment-help p {
+      max-width: 560px;
+      color: #bbb;
+      font-size: 12px;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .payment-help a {
+      display: inline-block;
+      padding: 13px 20px;
+      background: #e52b35;
+      color: #fff;
+      text-decoration: none;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .payment-help a:hover {
+      background: #fff;
+      color: #080808;
+    }
+
+    .payment-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .payment-links a {
+      color: #999;
+      text-decoration: none;
+      font-size: 11px;
+      border-bottom: 1px solid #555;
+      padding-bottom: 4px;
+    }
+
+    .payment-links a:hover {
+      color: #e52b35;
+      border-color: #e52b35;
+    }
+
+    @media(max-width: 700px) {
+      .payment-hero {
+        padding: 70px 7%;
+      }
+
+      .payment-container {
+        padding: 0 5%;
+        margin: 45px auto 70px;
+      }
+
+      .payment-options {
+        grid-template-columns: 1fr;
+      }
+
+      .payment-card {
+        padding: 20px;
+      }
+
+      .security-panel {
+        grid-template-columns: 1fr;
+        padding: 22px;
+      }
+
+      .payment-help {
+        padding: 25px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body class="payment-page">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="home.html" class="logo">
+        FOCUS ON GOD<span>.</span>
+      </a>
+
+      <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-navigation">
+        <a href="home.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="collections.html">Collections</a>
+        <a href="lookbook.html">Lookbook</a>
+        <a href="our-story.html">Our Story</a>
+        <a href="journal.html">Journal</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="wishlist.html" aria-label="Wishlist">♡</a>
+        <a href="cart.html" aria-label="Shopping bag">Bag</a>
+        <a href="account.html" aria-label="My account">Account</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="payment-hero">
+      <div class="payment-hero-inner">
+        <span class="payment-eyebrow">MY ACCOUNT / PAYMENTS</span>
+        <h1>Payments, <span>made simple.</span></h1>
+        <p>
+          Manage your payment preferences and understand the available
+          ways to complete your FOCUS ON GOD APPAREL orders.
+          A straightforward checkout experience, with security at its core.
+        </p>
+      </div>
+    </section>
+
+    <section class="payment-container">
+
+      <!-- NOTICE -->
+      <div class="payment-notice">
+        <div class="payment-notice-icon">!</div>
+        <p>
+          <strong>Payment management is not yet connected.</strong>
+          This page is an interface preview. No payment cards, bank accounts
+          or mobile money details can currently be added or saved here.
+          Available payment providers must be configured and tested before
+          accepting customer payments.
+        </p>
+      </div>
+
+      <!-- SAVED PAYMENT METHODS -->
+      <section class="payment-section">
+        <div class="section-heading">
+          <div>
+            <h2>Saved payment methods</h2>
+            <p>Payment methods associated with your customer account.</p>
+          </div>
+        </div>
+
+        <div class="payment-card">
+          <div class="payment-card-top">
+            <h3>Your payment wallet</h3>
+            <span class="payment-status">Not connected</span>
+          </div>
+
+          <div class="empty-payment">
+            <div class="empty-icon">▣</div>
+            <h3>No saved payment methods</h3>
+            <p>
+              When secure payment-method management is available, you will
+              be able to view eligible saved payment options here.
+              Your full card details should be handled by a compliant
+              payment provider, not stored directly on this website.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAYMENT OPTIONS -->
+      <section class="payment-section">
+        <div class="section-heading">
+          <div>
+            <h2>Payment options</h2>
+            <p>Payment categories being considered for checkout.</p>
+          </div>
+        </div>
+
+        <div class="payment-options">
+
+          <article class="payment-option">
+            <div class="payment-option-icon">▤</div>
+            <h3>Bank cards</h3>
+            <p>
+              Card payments may be offered through a supported,
+              secure third-party payment gateway.
+            </p>
+            <span class="option-status">Provider setup pending</span>
+          </article>
+
+          <article class="payment-option">
+            <div class="payment-option-icon">▣</div>
+            <h3>Mobile payments</h3>
+            <p>
+              Mobile and digital payment options may be introduced
+              after provider availability and settlement requirements
+              are confirmed.
+            </p>
+            <span class="option-status">Availability to be confirmed</span>
+          </article>
+
+          <article class="payment-option">
+            <div class="payment-option-icon">⇄</div>
+            <h3>Bank transfer</h3>
+            <p>
+              Bank transfer may be offered with verified business
+              banking details and a reliable order-reconciliation process.
+            </p>
+            <span class="option-status">Configuration pending</span>
+          </article>
+
+          <article class="payment-option">
+            <div class="payment-option-icon">◎</div>
+            <h3>Digital wallets</h3>
+            <p>
+              Compatible digital wallets may be available depending
+              on the selected payment gateway and customer location.
+            </p>
+            <span class="option-status">Availability to be confirmed</span>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- SECURITY -->
+      <section class="payment-section">
+        <div class="security-panel">
+          <div class="security-icon">✦</div>
+
+          <div>
+            <h3>Your payment security matters.</h3>
+            <p>
+              FOCUS ON GOD APPAREL intends to use trusted payment
+              processors for eligible transactions. Sensitive payment
+              information should be entered only into the verified
+              provider's secure checkout environment.
+            </p>
+
+            <p>
+              Never share your PIN, password, one-time verification
+              code or complete card details through social media,
+              ordinary email or an unofficial customer-service message.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- HELP -->
+      <section class="payment-help">
+        <span class="payment-eyebrow">NEED ASSISTANCE?</span>
+        <h2>We're here to help.</h2>
+        <p>
+          Have a question about a payment, a failed checkout or an
+          existing order? Contact our customer support team and
+          include your order reference if you have one.
+        </p>
+        <a href="contact.html">Contact support</a>
+      </section>
+
+      <!-- ACCOUNT LINKS -->
+      <div class="payment-links">
+        <a href="account.html">Account overview</a>
+        <a href="orders.html">Order history</a>
+        <a href="addresses.html">Saved addresses</a>
+        <a href="cart.html">Shopping bag</a>
+        <a href="checkout.html">Checkout</a>
+        <a href="faq.html">Frequently asked questions</a>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-container">
+
+      <div class="footer-brand">
+        <a href="home.html" class="logo">FOCUS ON GOD<span>.</span></a>
+        <p>Wear your faith boldly. Walk your purpose.</p>
+        <p class="footer-motto">I AM A CHILD OF GOD.</p>
+      </div>
+
+      <div class="footer-column">
+        <h4>Explore</h4>
+        <a href="shop.html">Shop</a>
+        <a href="collections.html">Collections</a>
+        <a href="lookbook.html">Lookbook</a>
+        <a href="journal.html">Journal</a>
+        <a href="our-story.html">Our Story</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Customer Care</h4>
+        <a href="contact.html">Contact</a>
+        <a href="faq.html">FAQs</a>
+        <a href="shipping.html">Shipping</a>
+        <a href="returns.html">Returns</a>
+        <a href="size-guide.html">Size Guide</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>My Account</h4>
+        <a href="account.html">Sign In</a>
+        <a href="orders.html">My Orders</a>
+        <a href="addresses.html">My Addresses</a>
+        <a href="wishlist.html">Wishlist</a>
+        <a href="payment-methods.html">Payment Methods</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Legal</h4>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms & Conditions</a>
+        <a href="accessibility.html">Accessibility</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="current-year"></span> FOCUS ON GOD APPAREL. All rights reserved.</p>
+      <p>Built on faith. Designed with purpose.</p>
+    </div>
+  </footer>
+
+  <script src="js/translations.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    document.getElementById("current-year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
