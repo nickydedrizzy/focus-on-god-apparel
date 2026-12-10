@@ -1,0 +1,724 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="Explore the FOCUS ON GOD APPAREL fit and sizing guide. Learn how to measure yourself and choose your preferred garment fit.">
+    <title>Fit & Inclusive Sizing | FOCUS ON GOD APPAREL</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .fit-page {
+            min-height: 100vh;
+            background: #080808;
+            color: #fff;
+        }
+
+        .fit-hero {
+            min-height: 390px;
+            padding: 75px 8%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background:
+                linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.9)),
+                url("assets/fit-hero.jpg") center/cover no-repeat,
+                #171717;
+            border-bottom: 1px solid #292929;
+        }
+
+        .fit-hero span,
+        .fit-label {
+            color: #d71920;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .fit-hero h1 {
+            max-width: 850px;
+            font-size: clamp(37px, 7vw, 72px);
+            line-height: 1.05;
+            text-transform: uppercase;
+            margin: 18px 0;
+        }
+
+        .fit-hero p {
+            max-width: 620px;
+            color: #bbb;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        .fit-hero a {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 15px 25px;
+            background: #d71920;
+            color: #fff;
+            text-decoration: none;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .fit-container {
+            width: min(1050px, 90%);
+            margin: 75px auto 100px;
+        }
+
+        .fit-intro {
+            max-width: 760px;
+            text-align: center;
+            margin: 0 auto 65px;
+        }
+
+        .fit-intro h2 {
+            font-size: 25px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .fit-intro p {
+            color: #999;
+            font-size: 12px;
+            line-height: 2;
+        }
+
+        .fit-section {
+            margin-bottom: 75px;
+        }
+
+        .fit-heading {
+            margin-bottom: 28px;
+        }
+
+        .fit-heading span {
+            color: #d71920;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .fit-heading h2 {
+            font-size: 24px;
+            text-transform: uppercase;
+            margin-top: 12px;
+        }
+
+        .fit-heading p {
+            max-width: 700px;
+            color: #999;
+            font-size: 12px;
+            line-height: 1.9;
+            margin-top: 12px;
+        }
+
+        .fit-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .fit-card {
+            background: #101010;
+            border: 1px solid #292929;
+            overflow: hidden;
+        }
+
+        .fit-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .fit-card-content {
+            padding: 23px;
+        }
+
+        .fit-card-content span {
+            color: #d71920;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .fit-card-content h3 {
+            font-size: 15px;
+            text-transform: uppercase;
+            margin: 12px 0;
+        }
+
+        .fit-card-content p {
+            color: #999;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        .measurement-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .measurement-image {
+            min-height: 360px;
+            background:
+                url("assets/fit-measurement.jpg") center/cover no-repeat,
+                #171717;
+            border: 1px solid #292929;
+        }
+
+        .measurement-steps {
+            display: grid;
+            gap: 17px;
+        }
+
+        .measurement-step {
+            display: flex;
+            gap: 16px;
+            padding-bottom: 17px;
+            border-bottom: 1px solid #292929;
+        }
+
+        .measurement-number {
+            min-width: 32px;
+            height: 32px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #d71920;
+            font-size: 11px;
+        }
+
+        .measurement-step h3 {
+            font-size: 12px;
+            text-transform: uppercase;
+            margin-bottom: 7px;
+        }
+
+        .measurement-step p {
+            color: #999;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .fit-table-wrapper {
+            overflow-x: auto;
+            border: 1px solid #292929;
+        }
+
+        .fit-table {
+            width: 100%;
+            min-width: 500px;
+            border-collapse: collapse;
+            background: #101010;
+        }
+
+        .fit-table th,
+        .fit-table td {
+            padding: 17px;
+            border-bottom: 1px solid #292929;
+            text-align: left;
+            font-size: 11px;
+        }
+
+        .fit-table th {
+            background: #181818;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .fit-table td {
+            color: #999;
+        }
+
+        .fit-table td:first-child {
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .fit-note {
+            margin-top: 18px;
+            padding: 20px;
+            background: #180d0d;
+            border: 1px solid #5b2929;
+            color: #d6baba;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        .fit-help {
+            padding: 38px;
+            background:
+                linear-gradient(rgba(0,0,0,.7), rgba(0,0,0,.88)),
+                url("assets/fit-banner.jpg") center/cover no-repeat,
+                #171717;
+            border: 1px solid #292929;
+            text-align: center;
+        }
+
+        .fit-help h2 {
+            font-size: 25px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .fit-help p {
+            max-width: 650px;
+            margin: 0 auto;
+            color: #bbb;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        .fit-help a {
+            display: inline-block;
+            margin-top: 23px;
+            padding: 15px 25px;
+            background: #d71920;
+            color: #fff;
+            text-decoration: none;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 800px) {
+            .fit-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .measurement-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .measurement-image {
+                min-height: 280px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .fit-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .fit-hero {
+                min-height: 320px;
+                padding: 55px 6%;
+            }
+
+            .fit-help {
+                padding: 28px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="fit-page">
+
+        <header class="site-header">
+            <div class="logo">
+                <a href="home.html">FOCUS <span>ON GOD</span></a>
+            </div>
+
+            <nav class="main-nav">
+                <a href="home.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="collections.html">Collections</a>
+                <a href="lookbook.html">Lookbook</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="wishlist.html">Wishlist</a>
+                <a href="cart.html">Cart</a>
+                <a href="profile.html">My Account</a>
+            </div>
+        </header>
+
+        <section class="fit-hero">
+            <span>Find Your Fit</span>
+            <h1>Wear It Your Way.</h1>
+
+            <p>
+                Your fit should reflect your style.
+                Discover how to measure yourself, understand
+                garment proportions and choose the fit that
+                feels right for you.
+            </p>
+
+            <a href="#measurements">Find Your Measurements</a>
+        </section>
+
+        <main class="fit-container">
+
+            <section class="fit-intro">
+                <h2>Style Has No Single Shape.</h2>
+
+                <p>
+                    Whether you prefer a relaxed silhouette,
+                    a structured appearance or a more oversized
+                    streetwear look, our goal is to help you
+                    make an informed sizing choice.
+                </p>
+            </section>
+
+            <section class="fit-section">
+
+                <div class="fit-heading">
+                    <span>01 / Understand the Fit</span>
+                    <h2>Choose Your Silhouette.</h2>
+                    <p>
+                        These descriptions explain common
+                        clothing silhouettes. Actual product
+                        fits will be identified on individual
+                        product pages once confirmed.
+                    </p>
+                </div>
+
+                <div class="fit-grid">
+
+                    <article class="fit-card">
+                        <img
+                            src="assets/fit-regular.jpg"
+                            alt="Regular-fit streetwear outfit"
+                            loading="lazy"
+                        >
+
+                        <div class="fit-card-content">
+                            <span>Classic</span>
+                            <h3>Regular Fit</h3>
+                            <p>
+                                A balanced silhouette designed
+                                to follow the body's natural
+                                shape without being excessively
+                                tight or oversized.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="fit-card">
+                        <img
+                            src="assets/fit-relaxed.jpg"
+                            alt="Relaxed-fit streetwear outfit"
+                            loading="lazy"
+                        >
+
+                        <div class="fit-card-content">
+                            <span>Everyday Comfort</span>
+                            <h3>Relaxed Fit</h3>
+                            <p>
+                                A roomier silhouette that offers
+                                additional space through the body
+                                while maintaining a comfortable
+                                appearance.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="fit-card">
+                        <img
+                            src="assets/fit-oversized.jpg"
+                            alt="Oversized streetwear outfit"
+                            loading="lazy"
+                        >
+
+                        <div class="fit-card-content">
+                            <span>Streetwear</span>
+                            <h3>Oversized Fit</h3>
+                            <p>
+                                A deliberately loose silhouette
+                                with additional volume for a
+                                more expressive streetwear look.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <section class="fit-section" id="measurements">
+
+                <div class="fit-heading">
+                    <span>02 / Measure Yourself</span>
+                    <h2>Know Your Measurements.</h2>
+                    <p>
+                        Use a flexible measuring tape and take
+                        measurements over light clothing.
+                        Keep the tape comfortably fitted without
+                        pulling it too tightly.
+                    </p>
+                </div>
+
+                <div class="measurement-layout">
+
+                    <div
+                        class="measurement-image"
+                        role="img"
+                        aria-label="Garment measurement reference image"
+                    ></div>
+
+                    <div class="measurement-steps">
+
+                        <div class="measurement-step">
+                            <div class="measurement-number">01</div>
+                            <div>
+                                <h3>Chest</h3>
+                                <p>
+                                    Measure around the fullest
+                                    part of your chest, keeping
+                                    the tape level.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="measurement-step">
+                            <div class="measurement-number">02</div>
+                            <div>
+                                <h3>Shoulders</h3>
+                                <p>
+                                    Measure across the back
+                                    from one shoulder point
+                                    to the other.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="measurement-step">
+                            <div class="measurement-number">03</div>
+                            <div>
+                                <h3>Waist</h3>
+                                <p>
+                                    Measure around your natural
+                                    waistline without compressing
+                                    your body.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="measurement-step">
+                            <div class="measurement-number">04</div>
+                            <div>
+                                <h3>Hips</h3>
+                                <p>
+                                    Measure around the fullest
+                                    part of your hips while
+                                    keeping the tape level.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="measurement-step">
+                            <div class="measurement-number">05</div>
+                            <div>
+                                <h3>Inseam</h3>
+                                <p>
+                                    Measure from the top of
+                                    your inner thigh down to
+                                    your preferred trouser
+                                    length.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="fit-section">
+
+                <div class="fit-heading">
+                    <span>03 / Size Reference</span>
+                    <h2>Our Sizing Information.</h2>
+                    <p>
+                        We are working towards providing
+                        accurate garment-specific measurements
+                        for every collection.
+                    </p>
+                </div>
+
+                <div class="fit-table-wrapper">
+                    <table class="fit-table">
+                        <thead>
+                            <tr>
+                                <th>Size</th>
+                                <th>T-Shirt</th>
+                                <th>Hoodie</th>
+                                <th>Bottoms</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>XS</td>
+                                <td>To be confirmed</td>
+                                <td>To be confirmed</td>
+                                <td>To be confirmed</td>
+                            </tr>
+
+                            <tr>
+                                <td>S</td>
+                                <td>To be confirmed</td>
+                                <td>To be confirmed</td>
+                                <td>To be confirmed</td>
+                            </tr>
+
+                            <tr>
+                                <td>M</td>
+                                <td>To be confirmed</td>
+                                <td>To be confirmed</td>
+                                <td>To be confirmed</td>
+                            </tr>
+
+                            <tr>
+                                <td>L</td>
+                                <td>To be confirmed</td>
+                                <td>To be confirmed</td>
+                                <td>To be confirmed</td>
+                            </tr>
+
+                            <tr>
+                                <td>XL</td>
+                                <td>To be confirmed</td>
+                                <td>To be confirmed</td>
+                                <td>To be confirmed</td>
+                            </tr>
+
+                            <tr>
+                                <td>XXL</td>
+                                <td>To be confirmed</td>
+                                <td>To be confirmed</td>
+                                <td>To be confirmed</td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="fit-note">
+                    <strong>Please note:</strong>
+                    These are size categories, not confirmed
+                    garment measurements. Actual chest,
+                    shoulder, length, waist and inseam
+                    measurements must be obtained from the
+                    finished products and suppliers before
+                    publishing a final size chart.
+                </div>
+
+            </section>
+
+            <section class="fit-section">
+
+                <div class="fit-heading">
+                    <span>04 / Helpful Advice</span>
+                    <h2>Before You Place Your Order.</h2>
+                </div>
+
+                <div class="fit-grid">
+
+                    <article class="fit-card">
+                        <div class="fit-card-content">
+                            <span>Tip 01</span>
+                            <h3>Compare a Garment You Own.</h3>
+                            <p>
+                                Measure a similar garment that
+                                already fits you comfortably.
+                                Compare its dimensions with
+                                the product measurements once
+                                they are available.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="fit-card">
+                        <div class="fit-card-content">
+                            <span>Tip 02</span>
+                            <h3>Consider Your Preferred Look.</h3>
+                            <p>
+                                Think about whether you prefer
+                                a closer fit or additional room
+                                before selecting your size.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="fit-card">
+                        <div class="fit-card-content">
+                            <span>Tip 03</span>
+                            <h3>Check Each Product.</h3>
+                            <p>
+                                Different garments and fabrics
+                                may fit differently. Always
+                                check the individual product's
+                                sizing information.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <section class="fit-help">
+                <h2>Still Unsure About Your Size?</h2>
+
+                <p>
+                    We would rather help you make the right
+                    choice than leave you guessing. Contact
+                    our team before placing your order.
+                </p>
+
+                <a href="contact.html">Get Sizing Assistance</a>
+            </section>
+
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-brand">
+                <h2>FOCUS ON GOD</h2>
+                <p>Wear your faith boldly. Walk your purpose.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="shop.html">Shop</a>
+                <a href="collections.html">Collections</a>
+                <a href="size-guide.html">Size Guide</a>
+                <a href="care-guide.html">Care Guide</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="journal.html">Journal</a>
+                <a href="contact.html">Contact</a>
+                <a href="faq.html">FAQs</a>
+                <a href="shipping.html">Shipping</a>
+                <a href="returns.html">Returns</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms & Conditions</a>
+            </div>
+
+            <p class="copyright">
+                © 2026 FOCUS ON GOD APPAREL. ALL RIGHTS RESERVED.
+            </p>
+        </footer>
+
+    </div>
+
+    <script src="js/translations.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
