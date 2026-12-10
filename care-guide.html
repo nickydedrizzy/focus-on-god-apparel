@@ -1,0 +1,622 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="Learn how to care for your FOCUS ON GOD APPAREL garments and keep them looking their best.">
+    <title>Garment Care Guide | FOCUS ON GOD APPAREL</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .care-page {
+            min-height: 100vh;
+            background: #080808;
+            color: #fff;
+        }
+
+        .care-hero {
+            min-height: 390px;
+            padding: 85px 8%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            background:
+                linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.85)),
+                url("assets/care-hero.jpg") center/cover no-repeat,
+                #171717;
+            border-bottom: 1px solid #292929;
+        }
+
+        .care-eyebrow {
+            color: #d71920;
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .care-hero h1 {
+            font-size: clamp(38px, 6vw, 72px);
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            margin: 18px 0;
+        }
+
+        .care-hero p {
+            max-width: 650px;
+            margin: 0 auto;
+            color: #bbb;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .care-container {
+            width: min(1050px, 90%);
+            margin: 70px auto 100px;
+        }
+
+        .care-intro {
+            max-width: 720px;
+            text-align: center;
+            margin: 0 auto 55px;
+        }
+
+        .care-intro h2 {
+            font-size: 23px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .care-intro p {
+            color: #888;
+            font-size: 12px;
+            line-height: 2;
+        }
+
+        .care-principles {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 75px;
+        }
+
+        .principle-card {
+            padding: 28px;
+            background: #101010;
+            border: 1px solid #292929;
+        }
+
+        .principle-number {
+            color: #d71920;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        .principle-card h3 {
+            font-size: 13px;
+            text-transform: uppercase;
+            margin: 16px 0 10px;
+        }
+
+        .principle-card p {
+            color: #888;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        .care-section {
+            margin-bottom: 70px;
+        }
+
+        .care-section-heading {
+            margin-bottom: 25px;
+        }
+
+        .care-section-heading span {
+            color: #d71920;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .care-section-heading h2 {
+            font-size: 23px;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+
+        .care-section-heading p {
+            color: #888;
+            font-size: 12px;
+            line-height: 1.9;
+            margin-top: 12px;
+        }
+
+        .care-steps {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .care-step {
+            display: flex;
+            gap: 18px;
+            padding: 24px;
+            background: #101010;
+            border: 1px solid #292929;
+        }
+
+        .care-step-icon {
+            min-width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #d71920;
+            color: #d71920;
+            font-size: 14px;
+        }
+
+        .care-step h3 {
+            font-size: 12px;
+            text-transform: uppercase;
+            margin-bottom: 9px;
+        }
+
+        .care-step p {
+            color: #888;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        .fabric-care {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .fabric-card {
+            padding: 30px;
+            background: #111;
+            border: 1px solid #292929;
+        }
+
+        .fabric-card h3 {
+            color: #fff;
+            font-size: 15px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .fabric-card p {
+            color: #888;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        .care-warning {
+            margin-top: 55px;
+            padding: 25px;
+            background: #180d0d;
+            border: 1px solid #5b2929;
+        }
+
+        .care-warning h3 {
+            color: #fff;
+            font-size: 13px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .care-warning p {
+            color: #d6baba;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        .care-cta {
+            margin-top: 65px;
+            padding: 55px 25px;
+            text-align: center;
+            background:
+                linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.85)),
+                url("assets/care-banner.jpg") center/cover no-repeat,
+                #171717;
+            border: 1px solid #292929;
+        }
+
+        .care-cta h2 {
+            font-size: clamp(23px, 4vw, 35px);
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .care-cta p {
+            color: #aaa;
+            font-size: 12px;
+            line-height: 1.9;
+            max-width: 550px;
+            margin: 0 auto 25px;
+        }
+
+        .care-cta a {
+            display: inline-block;
+            padding: 15px 25px;
+            background: #d71920;
+            color: #fff;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 10px;
+        }
+
+        @media (max-width: 750px) {
+            .care-principles {
+                grid-template-columns: 1fr;
+            }
+
+            .care-steps,
+            .fabric-care {
+                grid-template-columns: 1fr;
+            }
+
+            .care-hero {
+                min-height: 320px;
+                padding: 65px 6%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .care-step {
+                padding: 20px;
+            }
+
+            .care-container {
+                margin-top: 45px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="care-page">
+
+        <header class="site-header">
+            <div class="logo">
+                <a href="home.html">FOCUS <span>ON GOD</span></a>
+            </div>
+
+            <nav class="main-nav">
+                <a href="home.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="collections.html">Collections</a>
+                <a href="lookbook.html">Lookbook</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="wishlist.html">Wishlist</a>
+                <a href="cart.html">Cart</a>
+                <a href="profile.html">My Account</a>
+            </div>
+        </header>
+
+        <section class="care-hero">
+            <span class="care-eyebrow">Care for what you wear</span>
+
+            <h1>Made to Last.</h1>
+
+            <p>
+                Your clothing carries more than a design.
+                Give every piece the attention it deserves and
+                keep your favourite garments looking their best.
+            </p>
+        </section>
+
+        <main class="care-container">
+
+            <section class="care-intro">
+                <h2>Wear It. Care For It. Keep It.</h2>
+
+                <p>
+                    Proper garment care can help preserve fabric quality,
+                    colour and printed designs. Always check the individual
+                    garment's care label first, as instructions can vary
+                    depending on its material and construction.
+                </p>
+            </section>
+
+            <section class="care-principles">
+
+                <article class="principle-card">
+                    <span class="principle-number">01 / PROTECT</span>
+                    <h3>Protect the Fabric</h3>
+                    <p>
+                        Follow the garment's care label and avoid
+                        unnecessary heat or harsh treatment.
+                    </p>
+                </article>
+
+                <article class="principle-card">
+                    <span class="principle-number">02 / PRESERVE</span>
+                    <h3>Preserve the Design</h3>
+                    <p>
+                        Turn printed garments inside out before washing
+                        when the care instructions allow it.
+                    </p>
+                </article>
+
+                <article class="principle-card">
+                    <span class="principle-number">03 / MAINTAIN</span>
+                    <h3>Maintain the Fit</h3>
+                    <p>
+                        Avoid excessive heat during washing and drying
+                        to help reduce unwanted shrinkage.
+                    </p>
+                </article>
+
+            </section>
+
+            <section class="care-section">
+
+                <div class="care-section-heading">
+                    <span>01 / Washing</span>
+                    <h2>Wash With Care.</h2>
+                    <p>
+                        A little attention during washing can make
+                        a difference to the life of your apparel.
+                    </p>
+                </div>
+
+                <div class="care-steps">
+
+                    <article class="care-step">
+                        <div class="care-step-icon">01</div>
+                        <div>
+                            <h3>Turn Inside Out</h3>
+                            <p>
+                                Turn printed garments inside out before
+                                washing to reduce direct friction on
+                                the design.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="care-step">
+                        <div class="care-step-icon">02</div>
+                        <div>
+                            <h3>Separate Colours</h3>
+                            <p>
+                                Separate dark, light and coloured clothing
+                                to help prevent unwanted colour transfer.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="care-step">
+                        <div class="care-step-icon">03</div>
+                        <div>
+                            <h3>Use Gentle Detergent</h3>
+                            <p>
+                                Choose a suitable detergent and avoid
+                                harsh cleaning products that could
+                                affect the fabric or print.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="care-step">
+                        <div class="care-step-icon">04</div>
+                        <div>
+                            <h3>Choose the Right Cycle</h3>
+                            <p>
+                                Follow the garment label. A gentle
+                                washing cycle may be suitable for
+                                delicate or printed pieces.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <section class="care-section">
+
+                <div class="care-section-heading">
+                    <span>02 / Drying</span>
+                    <h2>Dry Naturally.</h2>
+                    <p>
+                        Drying methods can affect the shape, fit
+                        and overall appearance of your garments.
+                    </p>
+                </div>
+
+                <div class="care-steps">
+
+                    <article class="care-step">
+                        <div class="care-step-icon">01</div>
+                        <div>
+                            <h3>Air Dry When Suitable</h3>
+                            <p>
+                                Air drying can help reduce unnecessary
+                                heat exposure. Follow the garment label
+                                for the recommended method.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="care-step">
+                        <div class="care-step-icon">02</div>
+                        <div>
+                            <h3>Avoid Excessive Heat</h3>
+                            <p>
+                                High temperatures can contribute to
+                                shrinkage or damage. Only use a dryer
+                                if the care label permits it.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <section class="care-section">
+
+                <div class="care-section-heading">
+                    <span>03 / Ironing</span>
+                    <h2>Handle the Details.</h2>
+                    <p>
+                        Take extra care when ironing garments with
+                        printed or decorated designs.
+                    </p>
+                </div>
+
+                <div class="care-steps">
+
+                    <article class="care-step">
+                        <div class="care-step-icon">01</div>
+                        <div>
+                            <h3>Check the Heat Setting</h3>
+                            <p>
+                                Use only the temperature permitted
+                                by the garment's care label.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="care-step">
+                        <div class="care-step-icon">02</div>
+                        <div>
+                            <h3>Protect Printed Areas</h3>
+                            <p>
+                                Never place a hot iron directly on
+                                a printed design unless the garment's
+                                specific care instructions allow it.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <section class="care-section">
+
+                <div class="care-section-heading">
+                    <span>04 / Fabric Care</span>
+                    <h2>Different Pieces. Different Care.</h2>
+                    <p>
+                        Our collections may use different fabrics
+                        and construction methods. Always prioritise
+                        the care label on the individual item.
+                    </p>
+                </div>
+
+                <div class="fabric-care">
+
+                    <article class="fabric-card">
+                        <h3>T-Shirts</h3>
+                        <p>
+                            Turn printed T-shirts inside out when washing
+                            if permitted. Separate colours, use an
+                            appropriate wash cycle and avoid direct
+                            ironing on printed areas.
+                        </p>
+                    </article>
+
+                    <article class="fabric-card">
+                        <h3>Hoodies</h3>
+                        <p>
+                            Check the fabric composition and care label
+                            before washing. Avoid unnecessary high heat
+                            and take care when drying to help preserve
+                            the garment's shape.
+                        </p>
+                    </article>
+
+                    <article class="fabric-card">
+                        <h3>Track Pants & Bottoms</h3>
+                        <p>
+                            Follow the specific material instructions.
+                            Pay attention to elasticated waistbands,
+                            drawstrings and printed details.
+                        </p>
+                    </article>
+
+                    <article class="fabric-card">
+                        <h3>Accessories</h3>
+                        <p>
+                            Cleaning requirements vary by material.
+                            Follow the manufacturer's instructions
+                            and avoid soaking or harsh chemicals
+                            unless permitted.
+                        </p>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <div class="care-warning">
+                <h3>Important Garment Care Notice</h3>
+                <p>
+                    These are general garment-care recommendations,
+                    not confirmed washing specifications for every
+                    FOCUS ON GOD APPAREL product. The actual care label
+                    and supplier instructions take priority. Product-specific
+                    washing temperatures, drying methods and ironing
+                    requirements must be verified before publication.
+                </p>
+            </div>
+
+            <section class="care-cta">
+                <h2>Wear Your Faith Boldly.</h2>
+                <p>
+                    Take care of what you wear. Carry the message
+                    with confidence.
+                </p>
+
+                <a href="shop.html">Explore The Collection</a>
+            </section>
+
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-brand">
+                <h2>FOCUS ON GOD</h2>
+                <p>Wear your faith boldly. Walk your purpose.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="shop.html">Shop</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+                <a href="faq.html">FAQs</a>
+                <a href="size-guide.html">Size Guide</a>
+                <a href="shipping.html">Shipping</a>
+                <a href="returns.html">Returns</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms & Conditions</a>
+            </div>
+
+            <p class="copyright">
+                © 2026 FOCUS ON GOD APPAREL. ALL RIGHTS RESERVED.
+            </p>
+        </footer>
+
+    </div>
+
+    <script src="js/translations.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
