@@ -1,0 +1,547 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="Discover FOCUS ON GOD membership, exclusive access, rewards and member benefits.">
+    <title>Membership | FOCUS ON GOD APPAREL</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .membership-page {
+            min-height: 100vh;
+            background: #080808;
+            color: #fff;
+        }
+
+        .membership-hero {
+            min-height: 540px;
+            padding: 100px 8%;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(90deg, rgba(0,0,0,.95), rgba(0,0,0,.65), rgba(0,0,0,.35)),
+                linear-gradient(135deg, #250909, #080808 70%);
+            border-bottom: 1px solid #222;
+        }
+
+        .membership-hero-content {
+            max-width: 750px;
+        }
+
+        .eyebrow {
+            color: #d71920;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+
+        .membership-hero h1 {
+            font-size: clamp(42px, 7vw, 88px);
+            line-height: 1;
+            text-transform: uppercase;
+            letter-spacing: -3px;
+            margin: 20px 0;
+        }
+
+        .membership-hero h1 span {
+            color: #d71920;
+        }
+
+        .membership-hero p {
+            color: #bbb;
+            max-width: 600px;
+            line-height: 1.9;
+            margin-bottom: 30px;
+        }
+
+        .primary-button {
+            display: inline-block;
+            padding: 16px 27px;
+            background: #d71920;
+            color: #fff;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 11px;
+            border: 1px solid #d71920;
+            transition: .3s;
+        }
+
+        .primary-button:hover {
+            background: transparent;
+        }
+
+        .membership-container {
+            width: min(1150px, 88%);
+            margin: 80px auto 100px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(28px, 4vw, 43px);
+            text-transform: uppercase;
+            margin: 12px 0;
+        }
+
+        .section-heading p {
+            color: #999;
+            line-height: 1.8;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .benefit-card {
+            padding: 35px 25px;
+            background: #101010;
+            border: 1px solid #292929;
+            transition: .3s;
+        }
+
+        .benefit-card:hover {
+            border-color: #d71920;
+            transform: translateY(-5px);
+        }
+
+        .benefit-icon {
+            font-size: 30px;
+            color: #d71920;
+            margin-bottom: 22px;
+        }
+
+        .benefit-card h3 {
+            text-transform: uppercase;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        .benefit-card p {
+            color: #999;
+            line-height: 1.8;
+            font-size: 13px;
+        }
+
+        .membership-card-section {
+            margin-top: 100px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .membership-card-copy h2 {
+            font-size: clamp(30px, 4vw, 48px);
+            text-transform: uppercase;
+            margin: 15px 0;
+        }
+
+        .membership-card-copy p {
+            color: #999;
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        .digital-card {
+            position: relative;
+            min-height: 300px;
+            padding: 35px;
+            background:
+                radial-gradient(circle at 90% 10%, rgba(215,25,32,.3), transparent 40%),
+                linear-gradient(135deg, #1b1b1b, #050505);
+            border: 1px solid #5a2929;
+            box-shadow: 0 20px 60px rgba(0,0,0,.5);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+
+        .digital-card::after {
+            content: "FOG";
+            position: absolute;
+            right: -15px;
+            bottom: -40px;
+            font-size: 130px;
+            font-weight: 900;
+            color: rgba(255,255,255,.035);
+            pointer-events: none;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .card-brand {
+            font-size: 17px;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .card-brand span {
+            color: #d71920;
+        }
+
+        .card-tier {
+            color: #d71920;
+            border: 1px solid #64272a;
+            padding: 7px 12px;
+            font-size: 9px;
+            letter-spacing: 2px;
+        }
+
+        .card-middle {
+            margin-top: 35px;
+        }
+
+        .card-middle small {
+            color: #888;
+            font-size: 9px;
+            letter-spacing: 2px;
+        }
+
+        .card-middle h3 {
+            font-size: 23px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 10px;
+        }
+
+        .card-bottom {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            align-items: flex-end;
+            margin-top: 35px;
+        }
+
+        .card-bottom p {
+            color: #888;
+            font-size: 9px;
+            letter-spacing: 1px;
+        }
+
+        .card-bottom strong {
+            display: block;
+            color: #fff;
+            margin-top: 6px;
+            font-size: 11px;
+        }
+
+        .rewards-section {
+            margin-top: 100px;
+            padding: 60px 35px;
+            background: linear-gradient(120deg, #160909, #101010);
+            border: 1px solid #3a2020;
+            text-align: center;
+        }
+
+        .rewards-section h2 {
+            text-transform: uppercase;
+            font-size: clamp(28px, 4vw, 42px);
+            margin: 15px 0;
+        }
+
+        .rewards-section p {
+            color: #aaa;
+            line-height: 1.9;
+            max-width: 650px;
+            margin: 0 auto 25px;
+        }
+
+        .membership-notice {
+            margin-top: 35px;
+            padding: 20px;
+            border: 1px solid #5b2929;
+            background: #180d0d;
+            color: #d6baba;
+            font-size: 12px;
+            line-height: 1.8;
+            text-align: left;
+        }
+
+        .membership-notice strong {
+            color: #fff;
+        }
+
+        @media (max-width: 850px) {
+            .benefits-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .membership-card-section {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .membership-hero {
+                padding: 80px 6%;
+                min-height: 480px;
+            }
+
+            .membership-container {
+                width: 90%;
+                margin-top: 55px;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .digital-card {
+                min-height: 270px;
+                padding: 25px;
+            }
+
+            .rewards-section {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="membership-page">
+
+        <header class="site-header">
+            <div class="logo">
+                <a href="home.html">FOCUS <span>ON GOD</span></a>
+            </div>
+
+            <nav class="main-nav">
+                <a href="home.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="collections.html">Collections</a>
+                <a href="lookbook.html">Lookbook</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="wishlist.html">Wishlist</a>
+                <a href="cart.html">Cart</a>
+                <a href="profile.html">My Account</a>
+            </div>
+        </header>
+
+        <section class="membership-hero">
+            <div class="membership-hero-content">
+                <span class="eyebrow">More Than Apparel. A Community.</span>
+
+                <h1>
+                    Beyond The
+                    <span>Clothing.</span>
+                </h1>
+
+                <p>
+                    Become part of something bigger.
+                    Join the FOCUS ON GOD community and be closer to
+                    exclusive collections, brand experiences and future rewards.
+                </p>
+
+                <a href="account.html" class="primary-button">
+                    Become A Member
+                </a>
+            </div>
+        </section>
+
+        <main class="membership-container">
+
+            <section>
+                <div class="section-heading">
+                    <span class="eyebrow">The Experience</span>
+                    <h2>Membership Benefits</h2>
+                    <p>
+                        A closer connection to the brand, the community
+                        and everything we are building.
+                    </p>
+                </div>
+
+                <div class="benefits-grid">
+
+                    <article class="benefit-card">
+                        <div class="benefit-icon">✦</div>
+                        <h3>Exclusive Access</h3>
+                        <p>
+                            Get access to selected releases and special
+                            collection announcements before wider launches.
+                        </p>
+                    </article>
+
+                    <article class="benefit-card">
+                        <div class="benefit-icon">◇</div>
+                        <h3>Member Rewards</h3>
+                        <p>
+                            A future rewards programme designed to recognise
+                            and appreciate your continued support.
+                        </p>
+                    </article>
+
+                    <article class="benefit-card">
+                        <div class="benefit-icon">♡</div>
+                        <h3>Community</h3>
+                        <p>
+                            Stay connected to a community built around faith,
+                            purpose, identity and expression.
+                        </p>
+                    </article>
+
+                    <article class="benefit-card">
+                        <div class="benefit-icon">✧</div>
+                        <h3>Special Offers</h3>
+                        <p>
+                            Receive selected member-only promotions and
+                            announcements when available.
+                        </p>
+                    </article>
+
+                    <article class="benefit-card">
+                        <div class="benefit-icon">▣</div>
+                        <h3>Digital Membership</h3>
+                        <p>
+                            A dedicated digital membership identity
+                            connected to your customer account.
+                        </p>
+                    </article>
+
+                    <article class="benefit-card">
+                        <div class="benefit-icon">∞</div>
+                        <h3>Early Announcements</h3>
+                        <p>
+                            Be among the first to hear about upcoming
+                            campaigns, events and brand developments.
+                        </p>
+                    </article>
+
+                </div>
+            </section>
+
+            <section class="membership-card-section">
+
+                <div class="membership-card-copy">
+                    <span class="eyebrow">Your Identity. Your Community.</span>
+                    <h2>The Digital Membership Card</h2>
+
+                    <p>
+                        Your membership card will represent your connection
+                        to FOCUS ON GOD APPAREL. Once the membership system
+                        is activated, each registered member can have a
+                        personalised digital card.
+                    </p>
+
+                    <p>
+                        Your card can eventually display your membership
+                        number, membership level and available rewards.
+                    </p>
+
+                    <a href="account.html" class="primary-button">
+                        Create Your Account
+                    </a>
+                </div>
+
+                <div class="digital-card">
+                    <div class="card-top">
+                        <div class="card-brand">
+                            FOCUS <span>ON GOD</span>
+                        </div>
+
+                        <div class="card-tier">MEMBER</div>
+                    </div>
+
+                    <div class="card-middle">
+                        <small>MEMBERSHIP IDENTITY</small>
+                        <h3>I AM A CHILD OF GOD</h3>
+                    </div>
+
+                    <div class="card-bottom">
+                        <div>
+                            <p>MEMBER NAME</p>
+                            <strong>YOUR NAME HERE</strong>
+                        </div>
+
+                        <div>
+                            <p>MEMBERSHIP NUMBER</p>
+                            <strong>AVAILABLE AFTER REGISTRATION</strong>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="rewards-section">
+                <span class="eyebrow">Something Is Coming</span>
+                <h2>The Rewards Experience</h2>
+
+                <p>
+                    We are building a rewards experience that goes beyond
+                    transactions. As the brand grows, we want our community
+                    to grow with us. Stay connected for future programme
+                    announcements.
+                </p>
+
+                <a href="account.html" class="primary-button">
+                    Join The Community
+                </a>
+            </section>
+
+            <div class="membership-notice">
+                <strong>Membership programme status:</strong>
+                <br>
+                This page introduces the planned membership experience.
+                Membership registration, digital card generation, reward
+                points, exclusive pricing and member-only access are not
+                active yet. These features will require a connected
+                customer database and membership system. Benefits and
+                programme rules will be confirmed before launch.
+            </div>
+
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-brand">
+                <h2>FOCUS ON GOD</h2>
+                <p>Wear your faith boldly. Walk your purpose.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="shop.html">Shop</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+                <a href="faq.html">FAQs</a>
+                <a href="shipping.html">Shipping</a>
+                <a href="returns.html">Returns</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms & Conditions</a>
+            </div>
+
+            <p class="copyright">
+                © 2026 FOCUS ON GOD APPAREL. ALL RIGHTS RESERVED.
+            </p>
+        </footer>
+
+    </div>
+
+    <script src="js/translations.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
