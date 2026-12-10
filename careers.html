@@ -1,0 +1,734 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="Explore career and collaboration opportunities with FOCUS ON GOD APPAREL.">
+    <title>Careers | FOCUS ON GOD APPAREL</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .careers-page {
+            min-height: 100vh;
+            background: #080808;
+            color: #fff;
+        }
+
+        .careers-hero {
+            min-height: 440px;
+            padding: 85px 8%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background:
+                linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.88)),
+                url("assets/careers-hero.jpg") center/cover no-repeat,
+                #171717;
+            border-bottom: 1px solid #292929;
+        }
+
+        .careers-eyebrow {
+            color: #d71920;
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .careers-hero h1 {
+            max-width: 850px;
+            font-size: clamp(38px, 7vw, 78px);
+            letter-spacing: -2px;
+            text-transform: uppercase;
+            margin: 18px 0;
+        }
+
+        .careers-hero p {
+            max-width: 650px;
+            color: #bbb;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .careers-hero a {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 16px 28px;
+            background: #d71920;
+            border: 1px solid #d71920;
+            color: #fff;
+            text-decoration: none;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: .3s;
+        }
+
+        .careers-hero a:hover {
+            background: transparent;
+        }
+
+        .careers-container {
+            width: min(1100px, 90%);
+            margin: 75px auto 100px;
+        }
+
+        .careers-intro {
+            max-width: 760px;
+            margin: 0 auto 70px;
+            text-align: center;
+        }
+
+        .careers-intro h2 {
+            font-size: 25px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .careers-intro p {
+            color: #888;
+            font-size: 12px;
+            line-height: 2;
+        }
+
+        .careers-heading {
+            margin-bottom: 30px;
+        }
+
+        .careers-heading span {
+            color: #d71920;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .careers-heading h2 {
+            font-size: 25px;
+            text-transform: uppercase;
+            margin-top: 12px;
+        }
+
+        .careers-heading p {
+            max-width: 650px;
+            color: #888;
+            font-size: 12px;
+            line-height: 1.9;
+            margin-top: 12px;
+        }
+
+        .careers-departments {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 80px;
+        }
+
+        .department-card {
+            min-height: 180px;
+            padding: 28px;
+            background: #101010;
+            border: 1px solid #292929;
+            transition: .3s;
+        }
+
+        .department-card:hover {
+            border-color: #d71920;
+            transform: translateY(-4px);
+        }
+
+        .department-card span {
+            color: #d71920;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        .department-card h3 {
+            font-size: 13px;
+            text-transform: uppercase;
+            margin: 18px 0 10px;
+        }
+
+        .department-card p {
+            color: #888;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        .careers-principles {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+            align-items: center;
+            margin-bottom: 85px;
+        }
+
+        .principles-image {
+            min-height: 370px;
+            background:
+                linear-gradient(rgba(0,0,0,.1), rgba(0,0,0,.2)),
+                url("assets/careers-team.jpg") center/cover no-repeat,
+                #171717;
+            border: 1px solid #292929;
+        }
+
+        .principles-content h2 {
+            font-size: 26px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .principles-content p {
+            color: #888;
+            font-size: 12px;
+            line-height: 2;
+            margin-bottom: 15px;
+        }
+
+        .careers-application {
+            padding: 40px;
+            background: #101010;
+            border: 1px solid #292929;
+        }
+
+        .careers-application h2 {
+            font-size: 22px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .careers-application > p {
+            color: #888;
+            font-size: 12px;
+            line-height: 1.9;
+            margin-bottom: 30px;
+        }
+
+        .career-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .career-field.full {
+            grid-column: 1 / -1;
+        }
+
+        .career-field label {
+            display: block;
+            color: #aaa;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .career-field input,
+        .career-field select,
+        .career-field textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 15px;
+            background: #080808;
+            border: 1px solid #333;
+            color: #fff;
+            outline: none;
+            font-family: inherit;
+            font-size: 12px;
+        }
+
+        .career-field input:focus,
+        .career-field select:focus,
+        .career-field textarea:focus {
+            border-color: #d71920;
+        }
+
+        .career-field textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .career-consent {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            color: #999;
+            font-size: 11px;
+            line-height: 1.8;
+            margin-top: 25px;
+        }
+
+        .career-consent input {
+            accent-color: #d71920;
+            margin-top: 3px;
+        }
+
+        .career-submit {
+            width: 100%;
+            margin-top: 28px;
+            padding: 17px;
+            background: #d71920;
+            border: 1px solid #d71920;
+            color: #fff;
+            cursor: pointer;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: .3s;
+        }
+
+        .career-submit:hover {
+            background: transparent;
+        }
+
+        .career-status {
+            display: none;
+            margin-top: 20px;
+            padding: 17px;
+            background: #180d0d;
+            border: 1px solid #5b2929;
+            color: #d6baba;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .career-notice {
+            margin-top: 25px;
+            padding: 20px;
+            background: #180d0d;
+            border: 1px solid #5b2929;
+            color: #d6baba;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        .careers-cta {
+            margin-top: 75px;
+            padding: 65px 25px;
+            text-align: center;
+            background:
+                linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.85)),
+                url("assets/careers-banner.jpg") center/cover no-repeat,
+                #171717;
+            border: 1px solid #292929;
+        }
+
+        .careers-cta h2 {
+            font-size: clamp(24px, 4vw, 38px);
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .careers-cta p {
+            max-width: 600px;
+            margin: auto;
+            color: #aaa;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        @media (max-width: 800px) {
+            .careers-departments {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .careers-principles {
+                grid-template-columns: 1fr;
+            }
+
+            .principles-image {
+                min-height: 280px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .careers-hero {
+                min-height: 350px;
+                padding: 65px 6%;
+            }
+
+            .careers-departments {
+                grid-template-columns: 1fr;
+            }
+
+            .career-form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .career-field.full {
+                grid-column: auto;
+            }
+
+            .careers-application {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="careers-page">
+
+        <header class="site-header">
+            <div class="logo">
+                <a href="home.html">FOCUS <span>ON GOD</span></a>
+            </div>
+
+            <nav class="main-nav">
+                <a href="home.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="collections.html">Collections</a>
+                <a href="lookbook.html">Lookbook</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="wishlist.html">Wishlist</a>
+                <a href="cart.html">Cart</a>
+                <a href="profile.html">My Account</a>
+            </div>
+        </header>
+
+        <section class="careers-hero">
+            <span class="careers-eyebrow">Build With Purpose</span>
+
+            <h1>Be Part of Something Greater.</h1>
+
+            <p>
+                Great brands are built by people with vision.
+                We are creating something beyond clothing,
+                and we believe the right people can help
+                take that vision further.
+            </p>
+
+            <a href="#opportunities">Explore Opportunities</a>
+        </section>
+
+        <main class="careers-container">
+
+            <section class="careers-intro">
+                <h2>More Than a Workplace.</h2>
+
+                <p>
+                    FOCUS ON GOD APPAREL is a faith-inspired
+                    streetwear brand with a vision that extends
+                    beyond fashion. We are interested in connecting
+                    with creative, driven and purpose-led individuals
+                    who want to contribute to meaningful work.
+                </p>
+            </section>
+
+            <section id="opportunities">
+
+                <div class="careers-heading">
+                    <span>Areas of Interest</span>
+                    <h2>Where Could You Contribute?</h2>
+                    <p>
+                        These are areas where future opportunities
+                        and collaborations may develop. They are
+                        not a list of currently confirmed vacancies.
+                    </p>
+                </div>
+
+                <div class="careers-departments">
+
+                    <article class="department-card">
+                        <span>01</span>
+                        <h3>Creative & Design</h3>
+                        <p>
+                            Fashion design, graphic design,
+                            photography, videography and
+                            visual storytelling.
+                        </p>
+                    </article>
+
+                    <article class="department-card">
+                        <span>02</span>
+                        <h3>Marketing & Media</h3>
+                        <p>
+                            Social media, content strategy,
+                            brand communication and
+                            digital marketing.
+                        </p>
+                    </article>
+
+                    <article class="department-card">
+                        <span>03</span>
+                        <h3>Business & Operations</h3>
+                        <p>
+                            Business development, administration,
+                            logistics, customer experience
+                            and operations.
+                        </p>
+                    </article>
+
+                    <article class="department-card">
+                        <span>04</span>
+                        <h3>Technology</h3>
+                        <p>
+                            Website development, e-commerce,
+                            digital systems and technology
+                            innovation.
+                        </p>
+                    </article>
+
+                    <article class="department-card">
+                        <span>05</span>
+                        <h3>Community & Partnerships</h3>
+                        <p>
+                            Community engagement, events,
+                            ambassador relationships and
+                            strategic collaborations.
+                        </p>
+                    </article>
+
+                    <article class="department-card">
+                        <span>06</span>
+                        <h3>Sales & Customer Experience</h3>
+                        <p>
+                            Customer relationships, retail,
+                            sales strategy and creating
+                            memorable brand experiences.
+                        </p>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <section class="careers-principles">
+
+                <div class="principles-image" role="img" aria-label="Creative brand environment"></div>
+
+                <div class="principles-content">
+                    <h2>We Value More Than a Résumé.</h2>
+
+                    <p>
+                        Skills matter. Experience matters.
+                        But so do character, curiosity,
+                        consistency and the willingness to grow.
+                    </p>
+
+                    <p>
+                        We welcome people with different backgrounds
+                        and levels of experience. Whether you are
+                        established in your field or developing
+                        your skills, we are interested in what
+                        you can bring to the vision.
+                    </p>
+
+                    <p>
+                        Our ambition is global, but our foundation
+                        remains rooted in purpose.
+                    </p>
+                </div>
+
+            </section>
+
+            <section class="careers-application" id="apply">
+
+                <h2>Introduce Yourself.</h2>
+
+                <p>
+                    Tell us about your skills, interests and
+                    the kind of contribution you would like
+                    to make to FOCUS ON GOD APPAREL.
+                </p>
+
+                <form id="careerForm">
+
+                    <div class="career-form-grid">
+
+                        <div class="career-field">
+                            <label for="careerName">Full Name</label>
+                            <input
+                                type="text"
+                                id="careerName"
+                                name="careerName"
+                                maxlength="100"
+                                placeholder="Your full name"
+                                required
+                            >
+                        </div>
+
+                        <div class="career-field">
+                            <label for="careerEmail">Email Address</label>
+                            <input
+                                type="email"
+                                id="careerEmail"
+                                name="careerEmail"
+                                placeholder="you@example.com"
+                                required
+                            >
+                        </div>
+
+                        <div class="career-field">
+                            <label for="careerLocation">Location</label>
+                            <input
+                                type="text"
+                                id="careerLocation"
+                                name="careerLocation"
+                                placeholder="City and country"
+                                required
+                            >
+                        </div>
+
+                        <div class="career-field">
+                            <label for="careerArea">Area of Interest</label>
+                            <select id="careerArea" name="careerArea" required>
+                                <option value="">Choose an area</option>
+                                <option value="Creative and Design">Creative & Design</option>
+                                <option value="Marketing and Media">Marketing & Media</option>
+                                <option value="Business and Operations">Business & Operations</option>
+                                <option value="Technology">Technology</option>
+                                <option value="Community and Partnerships">Community & Partnerships</option>
+                                <option value="Sales and Customer Experience">Sales & Customer Experience</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="career-field">
+                            <label for="careerExperience">Experience Level</label>
+                            <select id="careerExperience" name="careerExperience" required>
+                                <option value="">Choose experience level</option>
+                                <option value="Student or beginner">Student / Beginner</option>
+                                <option value="Some experience">Some Experience</option>
+                                <option value="Experienced">Experienced</option>
+                                <option value="Professional">Professional</option>
+                            </select>
+                        </div>
+
+                        <div class="career-field">
+                            <label for="portfolio">Portfolio or LinkedIn URL (Optional)</label>
+                            <input
+                                type="url"
+                                id="portfolio"
+                                name="portfolio"
+                                placeholder="https://"
+                            >
+                        </div>
+
+                        <div class="career-field full">
+                            <label for="careerSkills">Your Skills</label>
+                            <input
+                                type="text"
+                                id="careerSkills"
+                                name="careerSkills"
+                                maxlength="300"
+                                placeholder="List your relevant skills"
+                                required
+                            >
+                        </div>
+
+                        <div class="career-field full">
+                            <label for="careerMessage">Tell Us About Yourself</label>
+                            <textarea
+                                id="careerMessage"
+                                name="careerMessage"
+                                maxlength="1500"
+                                placeholder="What do you bring to the table? What interests you about our brand?"
+                                required
+                            ></textarea>
+                        </div>
+
+                    </div>
+
+                    <label class="career-consent">
+                        <input type="checkbox" id="careerConsent" required>
+                        <span>
+                            I confirm that the information provided is accurate
+                            and agree that FOCUS ON GOD APPAREL may contact me
+                            regarding potential opportunities.
+                        </span>
+                    </label>
+
+                    <button type="submit" class="career-submit">
+                        Submit Interest
+                    </button>
+
+                </form>
+
+                <div class="career-status" id="careerStatus" role="status"></div>
+
+                <div class="career-notice">
+                    <strong>Important:</strong>
+                    This is an expression-of-interest form, not an active
+                    job application system. No vacancies, employment offers
+                    or recruitment timelines are currently being promised
+                    through this page. The form does not send or store
+                    submissions until a backend service is connected.
+                </div>
+
+            </section>
+
+            <section class="careers-cta">
+                <h2>Purpose in Everything We Build.</h2>
+                <p>
+                    We are not simply building a clothing label.
+                    We are building a vision, a community and
+                    a message that deserves to travel further.
+                </p>
+            </section>
+
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-brand">
+                <h2>FOCUS ON GOD</h2>
+                <p>Wear your faith boldly. Walk your purpose.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="shop.html">Shop</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+                <a href="faq.html">FAQs</a>
+                <a href="affiliate.html">Ambassadors</a>
+                <a href="gift-cards.html">Gift Cards</a>
+                <a href="shipping.html">Shipping</a>
+                <a href="returns.html">Returns</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms & Conditions</a>
+            </div>
+
+            <p class="copyright">
+                © 2026 FOCUS ON GOD APPAREL. ALL RIGHTS RESERVED.
+            </p>
+        </footer>
+
+    </div>
+
+    <script>
+        const careerForm = document.getElementById("careerForm");
+        const careerStatus = document.getElementById("careerStatus");
+
+        careerForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            if (!careerForm.reportValidity()) {
+                return;
+            }
+
+            careerStatus.textContent =
+                "Your expression of interest is complete in this preview, but it has not been sent or saved. The recruitment contact system will be activated after backend integration.";
+
+            careerStatus.style.display = "block";
+
+            careerStatus.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+        });
+    </script>
+
+    <script src="js/translations.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
