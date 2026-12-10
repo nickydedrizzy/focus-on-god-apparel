@@ -1,0 +1,737 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="Discover the FOCUS ON GOD APPAREL community. A movement built around faith, identity, purpose and people.">
+    <title>Our Community | FOCUS ON GOD APPAREL</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .community-page {
+            min-height: 100vh;
+            background: #080808;
+            color: #fff;
+        }
+
+        .community-hero {
+            min-height: 470px;
+            padding: 85px 8%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background:
+                linear-gradient(rgba(0,0,0,.58), rgba(0,0,0,.88)),
+                url("assets/community-hero.jpg") center/cover no-repeat,
+                #171717;
+            border-bottom: 1px solid #292929;
+        }
+
+        .community-eyebrow {
+            color: #d71920;
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .community-hero h1 {
+            max-width: 900px;
+            font-size: clamp(38px, 7vw, 82px);
+            letter-spacing: -2px;
+            text-transform: uppercase;
+            margin: 18px 0;
+        }
+
+        .community-hero p {
+            max-width: 650px;
+            color: #bbb;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .community-hero a {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 16px 28px;
+            background: #d71920;
+            border: 1px solid #d71920;
+            color: #fff;
+            text-decoration: none;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: .3s;
+        }
+
+        .community-hero a:hover {
+            background: transparent;
+        }
+
+        .community-container {
+            width: min(1100px, 90%);
+            margin: 75px auto 100px;
+        }
+
+        .community-intro {
+            max-width: 760px;
+            text-align: center;
+            margin: 0 auto 75px;
+        }
+
+        .community-intro h2 {
+            font-size: 26px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .community-intro p {
+            color: #888;
+            font-size: 12px;
+            line-height: 2;
+        }
+
+        .community-section {
+            margin-bottom: 85px;
+        }
+
+        .community-heading {
+            margin-bottom: 30px;
+        }
+
+        .community-heading span {
+            color: #d71920;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .community-heading h2 {
+            font-size: 25px;
+            text-transform: uppercase;
+            margin-top: 12px;
+        }
+
+        .community-heading p {
+            max-width: 650px;
+            color: #888;
+            font-size: 12px;
+            line-height: 1.9;
+            margin-top: 12px;
+        }
+
+        .community-pillars {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .community-pillar {
+            padding: 30px;
+            background: #101010;
+            border: 1px solid #292929;
+        }
+
+        .community-pillar span {
+            color: #d71920;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        .community-pillar h3 {
+            font-size: 13px;
+            text-transform: uppercase;
+            margin: 17px 0 10px;
+        }
+
+        .community-pillar p {
+            color: #888;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        .community-story-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .community-story {
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 28px;
+            border: 1px solid #292929;
+            background:
+                linear-gradient(transparent, rgba(0,0,0,.9)),
+                #171717;
+        }
+
+        .community-story span {
+            color: #d71920;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .community-story h3 {
+            font-size: 19px;
+            text-transform: uppercase;
+            margin: 12px 0 8px;
+        }
+
+        .community-story p {
+            color: #aaa;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .community-guidelines {
+            padding: 35px;
+            background: #101010;
+            border: 1px solid #292929;
+        }
+
+        .community-guidelines h3 {
+            font-size: 17px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .community-guidelines ul {
+            padding-left: 20px;
+            color: #999;
+            font-size: 12px;
+            line-height: 2.2;
+        }
+
+        .community-submit-section {
+            padding: 40px;
+            background: #101010;
+            border: 1px solid #292929;
+        }
+
+        .community-submit-section h2 {
+            font-size: 22px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .community-submit-section > p {
+            color: #888;
+            font-size: 12px;
+            line-height: 1.9;
+            margin-bottom: 30px;
+        }
+
+        .community-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .community-field.full {
+            grid-column: 1 / -1;
+        }
+
+        .community-field label {
+            display: block;
+            color: #aaa;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .community-field input,
+        .community-field select,
+        .community-field textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 15px;
+            background: #080808;
+            border: 1px solid #333;
+            color: #fff;
+            outline: none;
+            font-family: inherit;
+            font-size: 12px;
+        }
+
+        .community-field input:focus,
+        .community-field select:focus,
+        .community-field textarea:focus {
+            border-color: #d71920;
+        }
+
+        .community-field textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .community-consent {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            color: #999;
+            font-size: 11px;
+            line-height: 1.8;
+            margin-top: 25px;
+        }
+
+        .community-consent input {
+            accent-color: #d71920;
+            margin-top: 3px;
+        }
+
+        .community-submit {
+            width: 100%;
+            margin-top: 28px;
+            padding: 17px;
+            background: #d71920;
+            border: 1px solid #d71920;
+            color: #fff;
+            cursor: pointer;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: .3s;
+        }
+
+        .community-submit:hover {
+            background: transparent;
+        }
+
+        .community-status {
+            display: none;
+            margin-top: 20px;
+            padding: 17px;
+            background: #180d0d;
+            border: 1px solid #5b2929;
+            color: #d6baba;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .community-notice {
+            margin-top: 25px;
+            padding: 20px;
+            background: #180d0d;
+            border: 1px solid #5b2929;
+            color: #d6baba;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        .community-cta {
+            margin-top: 75px;
+            padding: 70px 25px;
+            text-align: center;
+            background:
+                linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.88)),
+                url("assets/community-banner.jpg") center/cover no-repeat,
+                #171717;
+            border: 1px solid #292929;
+        }
+
+        .community-cta h2 {
+            font-size: clamp(25px, 4vw, 40px);
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .community-cta p {
+            max-width: 620px;
+            margin: auto;
+            color: #aaa;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        .community-cta a {
+            display: inline-block;
+            margin-top: 25px;
+            color: #fff;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-bottom: 1px solid #d71920;
+            padding-bottom: 8px;
+        }
+
+        @media (max-width: 800px) {
+            .community-pillars {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .community-hero {
+                min-height: 350px;
+                padding: 65px 6%;
+            }
+
+            .community-story-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .community-form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .community-field.full {
+                grid-column: auto;
+            }
+
+            .community-submit-section {
+                padding: 24px;
+            }
+
+            .community-guidelines {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="community-page">
+
+        <header class="site-header">
+            <div class="logo">
+                <a href="home.html">FOCUS <span>ON GOD</span></a>
+            </div>
+
+            <nav class="main-nav">
+                <a href="home.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="collections.html">Collections</a>
+                <a href="lookbook.html">Lookbook</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="wishlist.html">Wishlist</a>
+                <a href="cart.html">Cart</a>
+                <a href="profile.html">My Account</a>
+            </div>
+        </header>
+
+        <section class="community-hero">
+            <span class="community-eyebrow">One Message. Many Stories.</span>
+
+            <h1>We Are the Movement.</h1>
+
+            <p>
+                A community is more than the people who wear
+                the clothing. It is the people who believe in
+                the message, live the purpose and carry the
+                vision into their everyday lives.
+            </p>
+
+            <a href="#share-story">Share Your Story</a>
+        </section>
+
+        <main class="community-container">
+
+            <section class="community-intro">
+                <h2>Built Around Something Greater.</h2>
+
+                <p>
+                    FOCUS ON GOD APPAREL exists to make a statement
+                    that goes beyond fashion. We want to create
+                    a space where people can express their faith,
+                    celebrate their identity and encourage one
+                    another to live with purpose.
+                </p>
+            </section>
+
+            <section class="community-section">
+
+                <div class="community-heading">
+                    <span>What We Stand For</span>
+                    <h2>The Foundation of Our Community.</h2>
+                </div>
+
+                <div class="community-pillars">
+
+                    <article class="community-pillar">
+                        <span>01 / FAITH</span>
+                        <h3>Keep God at the Centre</h3>
+                        <p>
+                            Our message begins with faith.
+                            We believe that what we represent
+                            should reflect what we believe.
+                        </p>
+                    </article>
+
+                    <article class="community-pillar">
+                        <span>02 / IDENTITY</span>
+                        <h3>Know Who You Are</h3>
+                        <p>
+                            We want people to embrace their
+                            identity and walk confidently
+                            in what they stand for.
+                        </p>
+                    </article>
+
+                    <article class="community-pillar">
+                        <span>03 / PURPOSE</span>
+                        <h3>Live With Intention</h3>
+                        <p>
+                            Every day is an opportunity
+                            to grow, serve, encourage and
+                            make a meaningful difference.
+                        </p>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <section class="community-section">
+
+                <div class="community-heading">
+                    <span>People Behind the Message</span>
+                    <h2>Every Story Matters.</h2>
+                    <p>
+                        We want this space to grow into a collection
+                        of real experiences, reflections and stories
+                        from people connected by a shared message.
+                    </p>
+                </div>
+
+                <div class="community-story-grid">
+
+                    <article class="community-story">
+                        <span>Faith & Growth</span>
+                        <h3>Your Journey Is Still Being Written.</h3>
+                        <p>
+                            Share a moment that strengthened your
+                            faith, changed your perspective or
+                            reminded you of your purpose.
+                        </p>
+                    </article>
+
+                    <article class="community-story">
+                        <span>Identity & Confidence</span>
+                        <h3>Stand for What You Believe.</h3>
+                        <p>
+                            Tell us what it means to represent
+                            your faith in your everyday life.
+                        </p>
+                    </article>
+
+                    <article class="community-story">
+                        <span>Community & Impact</span>
+                        <h3>Encouragement Travels Further.</h3>
+                        <p>
+                            Share how you have encouraged someone
+                            or experienced encouragement yourself.
+                        </p>
+                    </article>
+
+                    <article class="community-story">
+                        <span>Purpose & Ambition</span>
+                        <h3>Build Something Meaningful.</h3>
+                        <p>
+                            Tell us about the dreams, goals
+                            and purpose that keep you moving.
+                        </p>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <section class="community-section">
+
+                <div class="community-heading">
+                    <span>Our Community Standards</span>
+                    <h2>A Space Built on Respect.</h2>
+                </div>
+
+                <div class="community-guidelines">
+                    <h3>What We Ask of Everyone</h3>
+
+                    <ul>
+                        <li>Respect people, their backgrounds and their experiences.</li>
+                        <li>Share authentic stories and avoid presenting another person's work as your own.</li>
+                        <li>Encourage meaningful conversations rather than hostility.</li>
+                        <li>Do not share private information about other people without permission.</li>
+                        <li>Keep contributions relevant, respectful and consistent with the purpose of this community.</li>
+                    </ul>
+                </div>
+
+            </section>
+
+            <section class="community-submit-section" id="share-story">
+
+                <h2>Share Your Story.</h2>
+
+                <p>
+                    Your experience could encourage someone
+                    you have never met. Tell us what you would
+                    like the FOCUS ON GOD community to hear.
+                </p>
+
+                <form id="communityForm">
+
+                    <div class="community-form-grid">
+
+                        <div class="community-field">
+                            <label for="communityName">Your Name</label>
+                            <input
+                                type="text"
+                                id="communityName"
+                                name="communityName"
+                                maxlength="100"
+                                placeholder="Your name"
+                                required
+                            >
+                        </div>
+
+                        <div class="community-field">
+                            <label for="communityEmail">Email Address</label>
+                            <input
+                                type="email"
+                                id="communityEmail"
+                                name="communityEmail"
+                                placeholder="you@example.com"
+                                required
+                            >
+                        </div>
+
+                        <div class="community-field full">
+                            <label for="storyCategory">Story Category</label>
+                            <select id="storyCategory" name="storyCategory" required>
+                                <option value="">Choose a category</option>
+                                <option value="Faith and testimony">Faith & Testimony</option>
+                                <option value="Identity and confidence">Identity & Confidence</option>
+                                <option value="Community and encouragement">Community & Encouragement</option>
+                                <option value="Purpose and personal growth">Purpose & Personal Growth</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="community-field full">
+                            <label for="communityStory">Your Story</label>
+                            <textarea
+                                id="communityStory"
+                                name="communityStory"
+                                maxlength="2500"
+                                placeholder="Write your story here..."
+                                required
+                            ></textarea>
+                        </div>
+
+                    </div>
+
+                    <label class="community-consent">
+                        <input type="checkbox" id="storyConsent" required>
+                        <span>
+                            I confirm that this is my own story and agree
+                            that FOCUS ON GOD APPAREL may contact me about
+                            it. I understand that submitting this form does
+                            not automatically grant permission to publish
+                            my story publicly.
+                        </span>
+                    </label>
+
+                    <button type="submit" class="community-submit">
+                        Submit Your Story
+                    </button>
+
+                </form>
+
+                <div class="community-status" id="communityStatus" role="status"></div>
+
+                <div class="community-notice">
+                    <strong>Privacy notice:</strong>
+                    This form is currently a front-end preview.
+                    It does not transmit or store submissions.
+                    Any future public use of a submitted story,
+                    photograph or personal information must be
+                    subject to a separate, clear permission process.
+                </div>
+
+            </section>
+
+            <section class="community-cta">
+                <h2>One Faith. One Purpose. A Global Movement.</h2>
+
+                <p>
+                    Wherever you are in the world, you can be part
+                    of a message that reminds people who they are
+                    and what they stand for.
+                </p>
+
+                <a href="shop.html">Explore the Collection</a>
+            </section>
+
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-brand">
+                <h2>FOCUS ON GOD</h2>
+                <p>Wear your faith boldly. Walk your purpose.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="shop.html">Shop</a>
+                <a href="our-story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+                <a href="journal.html">Journal</a>
+                <a href="affiliate.html">Ambassadors</a>
+                <a href="careers.html">Careers</a>
+                <a href="gift-cards.html">Gift Cards</a>
+                <a href="faq.html">FAQs</a>
+                <a href="shipping.html">Shipping</a>
+                <a href="returns.html">Returns</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms & Conditions</a>
+            </div>
+
+            <p class="copyright">
+                © 2026 FOCUS ON GOD APPAREL. ALL RIGHTS RESERVED.
+            </p>
+        </footer>
+
+    </div>
+
+    <script>
+        const communityForm = document.getElementById("communityForm");
+        const communityStatus = document.getElementById("communityStatus");
+
+        communityForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            if (!communityForm.reportValidity()) {
+                return;
+            }
+
+            communityStatus.textContent =
+                "Your story form is complete in this preview, but your story has not been sent or saved. The community submission system will be activated after backend integration.";
+
+            communityStatus.style.display = "block";
+
+            communityStatus.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+        });
+    </script>
+
+    <script src="js/translations.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
