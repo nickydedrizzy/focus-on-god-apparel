@@ -1,0 +1,1249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage FOCUS ON GOD APPAREL customer accounts.">
+  <meta name="theme-color" content="#080808">
+  <title>Customer Management | FOCUS ON GOD APPAREL</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #080808;
+      color: #f5f5f5;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .admin-shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 255px minmax(0, 1fr);
+    }
+
+    .admin-sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 25px 18px;
+      background: #101010;
+      border-right: 1px solid #292929;
+      z-index: 100;
+    }
+
+    .admin-sidebar-brand {
+      display: block;
+      margin: 5px 0 35px;
+      padding: 0 10px;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      text-decoration: none;
+    }
+
+    .admin-sidebar-brand span { color: #e52b35; }
+
+    .admin-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 10px;
+      margin-bottom: 25px;
+      border: 1px solid #292929;
+      background: #151515;
+    }
+
+    .admin-avatar {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      background: #e52b35;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .admin-profile-info strong {
+      display: block;
+      font-size: 11px;
+      margin-bottom: 5px;
+    }
+
+    .admin-profile-info span {
+      color: #888;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .sidebar-section-label {
+      padding: 12px 10px 9px;
+      color: #666;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .admin-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .admin-nav a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 11px;
+      color: #999;
+      text-decoration: none;
+      font-size: 11px;
+      border-left: 2px solid transparent;
+      transition: .25s ease;
+    }
+
+    .admin-nav a:hover,
+    .admin-nav a.active {
+      color: #fff;
+      background: #202020;
+      border-left-color: #e52b35;
+    }
+
+    .nav-icon {
+      width: 17px;
+      color: #e52b35;
+      font-size: 15px;
+      text-align: center;
+    }
+
+    .sidebar-bottom {
+      margin-top: 35px;
+      padding-top: 20px;
+      border-top: 1px solid #292929;
+    }
+
+    .sidebar-bottom a {
+      display: block;
+      padding: 12px 10px;
+      color: #999;
+      text-decoration: none;
+      font-size: 11px;
+    }
+
+    .sidebar-bottom a:hover { color: #e52b35; }
+
+    .admin-main { min-width: 0; }
+
+    .admin-topbar {
+      min-height: 76px;
+      padding: 0 35px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0c0c0c;
+      border-bottom: 1px solid #292929;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 23px;
+      cursor: pointer;
+    }
+
+    .admin-topbar h1 {
+      font-size: 15px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .topbar-link {
+      padding: 11px 15px;
+      border: 1px solid #444;
+      color: #ddd;
+      text-decoration: none;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .topbar-link:hover {
+      background: #e52b35;
+      border-color: #e52b35;
+    }
+
+    .admin-content {
+      max-width: 1550px;
+      padding: 35px;
+      margin: auto;
+    }
+
+    .page-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      color: #e52b35;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 3px;
+    }
+
+    .page-heading h2 {
+      margin: 12px 0 8px;
+      font-size: clamp(25px, 4vw, 34px);
+      text-transform: uppercase;
+      letter-spacing: -1px;
+    }
+
+    .page-heading p {
+      color: #888;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    .demo-notice {
+      padding: 16px 19px;
+      margin-bottom: 25px;
+      background: rgba(229,43,53,.07);
+      border: 1px solid rgba(229,43,53,.4);
+    }
+
+    .demo-notice strong {
+      color: #fff;
+      font-size: 11px;
+    }
+
+    .demo-notice p {
+      margin: 6px 0 0;
+      color: #aaa;
+      font-size: 10px;
+      line-height: 1.8;
+    }
+
+    /* STATISTICS */
+
+    .customer-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 25px;
+    }
+
+    .stat-card {
+      padding: 20px;
+      background: #121212;
+      border: 1px solid #292929;
+    }
+
+    .stat-card span {
+      display: block;
+      color: #888;
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .stat-card strong {
+      display: block;
+      margin-top: 13px;
+      font-size: 25px;
+    }
+
+    /* FILTERS */
+
+    .customer-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      padding: 18px;
+      margin-bottom: 17px;
+      background: #121212;
+      border: 1px solid #292929;
+    }
+
+    .search-field {
+      flex: 1;
+      min-width: 190px;
+    }
+
+    .search-field input,
+    .filter-select {
+      width: 100%;
+      padding: 12px;
+      background: #090909;
+      border: 1px solid #383838;
+      color: #fff;
+      outline: none;
+      font-size: 10px;
+    }
+
+    .search-field input:focus,
+    .filter-select:focus {
+      border-color: #e52b35;
+    }
+
+    .filter-select { width: 170px; }
+
+    .customer-count {
+      color: #888;
+      font-size: 10px;
+      white-space: nowrap;
+    }
+
+    /* CUSTOMER TABLE */
+
+    .customer-panel {
+      background: #121212;
+      border: 1px solid #292929;
+    }
+
+    .table-wrapper { overflow-x: auto; }
+
+    .customer-table {
+      width: 100%;
+      min-width: 850px;
+      border-collapse: collapse;
+    }
+
+    .customer-table th {
+      padding: 16px 13px;
+      color: #777;
+      text-align: left;
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-bottom: 1px solid #333;
+    }
+
+    .customer-table td {
+      padding: 15px 13px;
+      color: #bbb;
+      font-size: 10px;
+      border-bottom: 1px solid #252525;
+      vertical-align: middle;
+    }
+
+    .customer-table tr:last-child td { border-bottom: none; }
+
+    .customer-identity {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 190px;
+    }
+
+    .customer-avatar {
+      width: 37px;
+      height: 37px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: #292929;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 900;
+      border: 1px solid #3a3a3a;
+    }
+
+    .customer-identity strong {
+      display: block;
+      color: #fff;
+      margin-bottom: 5px;
+      font-size: 10px;
+    }
+
+    .customer-identity small {
+      color: #777;
+      font-size: 9px;
+    }
+
+    .account-status {
+      display: inline-block;
+      padding: 6px 9px;
+      font-size: 8px;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+    }
+
+    .account-active {
+      color: #83c69a;
+      background: rgba(131,198,154,.1);
+    }
+
+    .account-inactive {
+      color: #e8c37a;
+      background: rgba(232,195,122,.1);
+    }
+
+    .account-suspended {
+      color: #e58b8b;
+      background: rgba(229,43,53,.12);
+    }
+
+    .view-button {
+      padding: 8px 11px;
+      background: #202020;
+      border: 1px solid #383838;
+      color: #fff;
+      cursor: pointer;
+      font-size: 9px;
+    }
+
+    .view-button:hover { border-color: #e52b35; }
+
+    .empty-state {
+      display: none;
+      padding: 45px 20px;
+      text-align: center;
+      color: #888;
+      font-size: 11px;
+    }
+
+    /* PROFILE MODAL */
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(0,0,0,.85);
+      overflow-y: auto;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .customer-modal {
+      width: 100%;
+      max-width: 760px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px;
+      background: #141414;
+      border: 1px solid #383838;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 24px;
+    }
+
+    .modal-header h3 {
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .profile-banner {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      background: #202020;
+      border: 1px solid #383838;
+    }
+
+    .profile-avatar {
+      width: 55px;
+      height: 55px;
+      display: grid;
+      place-items: center;
+      background: #e52b35;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .profile-banner h4 {
+      margin: 0 0 6px;
+      font-size: 14px;
+    }
+
+    .profile-banner p {
+      margin: 0;
+      color: #888;
+      font-size: 10px;
+    }
+
+    .profile-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .profile-stat {
+      padding: 14px;
+      background: #1d1d1d;
+      border: 1px solid #303030;
+    }
+
+    .profile-stat span {
+      display: block;
+      color: #777;
+      font-size: 8px;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+    }
+
+    .profile-stat strong {
+      display: block;
+      margin-top: 9px;
+      font-size: 17px;
+    }
+
+    .profile-section {
+      margin: 22px 0;
+    }
+
+    .profile-section h4 {
+      margin-bottom: 13px;
+      color: #e52b35;
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .profile-section p {
+      color: #aaa;
+      font-size: 10px;
+      line-height: 1.8;
+    }
+
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .history-table th,
+    .history-table td {
+      padding: 11px 8px;
+      border-bottom: 1px solid #303030;
+      text-align: left;
+      font-size: 9px;
+    }
+
+    .history-table th {
+      color: #777;
+      text-transform: uppercase;
+    }
+
+    .history-table td { color: #bbb; }
+
+    .profile-section label {
+      display: block;
+      margin: 12px 0 7px;
+      color: #888;
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .profile-section select {
+      width: 100%;
+      padding: 12px;
+      background: #090909;
+      border: 1px solid #383838;
+      color: #fff;
+      font-size: 10px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid #333;
+    }
+
+    .primary-button,
+    .secondary-button {
+      padding: 12px 16px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .primary-button {
+      background: #e52b35;
+      color: #fff;
+    }
+
+    .primary-button:hover { background: #bd1e28; }
+
+    .secondary-button {
+      background: transparent;
+      border-color: #444;
+      color: #ddd;
+    }
+
+    .secondary-button:hover { border-color: #e52b35; }
+
+    .admin-footer {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 35px;
+      padding-top: 20px;
+      border-top: 1px solid #292929;
+      color: #666;
+      font-size: 9px;
+    }
+
+    @media(max-width: 1150px) {
+      .customer-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media(max-width: 900px) {
+      .admin-shell { grid-template-columns: 1fr; }
+
+      .admin-sidebar {
+        position: fixed;
+        left: -280px;
+        width: 255px;
+        transition: left .3s ease;
+      }
+
+      .admin-sidebar.open { left: 0; }
+      .menu-toggle { display: block; }
+      .admin-topbar { padding: 0 20px; }
+      .admin-content { padding: 23px 18px; }
+    }
+
+    @media(max-width: 600px) {
+      .customer-stats { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .stat-card { padding: 15px; }
+      .stat-card strong { font-size: 21px; }
+      .search-field { min-width: 100%; }
+      .filter-select { width: 100%; }
+      .admin-content { padding: 20px 13px; }
+      .profile-stats { grid-template-columns: 1fr; }
+      .customer-modal { padding: 20px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="admin-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar" id="admin-sidebar">
+
+      <a href="admin-dashboard.html" class="admin-sidebar-brand">
+        FOCUS ON GOD<span>.</span>
+      </a>
+
+      <div class="admin-profile">
+        <div class="admin-avatar">AD</div>
+        <div class="admin-profile-info">
+          <strong>Administrator</strong>
+          <span>Admin account</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section-label">Main menu</div>
+
+      <nav class="admin-nav">
+        <a href="admin-dashboard.html"><span class="nav-icon">▦</span> Dashboard</a>
+        <a href="admin-orders.html"><span class="nav-icon">▤</span> Orders</a>
+        <a href="admin-products.html"><span class="nav-icon">◈</span> Products</a>
+        <a href="admin-customers.html" class="active"><span class="nav-icon">♙</span> Customers</a>
+        <a href="admin-analytics.html"><span class="nav-icon">▥</span> Analytics</a>
+      </nav>
+
+      <div class="sidebar-section-label">Store management</div>
+
+      <nav class="admin-nav">
+        <a href="admin-inventory.html"><span class="nav-icon">▣</span> Inventory</a>
+        <a href="admin-campaigns.html"><span class="nav-icon">✦</span> Campaigns</a>
+        <a href="admin-discounts.html"><span class="nav-icon">%</span> Discounts</a>
+        <a href="admin-reviews.html"><span class="nav-icon">☆</span> Reviews</a>
+        <a href="admin-content.html"><span class="nav-icon">▧</span> Website content</a>
+      </nav>
+
+      <div class="sidebar-section-label">System</div>
+
+      <nav class="admin-nav">
+        <a href="admin-settings.html"><span class="nav-icon">⚙</span> Settings</a>
+        <a href="admin-activity.html"><span class="nav-icon">◷</span> Activity log</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a href="home.html">↗ View storefront</a>
+        <a href="admin-login.html">↪ Sign out</a>
+      </div>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="admin-main">
+
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+          >☰</button>
+          <h1>Customer management</h1>
+        </div>
+
+        <a href="home.html" class="topbar-link">View storefront ↗</a>
+      </header>
+
+      <div class="admin-content">
+
+        <section class="page-heading">
+          <div>
+            <span class="eyebrow">CUSTOMER RELATIONSHIPS</span>
+            <h2>Know your community.</h2>
+            <p>
+              Review customer accounts, understand purchase activity
+              and manage account access.
+            </p>
+          </div>
+        </section>
+
+        <div class="demo-notice">
+          <strong>Customer management preview — fictional sample records.</strong>
+          <p>
+            No real customer information is displayed. All profiles,
+            emails, locations, purchases and spending figures are
+            demonstrations. This page is not connected to customer
+            authentication or a permanent database.
+          </p>
+        </div>
+
+        <!-- SUMMARY -->
+        <section class="customer-stats">
+
+          <article class="stat-card">
+            <span>Total customers</span>
+            <strong id="total-customers">6</strong>
+          </article>
+
+          <article class="stat-card">
+            <span>Active accounts</span>
+            <strong id="active-customers">5</strong>
+          </article>
+
+          <article class="stat-card">
+            <span>New customers</span>
+            <strong id="new-customers">3</strong>
+          </article>
+
+          <article class="stat-card">
+            <span>Sample customer revenue</span>
+            <strong id="customer-revenue">P1,950</strong>
+          </article>
+
+        </section>
+
+        <!-- SEARCH AND FILTER -->
+        <section class="customer-toolbar">
+
+          <div class="search-field">
+            <input
+              type="search"
+              id="customer-search"
+              placeholder="Search name, email or customer ID..."
+              aria-label="Search customers"
+            >
+          </div>
+
+          <select class="filter-select" id="status-filter" aria-label="Filter account status">
+            <option value="all">All account statuses</option>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+            <option value="suspended">Suspended</option>
+          </select>
+
+          <span class="customer-count" id="customer-count">6 customers</span>
+
+        </section>
+
+        <!-- CUSTOMER DIRECTORY -->
+        <section class="customer-panel">
+
+          <div class="table-wrapper">
+            <table class="customer-table">
+
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Customer ID</th>
+                  <th>Joined</th>
+                  <th>Orders</th>
+                  <th>Total spent</th>
+                  <th>Account status</th>
+                  <th>Profile</th>
+                </tr>
+              </thead>
+
+              <tbody id="customer-table-body"></tbody>
+
+            </table>
+          </div>
+
+          <div class="empty-state" id="empty-state">
+            No customers match your search or selected filter.
+          </div>
+
+        </section>
+
+        <footer class="admin-footer">
+          <span>© <span id="current-year"></span> FOCUS ON GOD APPAREL</span>
+          <span>Customer management preview</span>
+        </footer>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- CUSTOMER PROFILE MODAL -->
+  <div class="modal-overlay" id="customer-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+
+    <div class="customer-modal">
+
+      <div class="modal-header">
+        <h3 id="modal-title">Customer profile</h3>
+        <button class="modal-close" id="close-modal" aria-label="Close profile">×</button>
+      </div>
+
+      <div id="customer-profile-content"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="secondary-button" id="cancel-modal">
+          Close
+        </button>
+
+        <button type="button" class="primary-button" id="save-customer-status">
+          Save preview status
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    /*
+      DEMONSTRATION CUSTOMER RECORDS ONLY.
+
+      These are fictional examples. No real customer records,
+      account credentials or private information are stored here.
+    */
+
+    let customers = [
+      {
+        id: "CUS-0001",
+        name: "Customer A",
+        email: "customer.a@example.test",
+        phone: "+267 71 000 001",
+        location: "Gaborone, Botswana",
+        joined: "2026-12-10",
+        orders: 3,
+        spent: 750,
+        status: "active",
+        history: [
+          { reference: "FOG-00124", date: "10 Dec 2026", amount: 500 },
+          { reference: "FOG-00105", date: "02 Dec 2026", amount: 250 }
+        ]
+      },
+      {
+        id: "CUS-0002",
+        name: "Customer B",
+        email: "customer.b@example.test",
+        phone: "+267 71 000 002",
+        location: "Francistown, Botswana",
+        joined: "2026-12-09",
+        orders: 1,
+        spent: 250,
+        status: "active",
+        history: [
+          { reference: "FOG-00123", date: "09 Dec 2026", amount: 250 }
+        ]
+      },
+      {
+        id: "CUS-0003",
+        name: "Customer C",
+        email: "customer.c@example.test",
+        phone: "+267 71 000 003",
+        location: "Maun, Botswana",
+        joined: "2026-12-08",
+        orders: 2,
+        spent: 650,
+        status: "active",
+        history: [
+          { reference: "FOG-00122", date: "08 Dec 2026", amount: 400 },
+          { reference: "FOG-00098", date: "01 Dec 2026", amount: 250 }
+        ]
+      },
+      {
+        id: "CUS-0004",
+        name: "Customer D",
+        email: "customer.d@example.test",
+        phone: "+267 71 000 004",
+        location: "Tlokweng, Botswana",
+        joined: "2026-12-07",
+        orders: 0,
+        spent: 0,
+        status: "inactive",
+        history: []
+      },
+      {
+        id: "CUS-0005",
+        name: "Customer E",
+        email: "customer.e@example.test",
+        phone: "+267 71 000 005",
+        location: "Molepolole, Botswana",
+        joined: "2026-12-06",
+        orders: 1,
+        spent: 300,
+        status: "suspended",
+        history: [
+          { reference: "FOG-00120", date: "06 Dec 2026", amount: 300 }
+        ]
+      },
+      {
+        id: "CUS-0006",
+        name: "Customer F",
+        email: "customer.f@example.test",
+        phone: "+267 71 000 006",
+        location: "Kanye, Botswana",
+        joined: "2026-12-05",
+        orders: 1,
+        spent: 0,
+        status: "active",
+        history: [
+          { reference: "FOG-00119", date: "05 Dec 2026", amount: 0 }
+        ]
+      }
+    ];
+
+    let selectedCustomerId = null;
+
+    const tableBody = document.getElementById("customer-table-body");
+    const searchInput = document.getElementById("customer-search");
+    const statusFilter = document.getElementById("status-filter");
+    const modal = document.getElementById("customer-modal");
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[character]);
+    }
+
+    function formatMoney(value) {
+      return new Intl.NumberFormat("en-BW", {
+        style: "currency",
+        currency: "BWP",
+        minimumFractionDigits: 2
+      }).format(value);
+    }
+
+    function initials(name) {
+      return name
+        .split(" ")
+        .map(part => part[0])
+        .join("")
+        .slice(0, 2)
+        .toUpperCase();
+    }
+
+    function renderCustomers() {
+      const search = searchInput.value.trim().toLowerCase();
+      const selectedStatus = statusFilter.value;
+
+      const filtered = customers.filter(customer => {
+        const matchesSearch =
+          customer.name.toLowerCase().includes(search) ||
+          customer.email.toLowerCase().includes(search) ||
+          customer.id.toLowerCase().includes(search);
+
+        const matchesStatus =
+          selectedStatus === "all" || customer.status === selectedStatus;
+
+        return matchesSearch && matchesStatus;
+      });
+
+      tableBody.innerHTML = filtered.map(customer => `
+        <tr>
+          <td>
+            <div class="customer-identity">
+              <div class="customer-avatar">${escapeHTML(initials(customer.name))}</div>
+              <div>
+                <strong>${escapeHTML(customer.name)}</strong>
+                <small>${escapeHTML(customer.email)}</small>
+              </div>
+            </div>
+          </td>
+
+          <td>${escapeHTML(customer.id)}</td>
+          <td>${escapeHTML(customer.joined)}</td>
+          <td>${customer.orders}</td>
+          <td>${formatMoney(customer.spent)}</td>
+
+          <td>
+            <span class="account-status account-${escapeHTML(customer.status)}">
+              ${escapeHTML(customer.status)}
+            </span>
+          </td>
+
+          <td>
+            <button
+              type="button"
+              class="view-button"
+              data-customer-id="${escapeHTML(customer.id)}"
+            >
+              View profile
+            </button>
+          </td>
+        </tr>
+      `).join("");
+
+      document.getElementById("empty-state").style.display =
+        filtered.length ? "none" : "block";
+
+      document.getElementById("customer-count").textContent =
+        `${filtered.length} customer${filtered.length === 1 ? "" : "s"}`;
+
+      document.getElementById("total-customers").textContent = customers.length;
+
+      document.getElementById("active-customers").textContent =
+        customers.filter(customer => customer.status === "active").length;
+
+      document.getElementById("new-customers").textContent =
+        customers.filter(customer => customer.joined === "2026-12-10" ||
+          customer.joined === "2026-12-09" ||
+          customer.joined === "2026-12-08").length;
+
+      const totalRevenue = customers.reduce(
+        (sum, customer) => sum + customer.spent,
+        0
+      );
+
+      document.getElementById("customer-revenue").textContent =
+        formatMoney(totalRevenue);
+    }
+
+    function openCustomerProfile(customer) {
+      selectedCustomerId = customer.id;
+
+      document.getElementById("modal-title").textContent =
+        `Customer ${customer.id}`;
+
+      const historyMarkup = customer.history.length
+        ? `
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Order</th>
+                <th>Date</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${customer.history.map(order => `
+                <tr>
+                  <td>${escapeHTML(order.reference)}</td>
+                  <td>${escapeHTML(order.date)}</td>
+                  <td>${formatMoney(order.amount)}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `
+        : `<p>No sample purchase history is available.</p>`;
+
+      document.getElementById("customer-profile-content").innerHTML = `
+        <div class="profile-banner">
+          <div class="profile-avatar">${escapeHTML(initials(customer.name))}</div>
+          <div>
+            <h4>${escapeHTML(customer.name)}</h4>
+            <p>${escapeHTML(customer.email)}</p>
+          </div>
+        </div>
+
+        <div class="profile-stats">
+          <div class="profile-stat">
+            <span>Total orders</span>
+            <strong>${customer.orders}</strong>
+          </div>
+
+          <div class="profile-stat">
+            <span>Total spent</span>
+            <strong>${formatMoney(customer.spent)}</strong>
+          </div>
+
+          <div class="profile-stat">
+            <span>Account status</span>
+            <strong>${escapeHTML(customer.status)}</strong>
+          </div>
+        </div>
+
+        <div class="profile-section">
+          <h4>Customer information</h4>
+          <p>
+            Customer ID: ${escapeHTML(customer.id)}<br>
+            Email: ${escapeHTML(customer.email)}<br>
+            Phone: ${escapeHTML(customer.phone)}<br>
+            Location: ${escapeHTML(customer.location)}<br>
+            Joined: ${escapeHTML(customer.joined)}
+          </p>
+        </div>
+
+        <div class="profile-section">
+          <h4>Purchase history</h4>
+          ${historyMarkup}
+        </div>
+
+        <div class="profile-section">
+          <h4>Account management</h4>
+          <label for="edit-customer-status">Account status</label>
+          <select id="edit-customer-status">
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+            <option value="suspended">Suspended</option>
+          </select>
+          <p>
+            This status change only affects the temporary demonstration.
+            It does not lock or modify a real customer account.
+          </p>
+        </div>
+      `;
+
+      document.getElementById("edit-customer-status").value =
+        customer.status;
+
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+      selectedCustomerId = null;
+    }
+
+    tableBody.addEventListener("click", event => {
+      const button = event.target.closest("[data-customer-id]");
+      if (!button) return;
+
+      const customer = customers.find(
+        item => item.id === button.dataset.customerId
+      );
+
+      if (customer) openCustomerProfile(customer);
+    });
+
+    document.getElementById("save-customer-status").addEventListener("click", () => {
+      const customer = customers.find(
+        item => item.id === selectedCustomerId
+      );
+
+      if (!customer) return;
+
+      customer.status =
+        document.getElementById("edit-customer-status").value;
+
+      renderCustomers();
+      closeModal();
+    });
+
+    document.getElementById("close-modal").addEventListener("click", closeModal);
+    document.getElementById("cancel-modal").addEventListener("click", closeModal);
+
+    modal.addEventListener("click", event => {
+      if (event.target === modal) closeModal();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && modal.classList.contains("open")) {
+        closeModal();
+      }
+    });
+
+    searchInput.addEventListener("input", renderCustomers);
+    statusFilter.addEventListener("change", renderCustomers);
+
+    // Responsive sidebar
+    const sidebar = document.getElementById("admin-sidebar");
+    const menuToggle = document.getElementById("menu-toggle");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = sidebar.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    document.addEventListener("click", event => {
+      if (
+        window.innerWidth <= 900 &&
+        !sidebar.contains(event.target) &&
+        !menuToggle.contains(event.target)
+      ) {
+        sidebar.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.getElementById("current-year").textContent =
+      new Date().getFullYear();
+
+    renderCustomers();
+  </script>
+
+</body>
+</html>
