@@ -1,0 +1,1263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Organise and manage your favourite FOCUS ON GOD APPAREL products in one place.">
+  <meta name="theme-color" content="#080808">
+  <title>Wishlist Management | FOCUS ON GOD APPAREL</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <style>
+    .wishlist-management-page {
+      background: #080808;
+      color: #f5f5f5;
+      min-height: 100vh;
+    }
+
+    .wishlist-management-page .eyebrow {
+      color: #e52b35;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .wishlist-hero {
+      padding: 80px 8% 65px;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.94), rgba(0,0,0,.65)),
+        url("assets/wishlist-management-hero.jpg") center/cover no-repeat,
+        #171717;
+      border-bottom: 1px solid #292929;
+    }
+
+    .wishlist-hero-inner {
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    .wishlist-hero h1 {
+      font-size: clamp(40px, 7vw, 75px);
+      line-height: 1;
+      letter-spacing: -2px;
+      text-transform: uppercase;
+      margin: 17px 0;
+    }
+
+    .wishlist-hero h1 span {
+      color: #e52b35;
+    }
+
+    .wishlist-hero p {
+      max-width: 580px;
+      color: #bbb;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .wishlist-notice {
+      max-width: 1150px;
+      margin: 30px auto 0;
+      padding: 20px 24px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: rgba(229,43,53,.07);
+      border: 1px solid rgba(229,43,53,.45);
+    }
+
+    .wishlist-notice strong {
+      color: #fff;
+    }
+
+    .wishlist-notice .notice-icon {
+      color: #e52b35;
+      font-size: 21px;
+      font-weight: 900;
+    }
+
+    .wishlist-notice p {
+      margin: 0;
+      color: #bbb;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .wishlist-layout {
+      max-width: 1250px;
+      margin: 60px auto 100px;
+      padding: 0 7%;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 30px;
+      align-items: start;
+    }
+
+    .wishlist-sidebar {
+      background: #121212;
+      border: 1px solid #292929;
+      padding: 25px 20px;
+      position: sticky;
+      top: 25px;
+    }
+
+    .sidebar-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .sidebar-title h2 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .sidebar-title span {
+      color: #888;
+      font-size: 10px;
+    }
+
+    .wishlist-list-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .wishlist-list-button {
+      width: 100%;
+      padding: 13px 12px;
+      background: transparent;
+      border: none;
+      border-left: 2px solid transparent;
+      color: #999;
+      text-align: left;
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      transition: .25s ease;
+    }
+
+    .wishlist-list-button:hover,
+    .wishlist-list-button.active {
+      color: #fff;
+      background: #242424;
+      border-left-color: #e52b35;
+    }
+
+    .wishlist-list-button .list-count {
+      color: #777;
+      font-size: 10px;
+    }
+
+    .sidebar-divider {
+      height: 1px;
+      background: #303030;
+      margin: 22px 0;
+    }
+
+    .create-list-button {
+      width: 100%;
+      padding: 13px;
+      background: #e52b35;
+      border: 1px solid #e52b35;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: .25s ease;
+    }
+
+    .create-list-button:hover {
+      background: #fff;
+      border-color: #fff;
+      color: #080808;
+    }
+
+    .wishlist-main {
+      min-width: 0;
+    }
+
+    .wishlist-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+
+    .wishlist-heading h2 {
+      font-size: 25px;
+      text-transform: uppercase;
+      margin-bottom: 7px;
+    }
+
+    .wishlist-heading p {
+      color: #888;
+      font-size: 11px;
+    }
+
+    .wishlist-toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .wishlist-tool-button {
+      padding: 11px 14px;
+      border: 1px solid #393939;
+      background: transparent;
+      color: #ccc;
+      cursor: pointer;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: .25s ease;
+    }
+
+    .wishlist-tool-button:hover {
+      border-color: #e52b35;
+      color: #fff;
+      background: #e52b35;
+    }
+
+    .wishlist-toolbar select {
+      background: #151515;
+      border: 1px solid #383838;
+      color: #ccc;
+      padding: 11px;
+      font-size: 11px;
+      outline: none;
+    }
+
+    .wishlist-products {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .wishlist-product-card {
+      background: #121212;
+      border: 1px solid #292929;
+      overflow: hidden;
+      transition: .3s ease;
+    }
+
+    .wishlist-product-card:hover {
+      transform: translateY(-5px);
+      border-color: #555;
+    }
+
+    .wishlist-product-card.hidden {
+      display: none;
+    }
+
+    .wishlist-product-image {
+      height: 280px;
+      position: relative;
+      background: #202020;
+      background-position: center;
+      background-size: cover;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+      padding: 15px;
+    }
+
+    .wishlist-product-image .saved-label {
+      padding: 7px 10px;
+      background: rgba(0,0,0,.75);
+      color: #fff;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .wishlist-product-info {
+      padding: 20px;
+    }
+
+    .wishlist-product-info .product-category {
+      color: #e52b35;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .wishlist-product-info h3 {
+      font-size: 14px;
+      text-transform: uppercase;
+      margin: 9px 0;
+    }
+
+    .wishlist-product-info .product-price {
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .wishlist-product-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 9px;
+    }
+
+    .wishlist-product-actions button {
+      padding: 12px;
+      border: 1px solid #393939;
+      background: transparent;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: .25s ease;
+    }
+
+    .wishlist-product-actions .move-button {
+      background: #e52b35;
+      border-color: #e52b35;
+    }
+
+    .wishlist-product-actions button:hover {
+      background: #fff;
+      border-color: #fff;
+      color: #080808;
+    }
+
+    .wishlist-empty {
+      display: none;
+      padding: 75px 25px;
+      border: 1px solid #292929;
+      background: #121212;
+      text-align: center;
+    }
+
+    .wishlist-empty.show {
+      display: block;
+    }
+
+    .wishlist-empty .empty-icon {
+      color: #e52b35;
+      font-size: 45px;
+      margin-bottom: 20px;
+    }
+
+    .wishlist-empty h3 {
+      font-size: 20px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .wishlist-empty p {
+      max-width: 430px;
+      margin: 0 auto 25px;
+      color: #888;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .wishlist-empty a {
+      display: inline-block;
+      padding: 14px 22px;
+      background: #e52b35;
+      color: #fff;
+      text-decoration: none;
+      text-transform: uppercase;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .wishlist-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 35px;
+    }
+
+    .summary-card {
+      padding: 20px;
+      background: #121212;
+      border: 1px solid #292929;
+    }
+
+    .summary-card strong {
+      display: block;
+      color: #e52b35;
+      font-size: 28px;
+      margin-bottom: 7px;
+    }
+
+    .summary-card span {
+      color: #888;
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .wishlist-dialog-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0,0,0,.8);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .wishlist-dialog-backdrop.show {
+      display: flex;
+    }
+
+    .wishlist-dialog {
+      width: 100%;
+      max-width: 430px;
+      background: #151515;
+      border: 1px solid #454545;
+      padding: 30px;
+      box-shadow: 0 20px 70px rgba(0,0,0,.5);
+    }
+
+    .wishlist-dialog h3 {
+      font-size: 20px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .wishlist-dialog p {
+      color: #999;
+      font-size: 12px;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .wishlist-dialog label {
+      display: block;
+      color: #aaa;
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .wishlist-dialog input,
+    .wishlist-dialog select {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 18px;
+      background: #090909;
+      border: 1px solid #393939;
+      color: #fff;
+      outline: none;
+    }
+
+    .dialog-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .dialog-actions button {
+      flex: 1;
+      padding: 13px;
+      border: 1px solid #393939;
+      background: transparent;
+      color: #fff;
+      cursor: pointer;
+      text-transform: uppercase;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .dialog-actions .confirm {
+      background: #e52b35;
+      border-color: #e52b35;
+    }
+
+    .wishlist-feedback {
+      min-height: 20px;
+      margin-top: 12px;
+      color: #e6a1a5;
+      font-size: 11px;
+    }
+
+    @media (max-width: 900px) {
+      .wishlist-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .wishlist-sidebar {
+        position: static;
+      }
+
+      .wishlist-list-buttons {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .wishlist-hero {
+        padding: 70px 7% 50px;
+      }
+
+      .wishlist-notice {
+        margin: 25px 7% 0;
+      }
+
+      .wishlist-layout {
+        margin: 45px auto 70px;
+        padding: 0 5%;
+      }
+
+      .wishlist-products {
+        grid-template-columns: 1fr;
+      }
+
+      .wishlist-product-image {
+        height: 320px;
+      }
+
+      .wishlist-summary {
+        grid-template-columns: 1fr;
+      }
+
+      .wishlist-toolbar {
+        align-items: flex-start;
+      }
+
+      .wishlist-dialog {
+        padding: 24px 18px;
+      }
+    }
+  </style>
+</head>
+
+<body class="wishlist-management-page">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="home.html" class="logo" aria-label="Focus on God Apparel home">
+        FOCUS ON GOD<span>.</span>
+      </a>
+
+      <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-navigation">
+        <a href="home.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="collections.html">Collections</a>
+        <a href="lookbook.html">Lookbook</a>
+        <a href="our-story.html">Our Story</a>
+        <a href="journal.html">Journal</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="wishlist.html" aria-label="Wishlist">♡</a>
+        <a href="cart.html" aria-label="Shopping bag">Bag</a>
+        <a href="account.html" aria-label="My account">Account</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="wishlist-hero">
+      <div class="wishlist-hero-inner">
+        <span class="eyebrow">MY ACCOUNT / WISHLIST</span>
+        <h1>Keep what <span>inspires you.</span></h1>
+        <p>
+          Your personal collection of pieces worth coming back to.
+          Save your favourites, organise your lists and keep your next
+          purchase within reach.
+        </p>
+      </div>
+    </section>
+
+    <!-- PREVIEW NOTICE -->
+    <div class="wishlist-notice">
+      <div class="notice-icon">!</div>
+      <p>
+        <strong>Wishlist management preview:</strong> The sample products
+        below demonstrate the intended interface. Lists, saved products and
+        changes currently exist only in this browser session. Permanent
+        customer wishlists require account and database integration.
+      </p>
+    </div>
+
+    <!-- WISHLIST MANAGEMENT -->
+    <section class="wishlist-layout">
+
+      <!-- SIDEBAR -->
+      <aside class="wishlist-sidebar">
+        <div class="sidebar-title">
+          <h2>Your lists</h2>
+          <span id="list-total">03 lists</span>
+        </div>
+
+        <div class="wishlist-list-buttons" id="wishlist-list-buttons">
+          <button class="wishlist-list-button active" data-list="all">
+            All saved items
+            <span class="list-count" id="all-count">03</span>
+          </button>
+
+          <button class="wishlist-list-button" data-list="essentials">
+            Essentials
+            <span class="list-count">01</span>
+          </button>
+
+          <button class="wishlist-list-button" data-list="future">
+            Next purchases
+            <span class="list-count">01</span>
+          </button>
+
+          <button class="wishlist-list-button" data-list="favourites">
+            Favourites
+            <span class="list-count">01</span>
+          </button>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <button class="create-list-button" id="create-list-button" type="button">
+          + Create a new list
+        </button>
+      </aside>
+
+      <!-- MAIN -->
+      <div class="wishlist-main">
+
+        <div class="wishlist-toolbar">
+          <div class="wishlist-heading">
+            <h2 id="current-list-title">All saved items</h2>
+            <p id="current-list-description">Your saved FOCUS ON GOD pieces.</p>
+          </div>
+
+          <div class="wishlist-toolbar-actions">
+            <select id="sort-wishlist" aria-label="Sort wishlist">
+              <option value="default">Recently saved</option>
+              <option value="name">Name: A–Z</option>
+              <option value="price-low">Price: Low to high</option>
+              <option value="price-high">Price: High to low</option>
+            </select>
+
+            <button class="wishlist-tool-button" id="share-list-button" type="button">
+              Share list
+            </button>
+
+            <button class="wishlist-tool-button" id="rename-list-button" type="button">
+              Rename
+            </button>
+          </div>
+        </div>
+
+        <!-- PRODUCT CARDS -->
+        <div class="wishlist-products" id="wishlist-products">
+
+          <article class="wishlist-product-card"
+            data-name="Signature Black Tee"
+            data-price="250"
+            data-list="essentials"
+            data-product-id="black-tee">
+
+            <div class="wishlist-product-image"
+              style="background-image:url('assets/product-black-tee.jpg');">
+              <span class="saved-label">Saved item</span>
+            </div>
+
+            <div class="wishlist-product-info">
+              <span class="product-category">Signature Collection</span>
+              <h3>Signature Black Tee</h3>
+              <div class="product-price">P250.00</div>
+
+              <div class="wishlist-product-actions">
+                <button class="move-button" type="button" data-action="move">
+                  Move to list
+                </button>
+                <button type="button" data-action="remove" aria-label="Remove Signature Black Tee">
+                  Remove
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="wishlist-product-card"
+            data-name="Essential White Tee"
+            data-price="250"
+            data-list="future"
+            data-product-id="white-tee">
+
+            <div class="wishlist-product-image"
+              style="background-image:url('assets/product-white-tee.jpg');">
+              <span class="saved-label">Saved item</span>
+            </div>
+
+            <div class="wishlist-product-info">
+              <span class="product-category">Essential Collection</span>
+              <h3>Essential White Tee</h3>
+              <div class="product-price">P250.00</div>
+
+              <div class="wishlist-product-actions">
+                <button class="move-button" type="button" data-action="move">
+                  Move to list
+                </button>
+                <button type="button" data-action="remove" aria-label="Remove Essential White Tee">
+                  Remove
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="wishlist-product-card"
+            data-name="Premium Hoodie"
+            data-price="0"
+            data-list="favourites"
+            data-product-id="premium-hoodie">
+
+            <div class="wishlist-product-image"
+              style="background-image:url('assets/product-hoodie.jpg');">
+              <span class="saved-label">Saved item</span>
+            </div>
+
+            <div class="wishlist-product-info">
+              <span class="product-category">Premium Collection</span>
+              <h3>Premium Hoodie</h3>
+              <div class="product-price">Price to be confirmed</div>
+
+              <div class="wishlist-product-actions">
+                <button class="move-button" type="button" data-action="move">
+                  Move to list
+                </button>
+                <button type="button" data-action="remove" aria-label="Remove Premium Hoodie">
+                  Remove
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- EMPTY STATE -->
+        <div class="wishlist-empty" id="wishlist-empty">
+          <div class="empty-icon">♡</div>
+          <h3>This list is waiting for inspiration.</h3>
+          <p>
+            You have no saved products in this list yet. Explore the collection
+            and save the pieces you love.
+          </p>
+          <a href="shop.html">Explore the collection</a>
+        </div>
+
+        <!-- SUMMARY -->
+        <div class="wishlist-summary">
+          <div class="summary-card">
+            <strong id="saved-total">03</strong>
+            <span>Saved products</span>
+          </div>
+
+          <div class="summary-card">
+            <strong id="list-total-summary">03</strong>
+            <span>Wishlist lists</span>
+          </div>
+
+          <div class="summary-card">
+            <strong id="average-price">P250</strong>
+            <span>Average known price</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CREATE / RENAME / MOVE DIALOG -->
+  <div class="wishlist-dialog-backdrop" id="wishlist-dialog-backdrop">
+    <div class="wishlist-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+      <h3 id="dialog-title">Create a list</h3>
+      <p id="dialog-description">Give your new wishlist a name.</p>
+
+      <label for="dialog-input" id="dialog-label">List name</label>
+      <input type="text" id="dialog-input" maxlength="35" placeholder="e.g. Summer essentials">
+
+      <div id="move-select-container" style="display:none;">
+        <label for="move-list-select">Choose a destination</label>
+        <select id="move-list-select"></select>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" id="dialog-cancel">Cancel</button>
+        <button type="button" class="confirm" id="dialog-confirm">Continue</button>
+      </div>
+
+      <div class="wishlist-feedback" id="wishlist-feedback" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-container">
+
+      <div class="footer-brand">
+        <a href="home.html" class="logo">FOCUS ON GOD<span>.</span></a>
+        <p>Wear your faith boldly. Walk your purpose.</p>
+        <p class="footer-motto">I AM A CHILD OF GOD.</p>
+      </div>
+
+      <div class="footer-column">
+        <h4>Explore</h4>
+        <a href="shop.html">Shop</a>
+        <a href="collections.html">Collections</a>
+        <a href="lookbook.html">Lookbook</a>
+        <a href="journal.html">Journal</a>
+        <a href="our-story.html">Our Story</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Customer Care</h4>
+        <a href="contact.html">Contact</a>
+        <a href="faq.html">FAQs</a>
+        <a href="shipping.html">Shipping</a>
+        <a href="returns.html">Returns</a>
+        <a href="size-guide.html">Size Guide</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>My Account</h4>
+        <a href="account.html">Sign In</a>
+        <a href="orders.html">My Orders</a>
+        <a href="addresses.html">My Addresses</a>
+        <a href="wishlist.html">Wishlist</a>
+        <a href="notifications.html">Notifications</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Legal</h4>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms & Conditions</a>
+        <a href="accessibility.html">Accessibility</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="current-year"></span> FOCUS ON GOD APPAREL. All rights reserved.</p>
+      <p>Built on faith. Designed with purpose.</p>
+    </div>
+  </footer>
+
+  <script src="js/translations.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    document.getElementById("current-year").textContent =
+      new Date().getFullYear();
+
+    /*
+      DEMONSTRATION WISHLIST MANAGER
+
+      List creation, renaming, product removal and moving products
+      work temporarily in the current page session.
+
+      These changes are not permanently saved and will reset when
+      the page is reloaded. Production functionality requires:
+      - Customer authentication.
+      - Database-backed wishlist records.
+      - Product catalogue integration.
+      - Secure customer-specific data access.
+      - Server-side wishlist sharing.
+    */
+
+    const productContainer = document.getElementById("wishlist-products");
+    const productCards = Array.from(
+      document.querySelectorAll(".wishlist-product-card")
+    );
+
+    const listButtonsContainer =
+      document.getElementById("wishlist-list-buttons");
+
+    const emptyState = document.getElementById("wishlist-empty");
+    const dialogBackdrop =
+      document.getElementById("wishlist-dialog-backdrop");
+
+    const dialogTitle = document.getElementById("dialog-title");
+    const dialogDescription = document.getElementById("dialog-description");
+    const dialogInput = document.getElementById("dialog-input");
+    const dialogConfirm = document.getElementById("dialog-confirm");
+    const moveSelect = document.getElementById("move-list-select");
+    const moveSelectContainer =
+      document.getElementById("move-select-container");
+
+    const lists = [
+      { id: "essentials", name: "Essentials" },
+      { id: "future", name: "Next purchases" },
+      { id: "favourites", name: "Favourites" }
+    ];
+
+    let activeList = "all";
+    let dialogMode = "";
+    let selectedProduct = null;
+
+    function getListName(id) {
+      const list = lists.find(item => item.id === id);
+      return list ? list.name : "Unassigned";
+    }
+
+    function getVisibleProducts() {
+      return productCards.filter(card => {
+        return activeList === "all" || card.dataset.list === activeList;
+      });
+    }
+
+    function updateListButtons() {
+      listButtonsContainer.innerHTML = "";
+
+      const allButton = document.createElement("button");
+      allButton.className =
+        "wishlist-list-button" + (activeList === "all" ? " active" : "");
+      allButton.dataset.list = "all";
+      allButton.innerHTML =
+        `All saved items <span class="list-count">${productCards.length}</span>`;
+
+      allButton.addEventListener("click", () => selectList("all"));
+      listButtonsContainer.appendChild(allButton);
+
+      lists.forEach(list => {
+        const count = productCards.filter(
+          card => card.dataset.list === list.id
+        ).length;
+
+        const button = document.createElement("button");
+        button.className =
+          "wishlist-list-button" +
+          (activeList === list.id ? " active" : "");
+
+        button.dataset.list = list.id;
+
+        const label = document.createElement("span");
+        label.textContent = list.name;
+
+        const number = document.createElement("span");
+        number.className = "list-count";
+        number.textContent = count;
+
+        button.append(label, number);
+        button.addEventListener("click", () => selectList(list.id));
+
+        listButtonsContainer.appendChild(button);
+      });
+
+      document.getElementById("list-total").textContent =
+        `${lists.length} lists`;
+
+      document.getElementById("list-total-summary").textContent =
+        lists.length;
+    }
+
+    function updateDisplay() {
+      const visible = getVisibleProducts();
+
+      productCards.forEach(card => {
+        card.classList.toggle("hidden", !visible.includes(card));
+      });
+
+      const selectedList = lists.find(list => list.id === activeList);
+
+      document.getElementById("current-list-title").textContent =
+        activeList === "all"
+          ? "All saved items"
+          : selectedList ? selectedList.name : "Saved items";
+
+      document.getElementById("current-list-description").textContent =
+        `${visible.length} saved product${visible.length === 1 ? "" : "s"} in this view.`;
+
+      emptyState.classList.toggle("show", visible.length === 0);
+      productContainer.style.display =
+        visible.length === 0 ? "none" : "grid";
+
+      document.getElementById("saved-total").textContent =
+        productCards.length.toString().padStart(2, "0");
+
+      updateListButtons();
+      updateAveragePrice();
+    }
+
+    function updateAveragePrice() {
+      const prices = productCards
+        .map(card => Number(card.dataset.price))
+        .filter(price => price > 0);
+
+      const average = prices.length
+        ? prices.reduce((sum, price) => sum + price, 0) / prices.length
+        : 0;
+
+      document.getElementById("average-price").textContent =
+        prices.length ? "P" + Math.round(average) : "—";
+    }
+
+    function selectList(listId) {
+      activeList = listId;
+      updateDisplay();
+    }
+
+    function openDialog(mode, product = null) {
+      dialogMode = mode;
+      selectedProduct = product;
+      dialogBackdrop.classList.add("show");
+      document.getElementById("wishlist-feedback").textContent = "";
+      moveSelectContainer.style.display = "none";
+      dialogInput.style.display = "block";
+
+      if (mode === "create") {
+        dialogTitle.textContent = "Create a new list";
+        dialogDescription.textContent =
+          "Give your new wishlist a name.";
+        dialogInput.value = "";
+        dialogInput.placeholder = "e.g. Summer essentials";
+        dialogConfirm.textContent = "Create list";
+      }
+
+      if (mode === "rename") {
+        const current = lists.find(list => list.id === activeList);
+
+        if (!current) {
+          closeDialog();
+          return;
+        }
+
+        dialogTitle.textContent = "Rename your list";
+        dialogDescription.textContent =
+          "Choose a new name for this wishlist.";
+        dialogInput.value = current.name;
+        dialogConfirm.textContent = "Save changes";
+      }
+
+      if (mode === "move") {
+        dialogTitle.textContent = "Move saved product";
+        dialogDescription.textContent =
+          "Choose which wishlist should contain this product.";
+        dialogInput.style.display = "none";
+        moveSelectContainer.style.display = "block";
+        moveSelect.innerHTML = "";
+
+        lists.forEach(list => {
+          const option = document.createElement("option");
+          option.value = list.id;
+          option.textContent = list.name;
+          moveSelect.appendChild(option);
+        });
+
+        dialogConfirm.textContent = "Move product";
+      }
+
+      if (mode !== "move") {
+        dialogInput.focus();
+      }
+    }
+
+    function closeDialog() {
+      dialogBackdrop.classList.remove("show");
+      selectedProduct = null;
+    }
+
+    document.getElementById("create-list-button").addEventListener(
+      "click",
+      () => openDialog("create")
+    );
+
+    document.getElementById("rename-list-button").addEventListener(
+      "click",
+      () => {
+        if (activeList === "all") {
+          alert("Select an individual list before renaming it.");
+          return;
+        }
+
+        openDialog("rename");
+      }
+    );
+
+    document.getElementById("dialog-cancel").addEventListener(
+      "click",
+      closeDialog
+    );
+
+    dialogConfirm.addEventListener("click", () => {
+      const feedback = document.getElementById("wishlist-feedback");
+
+      if (dialogMode === "create") {
+        const name = dialogInput.value.trim();
+
+        if (!name) {
+          feedback.textContent = "Please enter a list name.";
+          return;
+        }
+
+        if (lists.some(list =>
+          list.name.toLowerCase() === name.toLowerCase()
+        )) {
+          feedback.textContent = "A list with that name already exists.";
+          return;
+        }
+
+        const id = "list-" + Date.now();
+
+        lists.push({ id, name });
+        activeList = id;
+        closeDialog();
+        updateDisplay();
+      }
+
+      if (dialogMode === "rename") {
+        const name = dialogInput.value.trim();
+        const current = lists.find(list => list.id === activeList);
+
+        if (!name || !current) {
+          feedback.textContent = "Enter a valid list name.";
+          return;
+        }
+
+        if (lists.some(list =>
+          list.id !== activeList &&
+          list.name.toLowerCase() === name.toLowerCase()
+        )) {
+          feedback.textContent = "That list name is already in use.";
+          return;
+        }
+
+        current.name = name;
+        closeDialog();
+        updateDisplay();
+      }
+
+      if (dialogMode === "move" && selectedProduct) {
+        selectedProduct.dataset.list = moveSelect.value;
+        closeDialog();
+        updateDisplay();
+      }
+    });
+
+    productContainer.addEventListener("click", event => {
+      const button = event.target.closest("button[data-action]");
+
+      if (!button) return;
+
+      const card = button.closest(".wishlist-product-card");
+      if (!card) return;
+
+      if (button.dataset.action === "remove") {
+        if (confirm("Remove this product from your wishlist?")) {
+          card.remove();
+
+          const index = productCards.indexOf(card);
+          if (index !== -1) productCards.splice(index, 1);
+
+          updateDisplay();
+        }
+      }
+
+      if (button.dataset.action === "move") {
+        openDialog("move", card);
+      }
+    });
+
+    document.getElementById("sort-wishlist").addEventListener(
+      "change",
+      event => {
+        const sortType = event.target.value;
+        const visible = getVisibleProducts();
+
+        visible.sort((a, b) => {
+          if (sortType === "name") {
+            return a.dataset.name.localeCompare(b.dataset.name);
+          }
+
+          if (sortType === "price-low") {
+            return Number(a.dataset.price) - Number(b.dataset.price);
+          }
+
+          if (sortType === "price-high") {
+            return Number(b.dataset.price) - Number(a.dataset.price);
+          }
+
+          return productCards.indexOf(a) - productCards.indexOf(b);
+        });
+
+        visible.forEach(card => productContainer.appendChild(card));
+      }
+    );
+
+    document.getElementById("share-list-button").addEventListener(
+      "click",
+      async () => {
+        const visible = getVisibleProducts();
+
+        if (!visible.length) {
+          alert("There are no products in this list to share.");
+          return;
+        }
+
+        const listName =
+          activeList === "all"
+            ? "All saved items"
+            : getListName(activeList);
+
+        const productNames = visible.map(card =>
+          card.dataset.name
+        );
+
+        const shareText =
+          `My ${listName} wishlist from FOCUS ON GOD APPAREL:\n` +
+          productNames.map(name => "• " + name).join("\n") +
+          "\n\nExplore the collection: " +
+          window.location.origin;
+
+        try {
+          if (navigator.share) {
+            await navigator.share({
+              title: "My FOCUS ON GOD Wishlist",
+              text: shareText
+            });
+          } else if (navigator.clipboard) {
+            await navigator.clipboard.writeText(shareText);
+            alert("Wishlist details copied.");
+          } else {
+            alert("Sharing is not supported by this browser.");
+          }
+        } catch (error) {
+          if (error.name !== "AbortError") {
+            alert("Unable to share this wishlist right now.");
+          }
+        }
+      }
+    );
+
+    dialogBackdrop.addEventListener("click", event => {
+      if (event.target === dialogBackdrop) {
+        closeDialog();
+      }
+    });
+
+    updateDisplay();
+  </script>
+
+</body>
+</html>
